@@ -19,6 +19,7 @@ h2{font-size:17px;margin:0 0 14px}
 textarea,input{width:100%;background:#08182b;color:white;border:1px solid #35516c;border-radius:12px;padding:14px;font:14px Tahoma;outline:none}
 textarea{height:105px;resize:vertical;line-height:2}
 button{border:0;border-radius:11px;padding:12px 15px;background:#28bde9;color:#061629;font-weight:bold;font-size:14px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
 .primary{width:100%;margin-top:12px}
 .secondary{background:#203c57;color:#d9efff}
 .small{font-size:12px;color:#9eb4ca;line-height:2}
@@ -31,11 +32,15 @@ button{border:0;border-radius:11px;padding:12px 15px;background:#28bde9;color:#0
 .row input{flex:1;min-width:0}
 .tag{display:inline-block;background:#173c58;color:#7cddff;padding:6px 10px;border-radius:20px;font-size:11px;margin-bottom:12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+#status{margin-top:12px;white-space:pre-wrap}
+.error{color:#ff9292}
+.success{color:#7ee6b2}
 footer{text-align:center;color:#718ba5;font-size:11px;padding:25px}
 </style>
 </head>
 <body>
 <main>
+
 <header>
 <div class="logo">✦</div>
 <h1>رَوَند</h1>
@@ -44,22 +49,28 @@ footer{text-align:center;color:#718ba5;font-size:11px;padding:25px}
 
 <section class="panel">
 <h2>🎯 هدفت را به رَوَند بگو</h2>
-<p class="small">هر هدفی داری بنویس. رَوَند آن را به قدم‌های عملی تبدیل می‌کند.</p>
-<textarea id="goal" placeholder="مثلاً می‌خواهم زبان انگلیسی یاد بگیرم یا وزنم را به شکل سالم کاهش بدهم..."></textarea>
-<button class="primary" onclick="makePlan()">ساخت برنامه اختصاصی ✨</button>
+<p class="small">هر هدفی داری بنویس. رَوَند آن را تحلیل می‌کند و به قدم‌های عملی تبدیل می‌کند.</p>
+
+<textarea id="goal" placeholder="مثلاً می‌خواهم زبان انگلیسی یاد بگیرم یا برای کسب‌وکارم برنامه‌ریزی کنم..."></textarea>
+
+<button class="primary" id="makeButton" onclick="makePlan()">ساخت برنامه هوشمند ✨</button>
+<div id="status" class="small" role="status"></div>
 </section>
 
 <section class="panel" id="result" style="display:none">
 <div class="tag" id="category">برنامه شخصی</div>
 <h2 id="planTitle">مسیر انجام کار</h2>
 <p class="small" id="summary"></p>
+
 <div class="progress"><div id="bar"></div></div>
 <div class="small" id="count"></div>
 <div id="tasks"></div>
+
 <div class="actions">
 <button class="secondary" onclick="newPlan()">برنامه جدید</button>
 <button class="secondary" onclick="clearChecks()">شروع دوباره</button>
 </div>
+
 <div style="margin-top:22px">
 <h2>➕ افزودن قدم جدید</h2>
 <div class="row">
@@ -72,177 +83,224 @@ footer{text-align:center;color:#718ba5;font-size:11px;padding:25px}
 <section class="panel">
 <h2>🧠 رَوَند چه کار می‌کند؟</h2>
 <div class="sub">
-✓ تبدیل هدف به قدم‌های قابل اجرا<br>
-✓ ساخت برنامه متناسب با موضوع هدف<br>
+✓ تحلیل هدف با هوش مصنوعی<br>
+✓ ساخت برنامه متناسب با نیاز کاربر<br>
 ✓ پیگیری میزان پیشرفت<br>
 ✓ ذخیره برنامه روی دستگاه شما
 </div>
 </section>
 
-<footer>RAVAND AI · نسخه دوم آزمایشی · از فکر تا انجام</footer>
+<footer>RAVAND AI · نسخه هوشمند آزمایشی · از فکر تا انجام</footer>
 </main>
 
 <script>
-const KEY='ravand_v2_plan';
-let plan=null;
+const KEY = "ravand_v3_plan";
+const API = "https://ravandai-brain.omid-senatour.workers.dev/plan";
 
-const templates=[
-{
-keys:['لاغر','وزن','رژیم','چاق','تناسب','کاهش وزن'],
-name:'سلامت و عادت‌های سالم',
-tasks:[
-'هدف سلامت خود را واقع‌بینانه مشخص کن',
-'وعده‌های غذایی متعادل و منظم داشته باش',
-'مصرف آب را در طول روز فراموش نکن',
-'پیاده‌روی یا فعالیت متناسب با توانت را شروع کن',
-'خواب کافی و منظم را در برنامه قرار بده',
-'پیشرفت و احساس خود را در پایان هفته بررسی کن'
-],
-note:'تمرکز این برنامه بر عادت‌های پایدار است، نه گرسنگی یا کاهش وزن سریع. در صورت بیماری یا نیاز پزشکی، برنامه غذایی را با متخصص تنظیم کن.'
-},
-{
-keys:['زبان','انگلیسی','فرانسه','آلمانی','ترکی','یادگیری زبان'],
-name:'یادگیری زبان',
-tasks:[
-'سطح فعلی خود را مشخص کن',
-'هر روز ۱۰ واژه جدید یاد بگیر',
-'روزانه ۱۵ دقیقه گوش دادن به زبان هدف تمرین کن',
-'یک متن کوتاه بخوان و معنی آن را یادداشت کن',
-'با صدای بلند صحبت کردن را تمرین کن',
-'پایان هفته آموخته‌ها را مرور کن'
-],
-note:'پیوستگی در یادگیری از تمرین سنگین و مقطعی مؤثرتر است.'
-},
-{
-keys:['درس','امتحان','کنکور','مطالعه','کتاب','آزمون'],
-name:'مطالعه و پیشرفت تحصیلی',
-tasks:[
-'موضوعات و منابع مورد نیاز را مشخص کن',
-'مطالب را به بخش‌های کوچک تقسیم کن',
-'برای امروز یک بازه مطالعه مشخص کن',
-'پس از مطالعه، از خودت سؤال بپرس',
-'نقاط ضعف را یادداشت و دوباره تمرین کن',
-'پایان هفته میزان یادگیری را ارزیابی کن'
-],
-note:'مطالعه منظم همراه با مرور و تمرین، مسیر پیشرفت را روشن‌تر می‌کند.'
-},
-{
-keys:['ورزش','بدنسازی','عضله','قدرت','دویدن','آمادگی جسمانی'],
-name:'فعالیت بدنی',
-tasks:[
-'هدف ورزشی و سطح فعلی خود را مشخص کن',
-'فعالیت مناسب توان بدنی خود انتخاب کن',
-'با زمان کوتاه و شدت مناسب شروع کن',
-'برای استراحت و ریکاوری زمان بگذار',
-'پیشرفت خود را ثبت کن',
-'در صورت درد یا ناراحتی غیرعادی تمرین را متوقف کن'
-],
-note:'شدت فعالیت را متناسب با توان و شرایط جسمی خود انتخاب کن.'
-},
-{
-keys:['پس انداز','پول','پس‌انداز','مالی','خرج','سرمایه'],
-name:'مدیریت مالی و پس‌انداز',
-tasks:[
-'درآمد و هزینه‌های ماهانه را بنویس',
-'هزینه‌های ضروری و غیرضروری را جدا کن',
-'یک هدف مشخص برای پس‌انداز تعیین کن',
-'مبلغی واقع‌بینانه کنار بگذار',
-'هزینه‌های روزانه را ثبت کن',
-'پایان هفته وضعیت مالی را بررسی کن'
-],
-note:'قدم‌های کوچک و منظم می‌توانند به مدیریت بهتر پول کمک کنند.'
-}
-];
+let plan = null;
+let busy = false;
 
-function makePlan(){
-const goal=document.getElementById('goal').value.trim();
-if(!goal){alert('لطفاً ابتدا هدفت را بنویس.');return;}
-const match=templates.find(t=>t.keys.some(k=>goal.includes(k)));
-const selected=match||{
-name:'برنامه عمومی پیشرفت',
-tasks:[
-'هدفت را دقیق و قابل اندازه‌گیری تعریف کن',
-'کارهای لازم برای رسیدن به هدف را بنویس',
-'اولین قدم کوچک را همین امروز انجام بده',
-'برای ادامه مسیر زمان مشخص کن',
-'پیشرفت خود را در پایان هفته بررسی کن'
-],
-note:'این برنامه یک نقطه شروع است؛ قدم‌ها را مطابق شرایط خودت تغییر بده.'
-};
-plan={goal:goal,name:selected.name,note:selected.note,tasks:selected.tasks.map(t=>({text:t,done:false}))};
-save();
-showPlan();
+function setStatus(message, type = "") {
+  const box = document.getElementById("status");
+  box.textContent = message;
+  box.className = "small " + type;
 }
-function save(){
-localStorage.setItem(KEY,JSON.stringify(plan));
+
+async function makePlan() {
+  if (busy) return;
+
+  const goal = document.getElementById("goal").value.trim();
+
+  if (!goal) {
+    setStatus("لطفاً ابتدا هدفت را بنویس.", "error");
+    return;
+  }
+
+  const button = document.getElementById("makeButton");
+  busy = true;
+  button.disabled = true;
+  button.textContent = "در حال تحلیل هدف...";
+
+  setStatus("رَوَند در حال بررسی هدف و ساخت برنامه اختصاصی است...");
+
+  try {
+    const response = await fetch(API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ goal })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.status !== "success") {
+      throw new Error(
+        data.detail || data.message || "سرور نتوانست برنامه را بسازد."
+      );
+    }
+
+    if (!Array.isArray(data.tasks) || data.tasks.length === 0) {
+      throw new Error("پاسخ سرور فاقد قدم‌های معتبر است.");
+    }
+
+    plan = {
+      goal: data.goal || goal,
+      name: data.title || "برنامه اختصاصی رَوَند",
+      summary: data.summary || "",
+      note: data.advice || "",
+      tasks: data.tasks.map(item => ({
+        text: typeof item === "string" ? item : item.text,
+        done: false
+      })).filter(item => item.text)
+    };
+
+    save();
+    showPlan();
+
+    setStatus("برنامه اختصاصی با موفقیت ساخته شد. ✨", "success");
+
+    document.getElementById("result").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (error) {
+    console.error("RAVAND FRONTEND ERROR:", error);
+
+    let message = error.message || "خطای نامشخص";
+
+    if (error instanceof TypeError) {
+      message = "ارتباط با سرور برقرار نشد. اینترنت و تنظیمات اتصال را بررسی کن.";
+    }
+
+    setStatus("خطا در ساخت برنامه: " + message, "error");
+
+  } finally {
+    busy = false;
+    button.disabled = false;
+    button.textContent = "ساخت برنامه هوشمند ✨";
+  }
 }
-function load(){
-try{
-const saved=localStorage.getItem(KEY);
-if(saved){plan=JSON.parse(saved);showPlan();}
-}catch(e){plan=null;}
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(plan));
 }
-function showPlan(){
-if(!plan)return;
-document.getElementById('result').style.display='block';
-document.getElementById('category').textContent=plan.name;
-document.getElementById('planTitle').textContent='مسیر انجام کار';
-document.getElementById('summary').textContent='برنامه پیشنهادی برای: '+plan.goal;
-const box=document.getElementById('tasks');
-box.innerHTML='';
-plan.tasks.forEach((task,i)=>{
-const label=document.createElement('label');
-label.className='task'+(task.done?' done':'');
-const check=document.createElement('input');
-check.type='checkbox';
-check.checked=task.done;
-check.onchange=()=>{
-plan.tasks[i].done=check.checked;
-save();
-showPlan();
-};
-const span=document.createElement('span');
-span.textContent=task.text;
-label.append(check,span);
-box.append(label);
-});
-const done=plan.tasks.filter(t=>t.done).length;
-const total=plan.tasks.length;
-document.getElementById('bar').style.width=(total?done/total*100:0)+'%';
-document.getElementById('count').textContent=done+' از '+total+' کار انجام شده';
-const note=document.getElementById('planNote');
-if(note)note.remove();
-const p=document.createElement('p');
-p.id='planNote';
-p.className='small';
-p.textContent=plan.note;
-box.after(p);
+
+function load() {
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved) {
+      plan = JSON.parse(saved);
+      showPlan();
+    }
+  } catch (e) {
+    plan = null;
+  }
 }
-function addTask(){
-if(!plan)return;
-const input=document.getElementById('newTask');
-const value=input.value.trim();
-if(!value){alert('متن قدم جدید را بنویس.');return;}
-plan.tasks.push({text:value,done:false});
-input.value='';
-save();
-showPlan();
+
+function showPlan() {
+  if (!plan) return;
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("category").textContent = "برنامه هوشمند اختصاصی";
+  document.getElementById("planTitle").textContent = plan.name;
+
+  document.getElementById("summary").textContent =
+    plan.summary || ("برنامه پیشنهادی برای: " + plan.goal);
+
+  const box = document.getElementById("tasks");
+  box.innerHTML = "";
+
+  plan.tasks.forEach((task, i) => {
+    const label = document.createElement("label");
+    label.className = "task" + (task.done ? " done" : "");
+
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = task.done;
+
+    check.onchange = () => {
+      plan.tasks[i].done = check.checked;
+      save();
+      showPlan();
+    };
+
+    const span = document.createElement("span");
+    span.textContent = task.text;
+
+    label.append(check, span);
+    box.append(label);
+  });
+
+  const done = plan.tasks.filter(t => t.done).length;
+  const total = plan.tasks.length;
+
+  document.getElementById("bar").style.width =
+    (total ? done / total * 100 : 0) + "%";
+
+  document.getElementById("count").textContent =
+    done + " از " + total + " کار انجام شده";
+
+  const oldNote = document.getElementById("planNote");
+  if (oldNote) oldNote.remove();
+
+  if (plan.note) {
+    const p = document.createElement("p");
+    p.id = "planNote";
+    p.className = "small";
+    p.textContent = plan.note;
+    box.after(p);
+  }
 }
-function clearChecks(){
-if(!plan)return;
-if(!confirm('همه تیک‌ها برداشته شوند؟'))return;
-plan.tasks.forEach(t=>t.done=false);
-save();
-showPlan();
+
+function addTask() {
+  if (!plan) return;
+
+  const input = document.getElementById("newTask");
+  const value = input.value.trim();
+
+  if (!value) {
+    alert("متن قدم جدید را بنویس.");
+    return;
+  }
+
+  plan.tasks.push({
+    text: value,
+    done: false
+  });
+
+  input.value = "";
+  save();
+  showPlan();
 }
-function newPlan(){
-if(!confirm('برنامه فعلی با برنامه جدید جایگزین شود؟'))return;
-plan=null;
-localStorage.removeItem(KEY);
-document.getElementById('result').style.display='none';
-document.getElementById('goal').value='';
-window.scrollTo({top:0,behavior:'smooth'});
+
+function clearChecks() {
+  if (!plan) return;
+
+  if (!confirm("همه تیک‌ها برداشته شوند؟")) return;
+
+  plan.tasks.forEach(t => t.done = false);
+  save();
+  showPlan();
 }
+
+function newPlan() {
+  if (!confirm("برنامه فعلی با برنامه جدید جایگزین شود؟")) return;
+
+  plan = null;
+  localStorage.removeItem(KEY);
+
+  document.getElementById("result").style.display = "none";
+  document.getElementById("goal").value = "";
+  setStatus("");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
 load();
 </script>
 </body>
