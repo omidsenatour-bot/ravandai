@@ -3,30 +3,35 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081426">
-<title>رَوَند | دستیار هوشمند</title>
+<title>رَوَند | RAVAND AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#081426;color:#f4f7ff;font-family:Tahoma,Arial,sans-serif}
-main{max-width:680px;margin:auto;padding:24px 18px 50px}
-header{text-align:center;padding:35px 10px}
-.logo{width:76px;height:76px;border:2px solid #42c8ff;border-radius:24px;margin:auto;display:grid;place-items:center;font-size:35px;box-shadow:0 0 30px #168bba55}
-h1{font-size:34px;margin:17px 0 8px;color:#65d8ff}
-.sub{color:#a8bdd2;font-size:14px;line-height:2}
-.panel{background:#10233b;border:1px solid #23415e;border-radius:20px;padding:20px;margin-top:18px}
-h2{font-size:18px;margin:0 0 14px}
-textarea{width:100%;height:115px;background:#09182a;border:1px solid #31516d;border-radius:12px;padding:14px;color:white;font:14px Tahoma;resize:vertical;line-height:2}
-button{border:0;border-radius:12px;padding:13px 18px;background:#20b9ed;color:#041323;font-weight:bold;font-size:15px;cursor:pointer}
+body{margin:0;background:#071426;color:#f4f8ff;font-family:Tahoma,Arial,sans-serif}
+main{max-width:700px;margin:auto;padding:18px}
+header{text-align:center;padding:30px 10px 24px}
+.logo{width:75px;height:75px;border:2px solid #35caff;border-radius:25px;margin:auto;display:grid;place-items:center;font-size:38px;box-shadow:0 0 30px #16a9e755}
+h1{font-size:34px;color:#65d9ff;margin:15px 0 7px}
+.sub{color:#a7bdd3;font-size:13px;line-height:2}
+.panel{background:#10233a;border:1px solid #25435e;border-radius:19px;padding:19px;margin:15px 0}
+h2{font-size:17px;margin:0 0 14px}
+textarea,input{width:100%;background:#08182b;color:white;border:1px solid #35516c;border-radius:12px;padding:14px;font:14px Tahoma;outline:none}
+textarea{height:105px;resize:vertical;line-height:2}
+button{border:0;border-radius:11px;padding:12px 15px;background:#28bde9;color:#061629;font-weight:bold;font-size:14px;cursor:pointer}
 .primary{width:100%;margin-top:12px}
-.task{display:flex;align-items:center;gap:10px;padding:13px 4px;border-bottom:1px solid #28415a;line-height:1.8}
-.task:last-child{border:0}
-.task input{width:19px;height:19px;accent-color:#36c9f5}
-.task.done span{text-decoration:line-through;color:#8296aa}
-.progress{height:9px;background:#243b52;border-radius:20px;overflow:hidden;margin:12px 0}
-#bar{height:100%;width:0;background:#28c7f4;transition:.3s}
-.small{font-size:12px;color:#9bb1c8}
-footer{text-align:center;color:#718ba5;font-size:12px;margin-top:30px}
+.secondary{background:#203c57;color:#d9efff}
+.small{font-size:12px;color:#9eb4ca;line-height:2}
+.task{display:flex;align-items:flex-start;gap:10px;padding:13px 3px;border-bottom:1px solid #294158;line-height:1.9}
+.task input{width:19px;height:19px;margin-top:4px;accent-color:#36cafa}
+.task.done span{color:#8097ac;text-decoration:line-through}
+.progress{height:9px;background:#263f57;border-radius:20px;overflow:hidden;margin:12px 0}
+#bar{height:100%;width:0;background:#29c8f4;transition:.3s}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1;min-width:0}
+.tag{display:inline-block;background:#173c58;color:#7cddff;padding:6px 10px;border-radius:20px;font-size:11px;margin-bottom:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+footer{text-align:center;color:#718ba5;font-size:11px;padding:25px}
 </style>
 </head>
 <body>
@@ -38,73 +43,207 @@ footer{text-align:center;color:#718ba5;font-size:12px;margin-top:30px}
 </header>
 
 <section class="panel">
-<h2>🎯 هدفت را بنویس</h2>
-<p class="small">هر کاری که در ذهن داری بنویس؛ رَوَند آن را به قدم‌های قابل انجام تبدیل می‌کند.</p>
-<textarea id="goal" placeholder="مثلاً می‌خواهم برای یادگیری زبان برنامه‌ریزی کنم..."></textarea>
-<button class="primary" onclick="makePlan()">ساخت برنامه هوشمند ✨</button>
+<h2>🎯 هدفت را به رَوَند بگو</h2>
+<p class="small">هر هدفی داری بنویس. رَوَند آن را به قدم‌های عملی تبدیل می‌کند.</p>
+<textarea id="goal" placeholder="مثلاً می‌خواهم زبان انگلیسی یاد بگیرم یا وزنم را به شکل سالم کاهش بدهم..."></textarea>
+<button class="primary" onclick="makePlan()">ساخت برنامه اختصاصی ✨</button>
 </section>
 
 <section class="panel" id="result" style="display:none">
-<h2>🧭 مسیر انجام کار</h2>
-<div class="small" id="summary"></div>
+<div class="tag" id="category">برنامه شخصی</div>
+<h2 id="planTitle">مسیر انجام کار</h2>
+<p class="small" id="summary"></p>
 <div class="progress"><div id="bar"></div></div>
-<div class="small" id="count">۰ از ۰ انجام شده</div>
+<div class="small" id="count"></div>
 <div id="tasks"></div>
+<div class="actions">
+<button class="secondary" onclick="newPlan()">برنامه جدید</button>
+<button class="secondary" onclick="clearChecks()">شروع دوباره</button>
+</div>
+<div style="margin-top:22px">
+<h2>➕ افزودن قدم جدید</h2>
+<div class="row">
+<input id="newTask" placeholder="کار جدید را بنویس...">
+<button onclick="addTask()">افزودن</button>
+</div>
+</div>
 </section>
 
 <section class="panel">
-<h2>💡 رَوَند چه کمکی می‌کند؟</h2>
-<div class="sub">✓ تبدیل هدف به قدم‌های کوچک<br>✓ ساخت فهرست کارهای روزانه<br>✓ پیگیری میزان پیشرفت<br>✓ ذخیره برنامه روی همین دستگاه</div>
+<h2>🧠 رَوَند چه کار می‌کند؟</h2>
+<div class="sub">
+✓ تبدیل هدف به قدم‌های قابل اجرا<br>
+✓ ساخت برنامه متناسب با موضوع هدف<br>
+✓ پیگیری میزان پیشرفت<br>
+✓ ذخیره برنامه روی دستگاه شما
+</div>
 </section>
-<footer>RAVAND AI · نسخه آزمایشی · از فکر تا انجام</footer>
+
+<footer>RAVAND AI · نسخه دوم آزمایشی · از فکر تا انجام</footer>
 </main>
+
 <script>
-let plans=[];
+const KEY='ravand_v2_plan';
+let plan=null;
+
+const templates=[
+{
+keys:['لاغر','وزن','رژیم','چاق','تناسب','کاهش وزن'],
+name:'سلامت و عادت‌های سالم',
+tasks:[
+'هدف سلامت خود را واقع‌بینانه مشخص کن',
+'وعده‌های غذایی متعادل و منظم داشته باش',
+'مصرف آب را در طول روز فراموش نکن',
+'پیاده‌روی یا فعالیت متناسب با توانت را شروع کن',
+'خواب کافی و منظم را در برنامه قرار بده',
+'پیشرفت و احساس خود را در پایان هفته بررسی کن'
+],
+note:'تمرکز این برنامه بر عادت‌های پایدار است، نه گرسنگی یا کاهش وزن سریع. در صورت بیماری یا نیاز پزشکی، برنامه غذایی را با متخصص تنظیم کن.'
+},
+{
+keys:['زبان','انگلیسی','فرانسه','آلمانی','ترکی','یادگیری زبان'],
+name:'یادگیری زبان',
+tasks:[
+'سطح فعلی خود را مشخص کن',
+'هر روز ۱۰ واژه جدید یاد بگیر',
+'روزانه ۱۵ دقیقه گوش دادن به زبان هدف تمرین کن',
+'یک متن کوتاه بخوان و معنی آن را یادداشت کن',
+'با صدای بلند صحبت کردن را تمرین کن',
+'پایان هفته آموخته‌ها را مرور کن'
+],
+note:'پیوستگی در یادگیری از تمرین سنگین و مقطعی مؤثرتر است.'
+},
+{
+keys:['درس','امتحان','کنکور','مطالعه','کتاب','آزمون'],
+name:'مطالعه و پیشرفت تحصیلی',
+tasks:[
+'موضوعات و منابع مورد نیاز را مشخص کن',
+'مطالب را به بخش‌های کوچک تقسیم کن',
+'برای امروز یک بازه مطالعه مشخص کن',
+'پس از مطالعه، از خودت سؤال بپرس',
+'نقاط ضعف را یادداشت و دوباره تمرین کن',
+'پایان هفته میزان یادگیری را ارزیابی کن'
+],
+note:'مطالعه منظم همراه با مرور و تمرین، مسیر پیشرفت را روشن‌تر می‌کند.'
+},
+{
+keys:['ورزش','بدنسازی','عضله','قدرت','دویدن','آمادگی جسمانی'],
+name:'فعالیت بدنی',
+tasks:[
+'هدف ورزشی و سطح فعلی خود را مشخص کن',
+'فعالیت مناسب توان بدنی خود انتخاب کن',
+'با زمان کوتاه و شدت مناسب شروع کن',
+'برای استراحت و ریکاوری زمان بگذار',
+'پیشرفت خود را ثبت کن',
+'در صورت درد یا ناراحتی غیرعادی تمرین را متوقف کن'
+],
+note:'شدت فعالیت را متناسب با توان و شرایط جسمی خود انتخاب کن.'
+},
+{
+keys:['پس انداز','پول','پس‌انداز','مالی','خرج','سرمایه'],
+name:'مدیریت مالی و پس‌انداز',
+tasks:[
+'درآمد و هزینه‌های ماهانه را بنویس',
+'هزینه‌های ضروری و غیرضروری را جدا کن',
+'یک هدف مشخص برای پس‌انداز تعیین کن',
+'مبلغی واقع‌بینانه کنار بگذار',
+'هزینه‌های روزانه را ثبت کن',
+'پایان هفته وضعیت مالی را بررسی کن'
+],
+note:'قدم‌های کوچک و منظم می‌توانند به مدیریت بهتر پول کمک کنند.'
+}
+];
+
 function makePlan(){
 const goal=document.getElementById('goal').value.trim();
-if(!goal){alert('اول هدفت را بنویس.');return;}
-plans=[
-'هدف را دقیق و روشن مشخص کن',
-'کارهای لازم برای رسیدن به هدف را فهرست کن',
+if(!goal){alert('لطفاً ابتدا هدفت را بنویس.');return;}
+const match=templates.find(t=>t.keys.some(k=>goal.includes(k)));
+const selected=match||{
+name:'برنامه عمومی پیشرفت',
+tasks:[
+'هدفت را دقیق و قابل اندازه‌گیری تعریف کن',
+'کارهای لازم برای رسیدن به هدف را بنویس',
 'اولین قدم کوچک را همین امروز انجام بده',
 'برای ادامه مسیر زمان مشخص کن',
-'پیشرفتت را بررسی و برنامه را اصلاح کن'
-];
-document.getElementById('summary').textContent='برنامه پیشنهادی برای: '+goal;
-document.getElementById('result').style.display='block';
-render();
-document.getElementById('result').scrollIntoView({behavior:'smooth'});
-}
-function render(){
-const box=document.getElementById('tasks');
-box.innerHTML='';
-plans.forEach((p,i)=>{
-const label=document.createElement('label');
-label.className='task';
-const check=document.createElement('input');
-check.type='checkbox';
-check.checked=!!JSON.parse(localStorage.getItem('ravand_done')||'{}')[i];
-check.onchange=()=>save();
-const span=document.createElement('span');
-span.textContent=p;
-label.append(check,span);
-if(check.checked)label.classList.add('done');
-box.append(label);
-});
-updateProgress();
+'پیشرفت خود را در پایان هفته بررسی کن'
+],
+note:'این برنامه یک نقطه شروع است؛ قدم‌ها را مطابق شرایط خودت تغییر بده.'
+};
+plan={goal:goal,name:selected.name,note:selected.note,tasks:selected.tasks.map(t=>({text:t,done:false}))};
+save();
+showPlan();
 }
 function save(){
-const values=[...document.querySelectorAll('#tasks input')].map(x=>x.checked);
-localStorage.setItem('ravand_done',JSON.stringify(values));
-render();
+localStorage.setItem(KEY,JSON.stringify(plan));
 }
-function updateProgress(){
-const checks=[...document.querySelectorAll('#tasks input')];
-const done=checks.filter(x=>x.checked).length;
-document.getElementById('bar').style.width=(checks.length?done/checks.length*100:0)+'%';
-document.getElementById('count').textContent=done+' از '+checks.length+' کار انجام شده';
+function load(){
+try{
+const saved=localStorage.getItem(KEY);
+if(saved){plan=JSON.parse(saved);showPlan();}
+}catch(e){plan=null;}
 }
+function showPlan(){
+if(!plan)return;
+document.getElementById('result').style.display='block';
+document.getElementById('category').textContent=plan.name;
+document.getElementById('planTitle').textContent='مسیر انجام کار';
+document.getElementById('summary').textContent='برنامه پیشنهادی برای: '+plan.goal;
+const box=document.getElementById('tasks');
+box.innerHTML='';
+plan.tasks.forEach((task,i)=>{
+const label=document.createElement('label');
+label.className='task'+(task.done?' done':'');
+const check=document.createElement('input');
+check.type='checkbox';
+check.checked=task.done;
+check.onchange=()=>{
+plan.tasks[i].done=check.checked;
+save();
+showPlan();
+};
+const span=document.createElement('span');
+span.textContent=task.text;
+label.append(check,span);
+box.append(label);
+});
+const done=plan.tasks.filter(t=>t.done).length;
+const total=plan.tasks.length;
+document.getElementById('bar').style.width=(total?done/total*100:0)+'%';
+document.getElementById('count').textContent=done+' از '+total+' کار انجام شده';
+const note=document.getElementById('planNote');
+if(note)note.remove();
+const p=document.createElement('p');
+p.id='planNote';
+p.className='small';
+p.textContent=plan.note;
+box.after(p);
+}
+function addTask(){
+if(!plan)return;
+const input=document.getElementById('newTask');
+const value=input.value.trim();
+if(!value){alert('متن قدم جدید را بنویس.');return;}
+plan.tasks.push({text:value,done:false});
+input.value='';
+save();
+showPlan();
+}
+function clearChecks(){
+if(!plan)return;
+if(!confirm('همه تیک‌ها برداشته شوند؟'))return;
+plan.tasks.forEach(t=>t.done=false);
+save();
+showPlan();
+}
+function newPlan(){
+if(!confirm('برنامه فعلی با برنامه جدید جایگزین شود؟'))return;
+plan=null;
+localStorage.removeItem(KEY);
+document.getElementById('result').style.display='none';
+document.getElementById('goal').value='';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+load();
 </script>
 </body>
 </html>
-
