@@ -1,395 +1,214 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#081426">
-<title>رَوَند | RAVAND AI</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#071426;color:#f4f8ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
-.container{width:100%;max-width:760px;margin:auto;padding:22px 16px 50px}
-header{text-align:center;padding:24px 10px 28px}
-.logo{font-size:38px;font-weight:bold;letter-spacing:2px;color:#65d5ff}
-.sub{color:#91a9c5;font-size:13px;margin-top:10px}
-.card{background:#10223a;border:1px solid #203b59;border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 12px 35px #0002}
-h2{font-size:18px;margin:0 0 15px}
-p{line-height:1.9;color:#b8c9dc;font-size:13px}
-label{display:block;font-size:13px;color:#c5d6e9;margin:15px 0 8px}
-input,textarea,select{width:100%;background:#08182b;color:white;border:1px solid #294662;border-radius:12px;padding:14px;font:14px Tahoma;outline:none}
-textarea{resize:vertical;min-height:85px;line-height:1.8}
-input:focus,textarea:focus,select:focus{border-color:#43c9f5}
-select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2365d5ff' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;padding-left:38px}
-button{border:0;border-radius:12px;padding:14px 18px;font:bold 14px Tahoma;cursor:pointer}
-.primary{width:100%;background:linear-gradient(120deg,#27b8e8,#5275f5);color:white;margin-top:18px}
-.secondary{background:#203b59;color:#d9ecff}
-button:disabled{opacity:.5;cursor:wait}
-.hidden{display:none!important}
-.status{text-align:center;color:#72d7ff;font-size:13px;margin:15px 0}
-.question{margin:18px 0}
-.question p{color:#f0f6ff;font-size:14px;margin:0 0 9px}
-.progress{height:9px;background:#20364f;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress span{display:block;height:100%;background:#42d0f4;width:0%;transition:.3s}
-.task{display:flex;align-items:flex-start;gap:12px;padding:14px 4px;border-bottom:1px solid #263d57}
-.task:last-child{border:0}
-.task input{width:20px;height:20px;accent-color:#42d0f4;flex-shrink:0;margin-top:3px}
-.task-text{font-size:13px;line-height:1.9;flex:1}
-.task.done .task-text{text-decoration:line-through;color:#8296ac}
-.day{font-size:12px;color:#66d5ff;margin-bottom:5px}
-.meta{font-size:11px;color:#91a9c5;margin-top:5px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.actions button{flex:1}
-.error{color:#ff9292;text-align:center;font-size:13px;line-height:1.8}
-.footer{text-align:center;color:#607b98;font-size:11px;margin-top:30px}
-#loadingBox{border-color:#28618a;text-align:center}
-.loadingIcon{font-size:30px;animation:pulse 1.4s infinite}
-@keyframes pulse{50%{transform:scale(1.13);opacity:.6}}
-.loadingTitle{font-size:16px;font-weight:bold;color:#72d7ff;margin:12px 0}
-.loadingMessage{font-size:12px;color:#b8c9dc;line-height:1.9}
-.loadingTrack{height:8px;background:#20364f;border-radius:20px;overflow:hidden;margin:18px 0 10px}
-.loadingTrack span{display:block;width:35%;height:100%;background:linear-gradient(90deg,#27b8e8,#8b9cff,#27b8e8);background-size:200% 100%;border-radius:20px;animation:move 1.5s linear infinite}
-@keyframes move{from{transform:translateX(300%)}to{transform:translateX(-300%)}}
-.timer{font-size:25px;font-weight:bold;color:#fff;direction:ltr;display:inline-block;margin-top:8px;font-variant-numeric:tabular-nums}
-.loadingHint{font-size:11px;color:#91a9c5;margin-top:12px;line-height:1.9}
-</style>
-</head>
-<body>
-<div class="container">
-<header>
-<div class="logo">✦ رَوَند</div>
-<div class="sub">RAVAND AI | از فکر تا انجام؛ مسیرت را روشن کن.</div>
-</header>
 
-<section class="card" id="startBox">
-<h2>🎯 هدفت را به رَوَند بگو</h2>
-<p>هر هدفی داری بنویس. رَوَند ابتدا شرایطت را می‌شناسد و بعد برایت یک مسیر عملی طراحی می‌کند.</p>
-<label for="goal">هدف تو چیست؟</label>
-<textarea id="goal" placeholder="مثلاً می‌خواهم زبان انگلیسی را از صفر یاد بگیرم..."></textarea>
-<label for="days">مدت برنامه</label>
-<select id="days">
-<option value="7">۷ روز</option>
-<option value="14">۱۴ روز</option>
-<option value="30" selected>۳۰ روز</option>
-<option value="60">۶۰ روز</option>
-<option value="90">۹۰ روز</option>
-</select>
-<button class="primary" id="startBtn" onclick="startInterview()">شناخت من و هدفم ✨</button>
-</section>
+export default {
+  async fetch(request, env) {
+    const CORS = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    };
 
-<section class="card hidden" id="interviewBox">
-<h2>🧠 شناخت بهتر تو</h2>
-<p id="intro">برای طراحی یک برنامه دقیق، به چند سؤال پاسخ بده.</p>
-<div id="questions"></div>
-<button class="primary" id="planBtn" onclick="generatePlan()">ساخت برنامه اختصاصی من 🚀</button>
-</section>
+    function send(data, status = 200) {
+      return new Response(JSON.stringify(data), {
+        status,
+        headers: {
+          ...CORS,
+          "Content-Type": "application/json; charset=utf-8"
+        }
+      });
+    }
 
-<section class="card hidden" id="loadingBox">
-<div class="loadingIcon">✦</div>
-<div class="loadingTitle">رَوَند در حال فکر کردن است</div>
-<div class="loadingMessage" id="loadingMessage">در حال بررسی اطلاعات...</div>
-<div class="loadingTrack"><span></span></div>
-<div class="meta">زمان سپری‌شده</div>
-<div class="timer" id="timer">00:00</div>
-<div class="loadingHint">لطفاً صبر کن و صفحه را نبند.<br>ساخت برنامه اختصاصی ممکن است کمی زمان ببرد.</div>
-</section>
+    function parseAI(result) {
+      let content =
+        result?.choices?.[0]?.message?.content ||
+        result?.response ||
+        result?.output ||
+        "";
 
-<section class="card hidden" id="planBox">
-<h2 id="planTitle">برنامه اختصاصی تو</h2>
-<p id="summary"></p>
-<div class="progress"><span id="progressBar"></span></div>
-<div id="progressText" class="meta"></div>
-<div id="tasks"></div>
-<div id="advice"></div>
-<div class="actions">
-<button class="secondary" onclick="newPlan()">برنامه جدید</button>
-<button class="secondary" onclick="resetChecks()">شروع دوباره</button>
-</div>
-</section>
+      if (Array.isArray(content)) {
+        content = content.map(x => x.text || "").join("");
+      }
 
-<div id="status" class="status"></div>
-<div id="error" class="error"></div>
-<div class="footer">RAVAND AI · هوشمندانه شروع کن، پیوسته ادامه بده.</div>
-</div>
+      content = String(content)
+        .replace(/```json/gi, "")
+        .replace(/```/g, "")
+        .trim();
 
-<script>
-const API="https://ravandai-brain.omid-senatour.workers.dev/plan";
-let currentGoal="";
-let currentDays=30;
-let currentQuestions=[];
-let currentTasks=[];
-let timerInterval=null;
-let loadingStart=0;
-let messageInterval=null;
+      const first = content.indexOf("{");
+      const last = content.lastIndexOf("}");
 
-const $=id=>document.getElementById(id);
+      if (first < 0 || last < first) {
+        throw new Error("پاسخ هوش مصنوعی JSON معتبر ندارد");
+      }
 
-function showError(message){
-$("error").textContent=message;
-$("status").textContent="";
+      return JSON.parse(content.slice(first, last + 1));
+    }
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: CORS });
+    }
+
+    if (request.method === "GET") {
+      return send({
+        app: "RAVAND AI",
+        status: "online",
+        version: "5.1",
+        model: "@cf/zai-org/glm-4.7-flash"
+      });
+    }
+
+    if (request.method !== "POST") {
+      return send({ error: "Method not allowed" }, 405);
+    }
+
+    try {
+      const body = await request.json();
+
+      const goal = String(body.goal || "").trim();
+      const mode = body.mode || "plan";
+      const days = Math.min(90, Math.max(7, Number(body.days) || 30));
+      const answers = Array.isArray(body.answers) ? body.answers : [];
+
+      if (goal.length < 4) {
+        return send({ error: "لطفاً هدف خود را واضح‌تر وارد کنید." }, 400);
+      }
+
+      if (mode !== "interview" && mode !== "plan") {
+        return send({ error: "حالت درخواست نامعتبر است." }, 400);
+      }
+
+      let prompt = "";
+
+      if (mode === "interview") {
+        prompt = `
+تو مغز هوشمند برنامه رَوَند هستی.
+نام تو رَوَند است و وظیفه‌ات شناخت هدف و شرایط کاربر است.
+
+هدف کاربر:
+${goal}
+
+مدت برنامه:
+${days} روز
+
+وظیفه:
+۴ سؤال کوتاه، هوشمند و اختصاصی درباره هدف کاربر طراحی کن.
+سؤال‌ها باید به شناخت سطح فعلی، زمان آزاد، امکانات، محدودیت‌ها و نتیجه مورد انتظار کمک کنند.
+سؤال تکراری یا بی‌ربط نپرس.
+سؤال‌ها باید ساده، قابل فهم و کاربردی باشند.
+
+فقط JSON معتبر فارسی برگردان:
+{
+"title":"شناخت هدف",
+"intro":"برای طراحی برنامه بهتر، به این سؤال‌ها پاسخ بده.",
+"questions":[
+"سؤال اول",
+"سؤال دوم",
+"سؤال سوم",
+"سؤال چهارم"
+]
 }
 
-function setLoading(button,loading,text){
-button.disabled=loading;
-button.textContent=loading?"در حال پردازش...":text;
+هیچ متن اضافه‌ای خارج از JSON ننویس.
+`;
+      } else {
+        const cleanAnswers = answers
+          .map((a, i) => `${i + 1}. ${String(a).slice(0, 1000)}`)
+          .join("\n");
+
+        prompt = `
+تو مغز برنامه‌ریزی هوشمند رَوَند هستی.
+وظیفه تو طراحی یک برنامه واقعی، کاربردی و شخصی‌سازی‌شده است.
+
+هدف کاربر:
+${goal}
+
+مدت برنامه:
+${days} روز
+
+پاسخ‌های کاربر به سؤال‌ها:
+${cleanAnswers || "پاسخی ثبت نشده است."}
+
+قوانین مهم:
+- دقیقاً ${days} فعالیت روزانه تولید کن.
+- هر روز فقط یک فعالیت مشخص و قابل انجام داشته باشد.
+- فعالیت‌ها به ترتیب منطقی و از آسان به دشوار باشند.
+- برنامه با شرایط و پاسخ‌های کاربر هماهنگ باشد.
+- زمان فعالیت‌ها واقع‌بینانه باشد.
+- فعالیت تکراری و بی‌هدف تولید نکن.
+- برای هر روز شماره روز را مشخص کن.
+- از توصیه‌های غیرعملی و وعده‌های غیرواقعی خودداری کن.
+- متن فعالیت‌ها کوتاه، روشن و اجرایی باشد.
+- پاسخ‌ها و تمام متن‌ها فارسی باشند.
+- خروجی فقط JSON معتبر باشد.
+- هیچ توضیحی بیرون از JSON ننویس.
+
+ساختار خروجی:
+{
+"title":"عنوان جذاب برنامه",
+"summary":"توضیح کوتاه درباره مسیر و روش اجرای برنامه",
+"tasks":[
+{"day":1,"text":"فعالیت روز اول","duration":"۲۰ دقیقه"},
+{"day":2,"text":"فعالیت روز دوم","duration":"۳۰ دقیقه"}
+],
+"advice":"یک توصیه مهم و کاربردی"
 }
 
-async function requestAI(data){
-const response=await fetch(API,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify(data)
-});
-const result=await response.json();
-if(!response.ok||result.status==="error"){
-throw new Error(result.error||result.message||"ارتباط با هوش مصنوعی ناموفق بود.");
-}
-return result;
-}
+آرایه tasks باید دقیقاً ${days} عضو داشته باشد.
+`;
+      }
 
-function startWaiting(messages){
-stopWaiting();
-$("loadingBox").classList.remove("hidden");
-$("status").textContent="";
-$("error").textContent="";
-loadingStart=Date.now();
-let index=0;
-$("loadingMessage").textContent=messages[0];
-function updateTimer(){
-const seconds=Math.floor((Date.now()-loadingStart)/1000);
-const min=String(Math.floor(seconds/60)).padStart(2,"0");
-const sec=String(seconds%60).padStart(2,"0");
-$("timer").textContent=min+":"+sec;
-}
-updateTimer();
-timerInterval=setInterval(updateTimer,1000);
-messageInterval=setInterval(()=>{
-index=(index+1)%messages.length;
-$("loadingMessage").textContent=messages[index];
-},4500);
-}
+      const maxTokens = mode === "interview"
+        ? 1200
+        : Math.min(6500, Math.max(2500, days * 65));
 
-function stopWaiting(){
-if(timerInterval)clearInterval(timerInterval);
-if(messageInterval)clearInterval(messageInterval);
-timerInterval=null;
-messageInterval=null;
-$("loadingBox").classList.add("hidden");
-}
+      const result = await env.AI.run(
+        "@cf/zai-org/glm-4.7-flash",
+        {
+          prompt,
+          max_completion_tokens: maxTokens,
+          temperature: 0.4
+        }
+      );
 
-async function startInterview(){
-currentGoal=$("goal").value.trim();
-currentDays=Number($("days").value);
+      const data = parseAI(result);
 
-if(currentGoal.length<4){
-showError("لطفاً هدفت را واضح‌تر بنوی.");
-return;
-}
+      if (mode === "interview") {
+        if (!Array.isArray(data.questions) || !data.questions.length) {
+          throw new Error("سؤال‌های معتبر دریافت نشد.");
+        }
 
-const btn=$("startBtn");
-setLoading(btn,true,"شناخت من و هدفم ✨");
-$("error").textContent="";
-$("interviewBox").classList.add("hidden");
-$("planBox").classList.add("hidden");
+        return send({
+          status: "interview_ready",
+          title: data.title || "شناخت هدف",
+          intro: data.intro || "به سؤال‌ها پاسخ بده.",
+          questions: data.questions
+        });
+      }
 
-startWaiting([
-"در حال بررسی هدف تو...",
-"در حال شناخت نیازها و شرایطت...",
-"در حال آماده‌سازی سؤال‌های اختصاصی...",
-"تقریباً آماده‌ایم؛ کمی صبر کن..."
-]);
+      if (!Array.isArray(data.tasks) || !data.tasks.length) {
+        throw new Error("فعالیت‌های برنامه دریافت نشد.");
+      }
 
-try{
-const data=await requestAI({
-mode:"interview",
-goal:currentGoal,
-days:currentDays
-});
+      const tasks = data.tasks.slice(0, days).map((task, index) => ({
+        day: Number(task.day) || index + 1,
+        text: String(task.text || task.task || "فعالیت روزانه"),
+        duration: String(task.duration || ""),
+        done: false
+      }));
 
-if(!Array.isArray(data.questions)||!data.questions.length){
-throw new Error("هوش مصنوعی سؤال معتبری برنگرداند. دوباره تلاش کن.");
-}
+      return send({
+        status: "success",
+        title: data.title || "برنامه اختصاصی تو",
+        summary: data.summary || "برنامه تو آماده است.",
+        tasks,
+        advice: data.advice || ""
+      });
 
-currentQuestions=data.questions;
-$("intro").textContent=data.intro||"به این چند سؤال پاسخ بده تا برنامه دقیق‌تری بسازیم.";
-$("questions").innerHTML="";
-
-currentQuestions.forEach((item,index)=>{
-const question=typeof item==="string"?item:(item.question||item.text||"سؤال "+(index+1));
-const div=document.createElement("div");
-div.className="question";
-const title=document.createElement("p");
-title.textContent=(index+1)+". "+question;
-const answer=document.createElement("textarea");
-answer.placeholder="پاسخ تو...";
-answer.dataset.index=index;
-div.append(title,answer);
-$("questions").appendChild(div);
-});
-
-$("interviewBox").classList.remove("hidden");
-stopWaiting();
-$("interviewBox").scrollIntoView({behavior:"smooth"});
-}catch(error){
-stopWaiting();
-showError(error.message||"خطا در دریافت سؤال‌ها.");
-}finally{
-setLoading(btn,false,"شناخت من و هدفم ✨");
-}
-}
-
-async function generatePlan(){
-const answers=[...$("questions").querySelectorAll("textarea")].map(x=>x.value.trim());
-
-if(answers.some(x=>!x)){
-showError("لطفاً به همه سؤال‌ها پاسخ بده.");
-return;
-}
-
-const btn=$("planBtn");
-setLoading(btn,true,"ساخت برنامه اختصاصی من 🚀");
-$("error").textContent="";
-startWaiting([
-"در حال تحلیل پاسخ‌های تو...",
-"در حال بررسی شرایط و اولویت‌ها...",
-"در حال طراحی مسیر رسیدن به هدف...",
-"در حال تنظیم فعالیت‌های روزانه...",
-"در حال آماده‌سازی برنامه نهایی..."
-]);
-
-try{
-const data=await requestAI({
-mode:"plan",
-goal:currentGoal,
-days:currentDays,
-answers:answers
-});
-
-if(!Array.isArray(data.tasks)||!data.tasks.length){
-throw new Error("برنامه معتبری دریافت نشد. دوباره تلاش کن.");
-}
-
-currentTasks=data.tasks.map((task,index)=>({
-day:task.day||index+1,
-text:task.text||task.task||"فعالیت روزانه",
-duration:task.duration||"",
-done:false
-}));
-
-$("planTitle").textContent=data.title||"برنامه اختصاصی تو";
-$("summary").textContent=data.summary||"مسیر تو آماده است. قدم‌به‌قدم پیش برو.";
-$("advice").textContent=data.advice?"💡 نکته رَوَند: "+data.advice:"";
-renderTasks();
-
-$("planBox").classList.remove("hidden");
-stopWaiting();
-$("planBox").scrollIntoView({behavior:"smooth"});
-savePlan();
-}catch(error){
-stopWaiting();
-showError(error.message||"ساخت برنامه با خطا مواجه شد.");
-}finally{
-setLoading(btn,false,"ساخت برنامه اختصاصی من 🚀");
-}
-}
-
-function renderTasks(){
-$("tasks").innerHTML="";
-currentTasks.forEach(task=>{
-const row=document.createElement("div");
-row.className="task"+(task.done?" done":"");
-
-const check=document.createElement("input");
-check.type="checkbox";
-check.checked=task.done;
-check.addEventListener("change",()=>{
-task.done=check.checked;
-renderTasks();
-savePlan();
-});
-
-const content=document.createElement("div");
-content.className="task-text";
-
-const day=document.createElement("div");
-day.className="day";
-day.textContent="روز "+task.day;
-
-const txt=document.createElement("div");
-txt.textContent=task.text;
-content.append(day,txt);
-
-if(task.duration){
-const duration=document.createElement("div");
-duration.className="meta";
-duration.textContent="⏱ "+task.duration;
-content.appendChild(duration);
-}
-
-row.append(check,content);
-$("tasks").appendChild(row);
-});
-
-const done=currentTasks.filter(t=>t.done).length;
-const percent=Math.round(done/currentTasks.length*100);
-$("progressBar").style.width=percent+"%";
-$("progressText").textContent="پیشرفت: "+percent+"٪ · "+done+" از "+currentTasks.length+" فعالیت انجام شده";
-}
-
-function savePlan(){
-try{
-localStorage.setItem("ravand_v5_plan",JSON.stringify({
-goal:currentGoal,
-days:currentDays,
-tasks:currentTasks,
-title:$("planTitle").textContent,
-summary:$("summary").textContent,
-advice:$("advice").textContent
-}));
-}catch(e){}
-}
-
-function loadPlan(){
-try{
-const saved=JSON.parse(localStorage.getItem("ravand_v5_plan")||"null");
-if(!saved||!Array.isArray(saved.tasks)||!saved.tasks.length)return;
-currentGoal=saved.goal||"";
-currentDays=saved.days||30;
-currentTasks=saved.tasks;
-$("planTitle").textContent=saved.title||"برنامه اختصاصی تو";
-$("summary").textContent=saved.summary||"";
-$("advice").textContent=saved.advice||"";
-$("goal").value=currentGoal;
-$("days").value=String(currentDays);
-renderTasks();
-$("planBox").classList.remove("hidden");
-}catch(e){}
-}
-
-function resetChecks(){
-currentTasks.forEach(t=>t.done=false);
-renderTasks();
-savePlan();
-}
-
-function newPlan(){
-stopWaiting();
-$("planBox").classList.add("hidden");
-$("interviewBox").classList.add("hidden");
-$("startBox").classList.remove("hidden");
-$("goal").value="";
-$("error").textContent="";
-$("status").textContent="";
-currentTasks=[];
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
-document.querySelectorAll("select").forEach(select=>{
-select.addEventListener("change",()=>{
-select.blur();
-});
-});
-
-loadPlan();
-</script>
-</body>
-</html>
+    } catch (error) {
+      return send({
+        status: "error",
+        error: "در پردازش درخواست مشکلی پیش آمد.",
+        detail: String(error.message || error)
+      }, 500);
+    }
+  }
+};
