@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -13,18 +12,12 @@
 
 <style>
 :root{
- --bg:#071321;
- --bg2:#0a1c30;
- --panel:rgba(16,35,57,.82);
- --panel2:#122b45;
+ --bg:#071321;--bg2:#0a1c30;
+ --panel:rgba(16,35,57,.82);--panel2:#122b45;
  --line:rgba(132,177,215,.15);
- --cyan:#53e2d0;
- --blue:#55aaff;
- --purple:#9b8cff;
- --text:#edf6ff;
- --muted:#91a9c2;
- --green:#51dba2;
- --red:#ff858e;
+ --cyan:#53e2d0;--blue:#55aaff;--purple:#9b8cff;
+ --text:#edf6ff;--muted:#91a9c2;
+ --green:#51dba2;--red:#ff858e;
  --shadow:0 18px 55px rgba(0,0,0,.2);
 }
 *{box-sizing:border-box}
@@ -41,21 +34,16 @@ button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}
 .container{max-width:980px;margin:auto;padding:18px 16px 55px}
-header{
- position:relative;text-align:center;padding:30px 12px 25px;
- overflow:hidden;
-}
+header{position:relative;text-align:center;padding:30px 12px 25px;overflow:hidden}
 .header-glow{
  position:absolute;width:220px;height:120px;top:0;left:50%;
- transform:translateX(-50%);
- background:rgba(65,205,220,.13);filter:blur(55px);
- pointer-events:none;
+ transform:translateX(-50%);background:rgba(65,205,220,.13);
+ filter:blur(55px);pointer-events:none;
 }
 .brand{position:relative;display:flex;align-items:center;justify-content:center;gap:13px}
 .logo{
  width:68px;height:68px;display:grid;place-items:center;
- border:1px solid rgba(115,236,230,.45);
- border-radius:23px;
+ border:1px solid rgba(115,236,230,.45);border-radius:23px;
  background:linear-gradient(145deg,#173e57,#10283f);
  box-shadow:0 10px 38px rgba(54,211,213,.19),inset 0 1px 15px #ffffff0b;
 }
@@ -73,10 +61,9 @@ h1{font-size:29px;font-weight:900;margin:0;letter-spacing:.5px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
 .nav{
  display:grid;grid-template-columns:repeat(5,1fr);gap:9px;
- margin:8px 0 19px;padding:8px;
- border:1px solid var(--line);border-radius:19px;
- background:rgba(10,27,45,.75);backdrop-filter:blur(16px);
- position:sticky;top:8px;z-index:10;
+ margin:8px 0 19px;padding:8px;border:1px solid var(--line);
+ border-radius:19px;background:rgba(10,27,45,.75);
+ backdrop-filter:blur(16px);position:sticky;top:8px;z-index:10;
 }
 .nav button{
  border:1px solid transparent;border-radius:13px;
@@ -99,8 +86,7 @@ h1{font-size:29px;font-weight:900;margin:0;letter-spacing:.5px}
 }
 .card:before{
  content:"";position:absolute;top:0;right:25px;width:75px;height:1px;
- background:linear-gradient(90deg,transparent,var(--cyan),transparent);
- opacity:.7;
+ background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.7;
 }
 .card h2{font-size:18px;margin:0 0 10px;font-weight:800}
 .card h3{font-size:15px;margin:0 0 8px}
@@ -120,8 +106,7 @@ select option{background:#10243a;color:white}
  width:100%;border:0;border-radius:14px;padding:14px 16px;
  color:#061723;font-weight:800;
  background:linear-gradient(100deg,#58e2ce,#54aaff);
- box-shadow:0 8px 25px #4cbfce20;
- margin-top:15px;transition:.2s;
+ box-shadow:0 8px 25px #4cbfce20;margin-top:15px;transition:.2s;
 }
 .primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .secondary{
@@ -129,66 +114,48 @@ select option{background:#10243a;color:white}
  color:var(--text);background:#17334e;margin:7px 4px 0 0;
 }
 .secondary:hover{border-color:#4eabc4;background:#1a3b59}
+.secondary:disabled{opacity:.5;cursor:wait}
 .danger{border-color:#713b49;color:#ffaaaa}
 .hidden{display:none!important}
-.question{
- background:#091b2e;border:1px solid var(--line);
- border-radius:15px;padding:14px;margin:12px 0;
-}
+.question{background:#091b2e;border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0}
 .question p{margin:0 0 9px;font-size:14px;line-height:1.9}
-.task{
- display:flex;align-items:flex-start;gap:12px;
- padding:14px 3px;border-bottom:1px solid var(--line);
-}
+.task{display:flex;align-items:flex-start;gap:12px;padding:14px 3px;border-bottom:1px solid var(--line)}
 .task:last-child{border:0}
 .task input{width:20px;height:20px;accent-color:#4ed9a2;margin-top:5px;flex-shrink:0}
 .task.done .task-text{text-decoration:line-through;color:#7895aa}
 .task-text{font-size:14px;line-height:1.9;flex:1}
 .task small{display:block;color:var(--cyan);font-size:11px;margin-bottom:3px}
 .progress{height:9px;background:#1c3851;border-radius:30px;overflow:hidden;margin:13px 0}
-.progress>div{
- height:100%;width:0%;
- background:linear-gradient(90deg,var(--cyan),var(--blue));
- border-radius:30px;transition:width .4s;
-}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:30px;transition:width .4s}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
-.stat{
- background:linear-gradient(145deg,#102b45,#0b2036);
- border:1px solid var(--line);border-radius:17px;padding:17px 7px;text-align:center;
-}
+.stat{background:linear-gradient(145deg,#102b45,#0b2036);border:1px solid var(--line);border-radius:17px;padding:17px 7px;text-align:center}
 .stat strong{display:block;font-size:25px;color:var(--cyan);font-weight:800}
 .stat span{font-size:11px;color:var(--muted)}
-.item{
- border:1px solid var(--line);background:rgba(7,25,43,.75);
- border-radius:15px;padding:14px;margin:10px 0;line-height:1.9;
-}
+.item{border:1px solid var(--line);background:rgba(7,25,43,.75);border-radius:15px;padding:14px;margin:10px 0;line-height:1.9}
 .chatlog{
  height:340px;overflow-y:auto;background:#081a2c;
  border:1px solid var(--line);border-radius:16px;padding:13px;
+ scroll-behavior:smooth;
 }
-.msg{
- padding:11px 13px;border-radius:15px;margin:9px 0;
- max-width:90%;font-size:13px;line-height:2;white-space:pre-wrap;
-}
+.msg{padding:11px 13px;border-radius:15px;margin:9px 0;max-width:90%;font-size:13px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.me{background:#17466a;margin-right:auto;border-bottom-left-radius:5px}
 .msg.ai{background:#153a37;margin-left:auto;border-bottom-right-radius:5px}
-.row{display:flex;gap:9px;align-items:center}
-.row input{flex:1;min-width:0}
+.msg.pending{opacity:.7}
+.chat-compose{display:flex;gap:9px;align-items:center;margin-top:12px}
+.chat-compose input{flex:1;min-width:0}
+.chat-send{
+ flex-shrink:0;min-width:76px;border:0;border-radius:12px;
+ padding:12px 15px;color:#061723;font-weight:800;
+ background:linear-gradient(100deg,#58e2ce,#54aaff);
+}
+.chat-send:disabled{opacity:.5;cursor:wait}
+.chat-hint{font-size:11px;color:var(--muted);margin-top:9px;text-align:center}
 .notice{color:var(--muted);font-size:12px;text-align:center;margin:15px 0}
 .error{color:#ffb1b5;background:#481f2b;border:1px solid #8e4653;padding:12px;border-radius:13px;font-size:13px;line-height:1.9;margin-top:12px}
 .success{color:#91efc0}
-.section-label{
- color:var(--cyan);font-size:11px;font-weight:700;
- letter-spacing:1px;margin-bottom:8px;
-}
-.feature-line{
- display:flex;align-items:center;gap:10px;
- color:#c6d9e9;font-size:12px;margin-top:15px;
-}
-.feature-icon{
- width:27px;height:27px;display:grid;place-items:center;
- border-radius:9px;background:#1b4052;color:var(--cyan);
-}
+.section-label{color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:8px}
+.feature-line{display:flex;align-items:center;gap:10px;color:#c6d9e9;font-size:12px;margin-top:15px}
+.feature-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#1b4052;color:var(--cyan)}
 footer{text-align:center;color:#7189a4;font-size:11px;padding:24px 10px}
 @media(max-width:600px){
  .container{padding:9px 10px 35px}
@@ -202,7 +169,8 @@ footer{text-align:center;color:#7189a4;font-size:11px;padding:24px 10px}
  .stats{gap:7px}
  .stat{padding:14px 4px}
  .stat strong{font-size:21px}
- .row{gap:6px}
+ .chat-compose{gap:6px}
+ .chat-send{min-width:65px;padding:11px 10px}
 }
 @media(max-width:370px){
  .nav button{font-size:9px}
@@ -226,8 +194,7 @@ footer{text-align:center;color:#7189a4;font-size:11px;padding:24px 10px}
       <stop offset="1" stop-color="#58A9FF"/>
      </linearGradient>
     </defs>
-    <path d="M22 72V29C22 23 27 18 33 18H53C68 18 77 27 77 40C77 51 70 58 59 60L79 81"
-      stroke="url(#ravandGradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 72V29C22 23 27 18 33 18H53C68 18 77 27 77 40C77 51 70 58 59 60L79 81" stroke="url(#ravandGradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M22 49H48" stroke="url(#ravandGradient)" stroke-width="8" stroke-linecap="round"/>
     <circle cx="79" cy="81" r="6" fill="#65F2D8"/>
     <circle cx="22" cy="72" r="4" fill="#58A9FF"/>
@@ -349,13 +316,14 @@ footer{text-align:center;color:#7189a4;font-size:11px;padding:24px 10px}
   <div class="section-label">AI CONVERSATION</div>
   <h2>💬 گفت‌وگو با رَوَند</h2>
   <p class="muted">هر سؤالی درباره هدف، برنامه‌ریزی یا مسیر پیشرفتت داری بپرس.</p>
-  <div class="chatlog" id="chatLog">
+  <div class="chatlog" id="chatLog" aria-live="polite">
    <div class="msg ai">سلام! من رَوَند هستم. خوشحالم که اینجایی. چطور می‌توانم کمکت کنم؟</div>
   </div>
-  <div class="row" style="margin-top:12px">
-   <input id="chatInput" placeholder="پیامت را بنویس..." onkeydown="if(event.key==='Enter')sendChat()">
-   <button class="secondary" onclick="sendChat()">ارسال ↑</button>
+  <div class="chat-compose">
+   <input id="chatInput" autocomplete="off" placeholder="پیامت را بنویس..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendChat()}">
+   <button class="chat-send" id="chatSendBtn" onclick="sendChat()">ارسال ↑</button>
   </div>
+  <div class="chat-hint" id="chatHint">می‌توانی چندین پیام پشت سر هم بفرستی.</div>
  </div>
 </section>
 
@@ -370,29 +338,44 @@ const PLAN_KEY = "ravand_current_plan_v12";
 function makeId(){
  return "ravand_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);
 }
+
 let userId=localStorage.getItem(USER_KEY);
-if(!userId){userId=makeId();localStorage.setItem(USER_KEY,userId)}
+if(!userId){
+ userId=makeId();
+ localStorage.setItem(USER_KEY,userId);
+}
 
 let currentPlan=null;
 let currentGoal="";
 let currentDays=30;
 let interviewQuestions=[];
 let chatBusy=false;
+let chatHistory=[];
 
 function el(id){return document.getElementById(id)}
+
 function showError(message,target="homeError"){
  el(target).innerHTML='<div class="error">'+escapeHTML(message)+'</div>';
 }
-function clearError(target="homeError"){el(target).innerHTML=""}
+
+function clearError(target="homeError"){
+ el(target).innerHTML="";
+}
+
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
  }[c]));
 }
-function faNumber(n){return Number(n||0).toLocaleString("fa-IR")}
+
+function faNumber(n){
+ return Number(n||0).toLocaleString("fa-IR");
+}
+
 function getTasks(plan){
  return Array.isArray(plan?.tasks)?plan.tasks:[];
 }
+
 function normalizePlan(data){
  return {
   ...data,
@@ -404,27 +387,40 @@ function normalizePlan(data){
   }))
  };
 }
-async function api(payload){
+
+// API با امکان لغو درخواست در صورت طولانی شدن
+async function api(payload,options={}){
  const response=await fetch(API,{
   method:"POST",
   headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({...payload,userId})
+  body:JSON.stringify({...payload,userId}),
+  signal:options.signal
  });
+
  const raw=await response.text();
  let data;
- try{data=JSON.parse(raw)}catch(e){throw new Error("پاسخ سرور قابل خواندن نیست.")}
- if(!response.ok||data.status==="error"){
-  throw new Error(data.error||data.detail||"در ارتباط با سرور مشکلی رخ داد.");
+
+ try{
+  data=JSON.parse(raw);
+ }catch(e){
+  throw new Error("پاسخ سرور قابل خواندن نیست.");
  }
+
+ if(!response.ok||data.status==="error"){
+  throw new Error(data.detail||data.error||"در ارتباط با سرور مشکلی رخ داد.");
+ }
+
  return data;
 }
 
 async function checkConnection(){
  try{
   const r=await fetch(API+"?check="+Date.now(),{
-   method:"GET",cache:"no-store"
+   method:"GET",
+   cache:"no-store"
   });
   const d=await r.json();
+
   if(d.status==="online"){
    el("connection").textContent="هوش مصنوعی آنلاین · نسخه "+(d.version||"");
   }else{
@@ -439,18 +435,24 @@ checkConnection();
 document.querySelectorAll(".nav button").forEach(btn=>{
  btn.addEventListener("click",()=>showPage(btn.dataset.page));
 });
+
 function showPage(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
  el(page).classList.remove("hidden");
+
  document.querySelectorAll(".nav button").forEach(b=>{
   b.classList.toggle("active",b.dataset.page===page);
  });
+
  if(page==="progress")loadStats();
  if(page==="history")loadHistory();
 }
 
 function setLoading(show,message){
- ["goalCard","interviewCard","planCard"].forEach(id=>el(id).classList.add("hidden"));
+ ["goalCard","interviewCard","planCard"].forEach(id=>{
+  el(id).classList.add("hidden");
+ });
+
  el("loadingCard").classList.toggle("hidden",!show);
  if(message)el("loadingText").textContent=message;
 }
@@ -459,16 +461,30 @@ async function startInterview(){
  clearError();
  currentGoal=el("goal").value.trim();
  currentDays=Number(el("days").value);
- if(currentGoal.length<3){showError("لطفاً هدفت را واضح‌تر بنویس.");return}
+
+ if(currentGoal.length<3){
+  showError("لطفاً هدفت را واضح‌تر بنویس.");
+  return;
+ }
+
  el("startBtn").disabled=true;
  setLoading(true,"در حال آماده‌سازی سؤال‌های شناخت هدف...");
+
  try{
-  const data=await api({mode:"interview",goal:currentGoal,days:currentDays});
+  const data=await api({
+   mode:"interview",
+   goal:currentGoal,
+   days:currentDays
+  });
+
   interviewQuestions=Array.isArray(data.questions)?data.questions:[];
+
   el("interviewTitle").textContent=data.title||"چند سؤال برای شناخت بهتر تو";
   el("interviewIntro").textContent=data.intro||"به این سؤال‌ها پاسخ بده تا برنامه مناسب‌تری طراحی شود.";
+
   const box=el("questions");
   box.innerHTML="";
+
   interviewQuestions.forEach((q,i)=>{
    const question=typeof q==="string"?q:(q.question||q.text||"سؤال "+(i+1));
    const div=document.createElement("div");
@@ -477,15 +493,22 @@ async function startInterview(){
    <textarea data-answer="${i}" placeholder="پاسخ تو..."></textarea>`;
    box.appendChild(div);
   });
+
   if(!interviewQuestions.length){
    box.innerHTML='<p class="muted">سؤالی دریافت نشد؛ می‌توانی مستقیم برنامه را بسازی.</p>';
   }
+
   el("loadingCard").classList.add("hidden");
   el("interviewCard").classList.remove("hidden");
+
  }catch(e){
-  setLoading(false);el("goalCard").classList.remove("hidden");
+  setLoading(false);
+  el("goalCard").classList.remove("hidden");
   showError(e.message);
- }finally{el("startBtn").disabled=false}
+
+ }finally{
+  el("startBtn").disabled=false;
+ }
 }
 
 function backToGoal(){
@@ -495,74 +518,117 @@ function backToGoal(){
 
 async function createPlan(){
  clearError();
+
  const answers=[...document.querySelectorAll("[data-answer]")].map((input,i)=>({
   question:typeof interviewQuestions[i]==="string"
    ?interviewQuestions[i]
    :(interviewQuestions[i]?.question||interviewQuestions[i]?.text||""),
   answer:input.value.trim()
  }));
+
  el("makePlanBtn").disabled=true;
  setLoading(true,"در حال طراحی برنامه اختصاصی؛ ممکن است کمی زمان ببرد...");
+
  try{
-  const data=await api({mode:"plan",goal:currentGoal,days:currentDays,answers});
+  const data=await api({
+   mode:"plan",
+   goal:currentGoal,
+   days:currentDays,
+   answers
+  });
+
   if(!Array.isArray(data.tasks)||!data.tasks.length){
    throw new Error("برنامه‌ای از سرور دریافت نشد. دوباره تلاش کن.");
   }
+
   currentPlan=normalizePlan(data);
   currentPlan.planId=data.planId||data.id||null;
   currentPlan.goal=currentGoal;
+
   localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
   renderPlan();
+
   el("loadingCard").classList.add("hidden");
   el("planCard").classList.remove("hidden");
+
  }catch(e){
-  setLoading(false);el("interviewCard").classList.remove("hidden");
+  setLoading(false);
+  el("interviewCard").classList.remove("hidden");
   showError(e.message);
- }finally{el("makePlanBtn").disabled=false}
+
+ }finally{
+  el("makePlanBtn").disabled=false;
+ }
 }
 
 function renderPlan(){
  if(!currentPlan)return;
+
  el("planTitle").textContent=currentPlan.title||"برنامه اختصاصی من";
  el("planSummary").textContent=currentPlan.summary||currentPlan.goal||"برنامه تو آماده است.";
+
  const tasks=getTasks(currentPlan);
  const done=tasks.filter(t=>t.done).length;
  const percent=tasks.length?Math.round(done/tasks.length*100):0;
+
  el("percent").textContent=faNumber(percent)+"٪";
  el("progressBar").style.width=percent+"%";
- const list=el("taskList");list.innerHTML="";
+
+ const list=el("taskList");
+ list.innerHTML="";
+
  tasks.forEach((task,i)=>{
   const div=document.createElement("div");
   div.className="task"+(task.done?" done":"");
+
   const cb=document.createElement("input");
-  cb.type="checkbox";cb.checked=!!task.done;
+  cb.type="checkbox";
+  cb.checked=!!task.done;
   cb.addEventListener("change",()=>updateTask(i,cb.checked));
-  const text=document.createElement("div");text.className="task-text";
+
+  const text=document.createElement("div");
+  text.className="task-text";
   text.innerHTML=`<small>روز ${faNumber(task.day)}${task.duration?" · "+escapeHTML(task.duration):""}</small>${escapeHTML(task.text)}`;
-  div.append(cb,text);list.appendChild(div);
+
+  div.append(cb,text);
+  list.appendChild(div);
  });
+
  el("adviceBox").innerHTML="<strong>💡 توصیه رَوَند</strong><p class='muted'>"+
   escapeHTML(currentPlan.advice||"هر روز فقط روی قدم بعدی تمرکز کن.")+"</p>";
 }
 
 async function updateTask(index,done){
  if(!currentPlan)return;
+
  const task=currentPlan.tasks[index];
  const old=task.done;
- task.done=done;renderPlan();
+
+ task.done=done;
+ renderPlan();
+
  try{
   if(currentPlan.planId){
-   await api({mode:"task_update",planId:currentPlan.planId,day:task.day,done});
+   await api({
+    mode:"task_update",
+    planId:currentPlan.planId,
+    day:task.day,
+    done
+   });
   }
+
   localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
+
  }catch(e){
-  task.done=old;renderPlan();
+  task.done=old;
+  renderPlan();
   alert("ثبت تغییر در سرور انجام نشد: "+e.message);
  }
 }
 
 function newPlan(){
- currentPlan=null;currentGoal="";
+ currentPlan=null;
+ currentGoal="";
  el("goal").value="";
  el("planCard").classList.add("hidden");
  el("interviewCard").classList.add("hidden");
@@ -573,101 +639,218 @@ function newPlan(){
 async function loadStats(){
  try{
   const data=await api({mode:"stats"});
+
   const plans=data.plansCount??data.totalPlans??data.planCount??0;
   const tasks=data.totalTasks??data.tasksCount??0;
   const done=data.completedTasks??data.doneTasks??0;
   const percent=data.progress??data.progressPercent??(tasks?Math.round(done/tasks*100):0);
+
   el("totalPlans").textContent=faNumber(plans);
   el("totalTasks").textContent=faNumber(tasks);
   el("doneTasks").textContent=faNumber(done);
   el("overallPercent").textContent=faNumber(percent)+"٪";
   el("overallBar").style.width=Math.min(100,Number(percent)||0)+"%";
- }catch(e){showError(e.message,"progress")}
+
+ }catch(e){
+  showError(e.message,"progress");
+ }
 }
 
 async function loadHistory(){
  el("historyList").innerHTML='<p class="muted">در حال دریافت تاریخچه...</p>';
+
  try{
   const data=await api({mode:"history"});
   const plans=data.plans||data.history||data.items||[];
+
   if(!plans.length){
    el("historyList").innerHTML='<p class="muted">هنوز برنامه ذخیره‌شده‌ای پیدا نشد. ابتدا یک برنامه بساز.</p>';
    return;
   }
+
   el("historyList").innerHTML="";
+
   plans.forEach(p=>{
-   const div=document.createElement("div");div.className="item";
+   const div=document.createElement("div");
+   div.className="item";
+
    const title=p.title||p.goal||"برنامه بدون عنوان";
    div.innerHTML=`<strong>${escapeHTML(title)}</strong>
    <p class="muted">${escapeHTML(p.summary||p.createdAt||"برنامه ذخیره‌شده")}</p>`;
-   const btn=document.createElement("button");btn.className="secondary";btn.textContent="باز کردن برنامه";
+
+   const btn=document.createElement("button");
+   btn.className="secondary";
+   btn.textContent="باز کردن برنامه";
    btn.onclick=()=>loadPlan(p.planId||p.id);
-   div.appendChild(btn);el("historyList").appendChild(div);
+
+   div.appendChild(btn);
+   el("historyList").appendChild(div);
   });
- }catch(e){showError(e.message,"historyList")}
+
+ }catch(e){
+  showError(e.message,"historyList");
+ }
 }
 
 async function loadPlan(planId){
- if(!planId){alert("شناسه این برنامه موجود نیست.");return}
+ if(!planId){
+  alert("شناسه این برنامه موجود نیست.");
+  return;
+ }
+
  try{
   const data=await api({mode:"load_plan",planId});
   const p=data.plan||data;
+
   currentPlan=normalizePlan(p);
   currentPlan.planId=p.planId||p.id||planId;
   currentGoal=p.goal||"";
+
   localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
+
   showPage("home");
   el("goalCard").classList.add("hidden");
   el("interviewCard").classList.add("hidden");
   el("planCard").classList.remove("hidden");
+
   renderPlan();
- }catch(e){alert("بارگذاری برنامه ناموفق بود: "+e.message)}
+
+ }catch(e){
+  alert("بارگذاری برنامه ناموفق بود: "+e.message);
+ }
 }
 
 async function askCoach(){
  const question=el("coachQuestion").value.trim();
- if(!question){showError("سؤالت را بنویس.","coachAnswer");return}
+
+ if(!question){
+  showError("سؤالت را بنویس.","coachAnswer");
+  return;
+ }
+
  el("coachBtn").disabled=true;
  el("coachAnswer").classList.remove("hidden");
  el("coachAnswer").textContent="مربی رَوَند در حال بررسی است...";
+
  try{
   const data=await api({
-   mode:"coach",message:question,
+   mode:"coach",
+   message:question,
    goal:currentPlan?.goal||currentGoal||"",
    planId:currentPlan?.planId||null
   });
+
   el("coachAnswer").textContent=data.reply||data.answer||data.message||"پاسخی دریافت نشد.";
- }catch(e){el("coachAnswer").textContent="خطا: "+e.message}
- finally{el("coachBtn").disabled=false}
+
+ }catch(e){
+  el("coachAnswer").textContent="خطا: "+e.message;
+
+ }finally{
+  el("coachBtn").disabled=false;
+ }
 }
 
-function addMessage(text,type){
+function addMessage(text,type,extraClass=""){
  const div=document.createElement("div");
- div.className="msg "+type;div.textContent=text;
+ div.className="msg "+type+(extraClass?" "+extraClass:"");
+ div.textContent=text;
  el("chatLog").appendChild(div);
  el("chatLog").scrollTop=el("chatLog").scrollHeight;
+ return div;
 }
+
+function updateChatHint(message){
+ el("chatHint").textContent=message;
+}
+
+// گفت‌وگوی چندپیامی با حافظه نشست و آزادسازی قطعی دکمه
 async function sendChat(){
  if(chatBusy)return;
- const input=el("chatInput"),message=input.value.trim();
+
+ const input=el("chatInput");
+ const sendButton=el("chatSendBtn");
+ const message=input.value.trim();
+
  if(!message)return;
- input.value="";addMessage(message,"me");chatBusy=true;
+
+ chatBusy=true;
+ sendButton.disabled=true;
+ input.disabled=true;
+ sendButton.textContent="ارسال...";
+ updateChatHint("رَوَند در حال پاسخ دادن است...");
+
+ input.value="";
+ addMessage(message,"me");
+
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),35000);
+
  try{
+  // ارسال سابقه پیام‌های قبلی برای حفظ پیوستگی مکالمه
+  const context=chatHistory
+   .slice(-12)
+   .map(item=>(item.role==="user"?"کاربر: ":"رَوَند: ")+item.content)
+   .join("\n")
+   .slice(-2800);
+
   const data=await api({
-   mode:"chat",message,
+   mode:"chat",
+   message,
+   context,
    goal:currentPlan?.goal||currentGoal||"",
    planId:currentPlan?.planId||null
-  });
-  addMessage(data.reply||data.answer||data.message||"پاسخی دریافت نشد.","ai");
- }catch(e){addMessage("خطا در ارتباط: "+e.message,"ai")}
- finally{chatBusy=false}
+  },{signal:controller.signal});
+
+  const reply=String(
+   data.reply||data.answer||data.message||"پاسخی دریافت نشد."
+  );
+
+  addMessage(reply,"ai");
+
+  // فقط مکالمه موفق وارد حافظه نشست می‌شود
+  chatHistory.push(
+   {role:"user",content:message},
+   {role:"assistant",content:reply}
+  );
+
+  // جلوگیری از بزرگ شدن بیش از حد تاریخچه
+  if(chatHistory.length>20){
+   chatHistory=chatHistory.slice(-20);
+  }
+
+  updateChatHint("می‌توانی پیام بعدی را ارسال کنی.");
+
+ }catch(e){
+  if(e.name==="AbortError"){
+   addMessage("پاسخ رَوَند بیش از ۳۵ ثانیه طول کشید. لطفاً دوباره تلاش کن.","ai");
+   updateChatHint("درخواست قبلی متوقف شد؛ دوباره پیام بفرست.");
+  }else{
+   addMessage("خطا در ارتباط: "+e.message,"ai");
+   updateChatHint("ارسال ناموفق بود؛ می‌توانی دوباره تلاش کنی.");
+  }
+
+  // متن پیام برای تلاش مجدد به ورودی برگردد
+  input.value=message;
+
+ }finally{
+  clearTimeout(timeout);
+
+  // این بخش حتی در صورت خطا هم اجرا می‌شود
+  chatBusy=false;
+  input.disabled=false;
+  sendButton.disabled=false;
+  sendButton.textContent="ارسال ↑";
+  input.focus();
+ }
 }
 
 function restoreLocalPlan(){
  try{
   const saved=localStorage.getItem(PLAN_KEY);
+
   if(saved){
    currentPlan=normalizePlan(JSON.parse(saved));
+
    if(currentPlan.tasks?.length){
     currentGoal=currentPlan.goal||"";
     el("goalCard").classList.add("hidden");
@@ -675,8 +858,12 @@ function restoreLocalPlan(){
     renderPlan();
    }
   }
- }catch(e){localStorage.removeItem(PLAN_KEY)}
+
+ }catch(e){
+  localStorage.removeItem(PLAN_KEY);
+ }
 }
+
 restoreLocalPlan();
 </script>
 </body>
