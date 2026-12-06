@@ -8,57 +8,54 @@
 <title>رَوَند | RAVAND AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:#f4f8ff;font-family:Tahoma,Arial,sans-serif}
-main{max-width:700px;margin:auto;padding:16px}
-header{text-align:center;padding:28px 10px 22px}
-.logo{width:75px;height:75px;border:2px solid #35caff;border-radius:25px;margin:auto;display:grid;place-items:center;font-size:38px;box-shadow:0 0 30px #16a9e755}
-h1{font-size:34px;color:#65d9ff;margin:15px 0 7px}
-h2{font-size:17px;margin:0 0 14px}
-.sub{color:#a7bdd3;font-size:13px;line-height:2}
-.panel{background:#10233a;border:1px solid #25435e;border-radius:19px;padding:18px;margin:15px 0}
-textarea,input,select{width:100%;background:#08182b;color:white;border:1px solid #35516c;border-radius:12px;padding:13px;font:14px Tahoma;outline:none}
-textarea{min-height:90px;resize:vertical;line-height:2}
-select option{background:#10233a}
-button{border:0;border-radius:11px;padding:13px 15px;background:#28bde9;color:#061629;font-weight:bold;font-size:14px;cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}
-.primary{width:100%;margin-top:12px}
-.secondary{background:#203c57;color:#d9efff}
-.small{font-size:12px;color:#9eb4ca;line-height:2}
-.field{margin:15px 0}
-.field label{display:block;font-size:13px;color:#d6eaff;margin-bottom:8px;line-height:1.9}
-.tag{display:inline-block;background:#173c58;color:#7cddff;padding:6px 10px;border-radius:20px;font-size:11px;margin-bottom:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.row{display:flex;gap:8px;align-items:center}
-.row input{flex:1;min-width:0}
-#status{margin-top:12px;white-space:pre-wrap}
-.error{color:#ff9292}
-.success{color:#7ee6b2}
-.task{display:flex;align-items:flex-start;gap:10px;padding:13px 3px;border-bottom:1px solid #294158;line-height:1.9}
-.task input{width:19px;height:19px;margin-top:5px;accent-color:#36cafa}
-.task.done span{color:#8097ac;text-decoration:line-through}
-.task small{display:block;color:#83b8d7;font-size:11px;margin-top:3px}
-.progress{height:9px;background:#263f57;border-radius:20px;overflow:hidden;margin:12px 0}
-#bar{height:100%;width:0;background:#29c8f4;transition:.3s}
-footer{text-align:center;color:#718ba5;font-size:11px;padding:25px}
+body{margin:0;background:#071426;color:#f4f8ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.container{width:100%;max-width:760px;margin:auto;padding:22px 16px 50px}
+header{text-align:center;padding:24px 10px 28px}
+.logo{font-size:38px;font-weight:bold;letter-spacing:2px;color:#65d5ff}
+.sub{color:#91a9c5;font-size:13px;margin-top:10px}
+.card{background:#10223a;border:1px solid #203b59;border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 12px 35px #0002}
+h2{font-size:18px;margin:0 0 15px}
+p{line-height:1.9;color:#b8c9dc;font-size:13px}
+label{display:block;font-size:13px;color:#c5d6e9;margin:15px 0 8px}
+input,textarea,select{width:100%;background:#08182b;color:white;border:1px solid #294662;border-radius:12px;padding:14px;font:14px Tahoma;outline:none}
+textarea{resize:vertical;min-height:85px;line-height:1.8}
+input:focus,textarea:focus,select:focus{border-color:#43c9f5}
+button{border:0;border-radius:12px;padding:14px 18px;font: bold 14px Tahoma;cursor:pointer}
+.primary{width:100%;background:linear-gradient(120deg,#27b8e8,#5275f5);color:white;margin-top:18px}
+.secondary{background:#203b59;color:#d9ecff}
+button:disabled{opacity:.5;cursor:wait}
 .hidden{display:none!important}
+.status{text-align:center;color:#72d7ff;font-size:13px;margin:15px 0}
+.question{margin:18px 0}
+.question p{color:#f0f6ff;font-size:14px;margin:0 0 9px}
+.progress{height:9px;background:#20364f;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:#42d0f4;width:0%;transition:.3s}
+.task{display:flex;align-items:flex-start;gap:12px;padding:14px 4px;border-bottom:1px solid #263d57}
+.task:last-child{border:0}
+.task input{width:20px;height:20px;accent-color:#42d0f4;flex-shrink:0;margin-top:3px}
+.task-text{font-size:13px;line-height:1.9;flex:1}
+.task.done .task-text{text-decoration:line-through;color:#8296ac}
+.day{font-size:12px;color:#66d5ff;margin-bottom:5px}
+.meta{font-size:11px;color:#91a9c5;margin-top:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions button{flex:1}
+.error{color:#ff9292;text-align:center;font-size:13px;line-height:1.8}
+.footer{text-align:center;color:#607b98;font-size:11px;margin-top:30px}
 </style>
 </head>
 <body>
-<main>
-
+<div class="container">
 <header>
-<div class="logo">✦</div>
-<h1>رَوَند</h1>
-<div class="sub">RAVAND AI<br>از فکر تا انجام؛ مسیرت را روشن کن.</div>
+<div class="logo">✦ رَوَند</div>
+<div class="sub">RAVAND AI | از فکر تا انجام؛ مسیرت را روشن کن.</div>
 </header>
 
-<section class="panel" id="goalPanel">
+<section class="card" id="startBox">
 <h2>🎯 هدفت را به رَوَند بگو</h2>
-<p class="small">هر هدفی داری بنویس. رَوَند ابتدا تو را می‌شناسد و بعد برایت برنامه اختصاصی می‌سازد.</p>
-<textarea id="goal" placeholder="مثلاً می‌خواهم در ۳۰ روز زبان انگلیسی یاد بگیرم..."></textarea>
-
-<div class="field">
-<label>مدت برنامه</label>
+<p>هر هدفی داری بنویس. رَوَند ابتدا شرایطت را می‌شناسد و بعد برایت یک مسیر عملی طراحی می‌کند.</p>
+<label for="goal">هدف تو چیست؟</label>
+<textarea id="goal" placeholder="مثلاً می‌خواهم زبان انگلیسی را از صفر یاد بگیرم..."></textarea>
+<label for="days">مدت برنامه</label>
 <select id="days">
 <option value="7">۷ روز</option>
 <option value="14">۱۴ روز</option>
@@ -66,493 +63,262 @@ footer{text-align:center;color:#718ba5;font-size:11px;padding:25px}
 <option value="60">۶۰ روز</option>
 <option value="90">۹۰ روز</option>
 </select>
-</div>
-
-<button class="primary" id="startButton" onclick="startInterview()">شناخت من و هدفم ✨</button>
-<div id="status" class="small" role="status"></div>
+<button class="primary" id="startBtn" onclick="startInterview()">شناخت من و هدفم ✨</button>
 </section>
 
-<section class="panel hidden" id="interviewPanel">
-<div class="tag">مرحله شناخت کاربر</div>
-<h2>🧠 قبل از شروع، کمی بیشتر بشناسمت</h2>
-<p class="small" id="interviewIntro">برای ساخت برنامه مناسب، به چند سؤال پاسخ بده.</p>
+<section class="card hidden" id="interviewBox">
+<h2>🧠 شناخت بهتر تو</h2>
+<p id="intro">برای طراحی یک برنامه دقیق، به چند سؤال پاسخ بده.</p>
 <div id="questions"></div>
-<button class="primary" id="generateButton" onclick="generatePlan()">تحلیل پاسخ‌ها و ساخت برنامه 🚀</button>
-<button class="secondary primary" onclick="backToGoal()">بازگشت و اصلاح هدف</button>
+<button class="primary" id="planBtn" onclick="generatePlan()">ساخت برنامه اختصاصی من 🚀</button>
 </section>
 
-<section class="panel hidden" id="result">
-<div class="tag" id="category">برنامه شخصی</div>
-<h2 id="planTitle">مسیر انجام کار</h2>
-<p class="small" id="summary"></p>
-
-<div class="progress"><div id="bar"></div></div>
-<div class="small" id="count"></div>
+<section class="card hidden" id="planBox">
+<h2 id="planTitle">برنامه اختصاصی تو</h2>
+<p id="summary"></p>
+<div class="progress"><span id="progressBar"></span></div>
+<div id="progressText" class="meta"></div>
 <div id="tasks"></div>
-
+<div id="advice"></div>
 <div class="actions">
 <button class="secondary" onclick="newPlan()">برنامه جدید</button>
-<button class="secondary" onclick="clearChecks()">شروع دوباره</button>
-</div>
-
-<div style="margin-top:22px">
-<h2>➕ افزودن قدم جدید</h2>
-<div class="row">
-<input id="newTask" placeholder="کار جدید را بنویس...">
-<button onclick="addTask()">افزودن</button>
-</div>
+<button class="secondary" onclick="resetChecks()">شروع دوباره</button>
 </div>
 </section>
 
-<section class="panel">
-<h2>🧠 رَوَند چه کار می‌کند؟</h2>
-<div class="sub">
-✓ شناخت هدف و شرایط کاربر<br>
-✓ پرسش‌های متناسب با نوع هدف<br>
-✓ تحلیل پاسخ‌ها با هوش مصنوعی<br>
-✓ ساخت برنامه اختصاصی<br>
-✓ پیگیری میزان پیشرفت<br>
-✓ ذخیره برنامه روی دستگاه
+<div id="status" class="status"></div>
+<div id="error" class="error"></div>
+<div class="footer">RAVAND AI · هوشمندانه شروع کن، پیوسته ادامه بده.</div>
 </div>
-</section>
-
-<footer>RAVAND AI · از فکر تا انجام</footer>
-</main>
 
 <script>
-const KEY = "ravand_v3_plan";
-const API = "https://ravandai-brain.omid-senatour.workers.dev/plan";
+const API="https://ravandai-brain.omid-senatour.workers.dev/plan";
+let currentGoal="";
+let currentDays=30;
+let currentQuestions=[];
+let currentTasks=[];
 
-let plan = null;
-let busy = false;
-let questionList = [];
+const $=id=>document.getElementById(id);
 
-function el(id){
-  return document.getElementById(id);
+function showError(message){
+$("error").textContent=message;
+$("status").textContent="";
 }
 
-function setStatus(message,type=""){
-  el("status").textContent=message;
-  el("status").className="small "+type;
+function setLoading(button,loading,text){
+button.disabled=loading;
+button.textContent=loading?"در حال پردازش...":text;
 }
 
-function detectCategory(goal){
-  const g=goal.toLowerCase();
-
-  if(/ورزش|وزن|لاغر|چاق|بدن|عضله|کاردیو|پیاده|دویدن|تناسب|سلامت|فیتنس/.test(g))
-    return "fitness";
-
-  if(/زبان|انگلیسی|عربی|فرانسه|آلمانی|یادگیری|درس|کنکور|امتحان|مطالعه|آموزش/.test(g))
-    return "learning";
-
-  if(/کسب.?و.?کار|فروش|درآمد|مشتری|بازاریابی|مغازه|شرکت|شغل|کارآفرینی/.test(g))
-    return "business";
-
-  if(/برنامه.?نویسی|سایت|اپلیکیشن|طراحی|پروژه|فناوری/.test(g))
-    return "technology";
-
-  if(/عادت|تمرکز|مدیریت زمان|زندگی|شخصی|نظم|هدف/.test(g))
-    return "personal";
-
-  return "general";
+async function requestAI(data){
+const response=await fetch(API,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+const result=await response.json();
+if(!response.ok||result.status==="error"){
+throw new Error(result.error||result.message||"ارتباط با هوش مصنوعی ناموفق بود.");
+}
+return result;
 }
 
-const questionSets = {
-  fitness:[
-    {
-      label:"سطح آمادگی جسمانی فعلی‌ات چطور است؟",
-      options:["مبتدی؛ تقریباً ورزش نمی‌کنم","متوسط؛ گاهی ورزش می‌کنم","خوب؛ مرتب ورزش می‌کنم"]
-    },
-    {
-      label:"روزانه چقدر برای ورزش وقت داری؟",
-      options:["۱۵ تا ۳۰ دقیقه","۳۰ تا ۶۰ دقیقه","بیشتر از یک ساعت"]
-    },
-    {
-      label:"چه امکاناتی در اختیار داری؟",
-      options:["فقط فضای خانه","پارک و فضای بیرون","باشگاه و تجهیزات ورزشی","ترکیبی از این موارد"]
-    },
-    {
-      label:"آیا محدودیت حرکتی، آسیب‌دیدگی یا مشکل جسمی مؤثر بر ورزش داری؟",
-      options:["خیر","بله","ترجیح می‌دهم قبل از برنامه توضیح بدهم"]
-    },
-    {
-      label:"مهم‌ترین نتیجه‌ای که می‌خواهی چیست؟",
-      options:["کاهش وزن","افزایش قدرت و عضله","افزایش استقامت و آمادگی","سلامت عمومی و نشاط"]
-    }
-  ],
+async function startInterview(){
+currentGoal=$("goal").value.trim();
+currentDays=Number($("days").value);
 
-  learning:[
-    {
-      label:"سطح فعلی تو در این موضوع چقدر است؟",
-      options:["کاملاً مبتدی","مقدماتی","متوسط","پیشرفته"]
-    },
-    {
-      label:"روزانه چقدر وقت برای یادگیری داری؟",
-      options:["۱۵ تا ۳۰ دقیقه","۳۰ تا ۶۰ دقیقه","۱ تا ۲ ساعت","بیشتر از ۲ ساعت"]
-    },
-    {
-      label:"روش یادگیری مورد علاقه‌ات چیست؟",
-      options:["ویدئو و آموزش تصویری","کتاب و متن","تمرین عملی","ترکیبی از همه"]
-    },
-    {
-      label:"برای چه منظوری یاد می‌گیری؟",
-      options:["استفاده روزمره","کار و درآمد","آزمون و مدرک","علاقه شخصی"]
-    }
-  ],
-
-  business:[
-    {
-      label:"در حال حاضر کسب‌وکار تو در چه مرحله‌ای است؟",
-      options:["فقط ایده دارم","تازه شروع کرده‌ام","فعال است ولی رشد کمی دارد","فعال و دارای مشتری است"]
-    },
-    {
-      label:"مهم‌ترین هدف تو چیست؟",
-      options:["افزایش فروش","جذب مشتری","افزایش درآمد","راه‌اندازی کسب‌وکار","بهبود مدیریت"]
-    },
-    {
-      label:"روزانه چقدر وقت می‌توانی اختصاص بدهی؟",
-      options:["کمتر از یک ساعت","۱ تا ۲ ساعت","۲ تا ۴ ساعت","بیشتر از ۴ ساعت"]
-    },
-    {
-      label:"بودجه شروع یا توسعه چقدر است؟",
-      options:["بدون بودجه","بودجه محدود","بودجه متوسط","بودجه مناسب"]
-    }
-  ],
-
-  technology:[
-    {
-      label:"سطح مهارت فعلی تو چقدر است؟",
-      options:["کاملاً مبتدی","مقدماتی","متوسط","حرفه‌ای"]
-    },
-    {
-      label:"با چه وسیله‌ای کار می‌کنی؟",
-      options:["فقط گوشی","لپ‌تاپ یا کامپیوتر","هر دو"]
-    },
-    {
-      label:"روزانه چقدر زمان داری؟",
-      options:["کمتر از یک ساعت","۱ تا ۲ ساعت","۲ تا ۴ ساعت","بیشتر از ۴ ساعت"]
-    },
-    {
-      label:"نتیجه نهایی مورد انتظارت چیست؟",
-      options:["یادگیری مهارت","ساخت محصول واقعی","کسب درآمد","تکمیل یک پروژه مشخص"]
-    }
-  ],
-
-  personal:[
-    {
-      label:"وضعیت فعلی تو در این هدف چگونه است؟",
-      options:["از صفر شروع می‌کنم","گاهی انجام می‌دهم","نسبتاً منظم هستم","نیاز به پیشرفت بیشتر دارم"]
-    },
-    {
-      label:"روزانه چقدر زمان آزاد داری؟",
-      options:["۱۵ تا ۳۰ دقیقه","۳۰ تا ۶۰ دقیقه","۱ تا ۲ ساعت","بیشتر از ۲ ساعت"]
-    },
-    {
-      label:"بزرگ‌ترین مانع تو چیست؟",
-      options:["کمبود وقت","بی‌انگیزگی","نداشتن برنامه","حواس‌پرتی","مشکل دیگر"]
-    }
-  ],
-
-  general:[
-    {
-      label:"الان در چه سطحی هستی؟",
-      options:["تازه می‌خواهم شروع کنم","مقدماتی","متوسط","پیشرفته"]
-    },
-    {
-      label:"روزانه چقدر وقت می‌توانی اختصاص بدهی؟",
-      options:["۱۵ تا ۳۰ دقیقه","۳۰ تا ۶۰ دقیقه","۱ تا ۲ ساعت","بیشتر از ۲ ساعت"]
-    },
-    {
-      label:"بزرگ‌ترین محدودیت تو چیست؟",
-      options:["زمان","بودجه","امکانات","تجربه و دانش","محدودیت خاصی ندارم"]
-    },
-    {
-      label:"چه نوع برنامه‌ای را ترجیح می‌دهی؟",
-      options:["آسان و تدریجی","متعادل","فشرده و سریع"]
-    }
-  ]
-};
-
-function startInterview(){
-  const goal=el("goal").value.trim();
-
-  if(!goal){
-    setStatus("لطفاً ابتدا هدفت را بنویس.","error");
-    return;
-  }
-
-  const category=detectCategory(goal);
-  questionList=questionSets[category] || questionSets.general;
-
-  el("interviewIntro").textContent=
-    "هدفت: "+goal+" | مدت برنامه: "+el("days").value+" روز. به سؤال‌های زیر پاسخ بده تا برنامه دقیق‌تری بسازم.";
-
-  renderQuestions();
-
-  el("goalPanel").classList.add("hidden");
-  el("interviewPanel").classList.remove("hidden");
-  el("result").classList.add("hidden");
-
-  window.scrollTo({top:0,behavior:"smooth"});
+if(currentGoal.length<4){
+showError("لطفاً هدفت را واضح‌تر بنویس.");
+return;
 }
 
-function renderQuestions(){
-  const box=el("questions");
-  box.innerHTML="";
+const btn=$("startBtn");
+setLoading(btn,true,"شناخت من و هدفم ✨");
+$("error").textContent="";
+$("status").textContent="رَوَند در حال شناخت هدف توست...";
+$("interviewBox").classList.add("hidden");
+$("planBox").classList.add("hidden");
 
-  questionList.forEach((q,index)=>{
-    const wrapper=document.createElement("div");
-    wrapper.className="field";
+try{
+const data=await requestAI({
+mode:"interview",
+goal:currentGoal,
+days:currentDays
+});
 
-    const label=document.createElement("label");
-    label.textContent=(index+1)+". "+q.label;
-    wrapper.appendChild(label);
-
-    if(q.options){
-      const select=document.createElement("select");
-      select.id="answer_"+index;
-
-      const first=document.createElement("option");
-      first.value="";
-      first.textContent="انتخاب کن...";
-      select.appendChild(first);
-
-      q.options.forEach(option=>{
-        const item=document.createElement("option");
-        item.value=option;
-        item.textContent=option;
-        select.appendChild(item);
-      });
-
-      wrapper.appendChild(select);
-    }
-
-    box.appendChild(wrapper);
-  });
-
-  const extra=document.createElement("div");
-  extra.className="field";
-
-  const label=document.createElement("label");
-  label.textContent="توضیحات تکمیلی (اختیاری)";
-
-  const textarea=document.createElement("textarea");
-  textarea.id="extra";
-  textarea.placeholder="هر نکته‌ای که کمک می‌کند بهتر تو را بشناسم بنویس...";
-
-  extra.append(label,textarea);
-  box.appendChild(extra);
+if(!Array.isArray(data.questions)||!data.questions.length){
+throw new Error("هوش مصنوعی سؤال معتبری برنگرداند. دوباره تلاش کن.");
 }
 
-function backToGoal(){
-  el("interviewPanel").classList.add("hidden");
-  el("goalPanel").classList.remove("hidden");
+currentQuestions=data.questions;
+$("intro").textContent=data.intro||"به این چند سؤال پاسخ بده تا برنامه دقیق‌تری بسازیم.";
+$("questions").innerHTML="";
+
+currentQuestions.forEach((item,index)=>{
+const question=typeof item==="string"?item:(item.question||item.text||"سؤال "+(index+1));
+const div=document.createElement("div");
+div.className="question";
+const title=document.createElement("p");
+title.textContent=(index+1)+". "+question;
+const answer=document.createElement("textarea");
+answer.placeholder="پاسخ تو...";
+answer.dataset.index=index;
+div.appendChild(title);
+div.appendChild(answer);
+$("questions").appendChild(div);
+});
+
+$("interviewBox").classList.remove("hidden");
+$("status").textContent="";
+$("interviewBox").scrollIntoView({behavior:"smooth"});
+}catch(error){
+showError(error.message||"خطا در دریافت سؤال‌ها.");
+}finally{
+setLoading(btn,false,"شناخت من و هدفم ✨");
+}
 }
 
 async function generatePlan(){
-  if(busy)return;
+const answers=[...$("questions").querySelectorAll("textarea")].map(x=>x.value.trim());
 
-  const goal=el("goal").value.trim();
-  const answers=[];
-
-  questionList.forEach((q,index)=>{
-    const value=el("answer_"+index).value.trim();
-    answers.push(q.label+" "+(value || "پاسخ داده نشده"));
-  });
-
-  const extra=el("extra").value.trim();
-  const days=Number(el("days").value);
-
-  const fullGoal=
-    "هدف اصلی کاربر: "+goal+
-    "\nمدت برنامه: "+days+" روز"+
-    "\nاطلاعات و پاسخ‌های کاربر:\n"+
-    answers.join("\n")+
-    "\nتوضیحات تکمیلی: "+(extra || "ندارد")+
-    "\nلطفاً تمام اطلاعات بالا را هنگام طراحی برنامه در نظر بگیر.";
-
-  const button=el("generateButton");
-  busy=true;
-  button.disabled=true;
-  button.textContent="در حال تحلیل و طراحی برنامه...";
-
-  el("status").textContent="رَوَند در حال بررسی پاسخ‌ها و ساخت برنامه اختصاصی است.";
-
-  try{
-    const response=await fetch(API,{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        goal:fullGoal,
-        days:days
-      })
-    });
-
-    const data=await response.json();
-
-    if(!response.ok || data.status!=="success"){
-      throw new Error(data.detail || data.message || "ساخت برنامه ناموفق بود.");
-    }
-
-    if(!Array.isArray(data.tasks) || !data.tasks.length){
-      throw new Error("وظایف برنامه دریافت نشد.");
-    }
-
-    plan={
-      goal:goal,
-      name:data.title || "برنامه اختصاصی رَوَند",
-      summary:data.summary || "",
-      note:data.advice || "",
-      tasks:data.tasks.map((item,index)=>({
-        day:item.day || index+1,
-        text:typeof item==="string"?item:item.text,
-        duration:item.duration || "",
-        done:false
-      })).filter(item=>item.text)
-    };
-
-    save();
-    showPlan();
-
-    el("interviewPanel").classList.add("hidden");
-    el("result").classList.remove("hidden");
-    el("status").textContent="برنامه اختصاصی با موفقیت ساخته شد. ✨";
-    el("status").className="small success";
-
-    el("result").scrollIntoView({behavior:"smooth",block:"start"});
-
-  }catch(error){
-    console.error(error);
-    el("status").textContent="خطا در ساخت برنامه: "+(error.message || "خطای نامشخص");
-    el("status").className="small error";
-  }finally{
-    busy=false;
-    button.disabled=false;
-    button.textContent="تحلیل پاسخ‌ها و ساخت برنامه 🚀";
-  }
+if(answers.some(x=>!x)){
+showError("لطفاً به همه سؤال‌ها پاسخ بده.");
+return;
 }
 
-function save(){
-  localStorage.setItem(KEY,JSON.stringify(plan));
+const btn=$("planBtn");
+setLoading(btn,true,"ساخت برنامه اختصاصی من 🚀");
+$("error").textContent="";
+$("status").textContent="در حال طراحی مسیر اختصاصی تو...";
+
+try{
+const data=await requestAI({
+mode:"plan",
+goal:currentGoal,
+days:currentDays,
+answers:answers
+});
+
+if(!Array.isArray(data.tasks)||!data.tasks.length){
+throw new Error("برنامه معتبری دریافت نشد. دوباره تلاش کن.");
 }
 
-function load(){
-  try{
-    const saved=localStorage.getItem(KEY);
-    if(saved){
-      plan=JSON.parse(saved);
-      showPlan();
-    }
-  }catch(e){
-    plan=null;
-  }
+currentTasks=data.tasks.map((task,index)=>({
+day:task.day||index+1,
+text:task.text||task.task||"فعالیت روزانه",
+duration:task.duration||"",
+done:false
+}));
+
+$("planTitle").textContent=data.title||"برنامه اختصاصی تو";
+$("summary").textContent=data.summary||"مسیر تو آماده است. قدم‌به‌قدم پیش برو.";
+$("advice").textContent=data.advice?"💡 نکته رَوَند: "+data.advice:"";
+renderTasks();
+
+$("interviewBox").classList.add("hidden");
+$("planBox").classList.remove("hidden");
+$("status").textContent="";
+$("planBox").scrollIntoView({behavior:"smooth"});
+savePlan();
+}catch(error){
+showError(error.message||"ساخت برنامه با خطا مواجه شد.");
+}finally{
+setLoading(btn,false,"ساخت برنامه اختصاصی من 🚀");
+}
 }
 
-function showPlan(){
-  if(!plan)return;
+function renderTasks(){
+$("tasks").innerHTML="";
+currentTasks.forEach((task,index)=>{
+const row=document.createElement("div");
+row.className="task"+(task.done?" done":"");
 
-  el("result").classList.remove("hidden");
-  el("planTitle").textContent=plan.name;
-  el("summary").textContent=plan.summary || ("برنامه پیشنهادی برای: "+plan.goal);
+const check=document.createElement("input");
+check.type="checkbox";
+check.checked=task.done;
+check.addEventListener("change",()=>{
+task.done=check.checked;
+renderTasks();
+savePlan();
+});
 
-  const box=el("tasks");
-  box.innerHTML="";
+const content=document.createElement("div");
+content.className="task-text";
 
-  plan.tasks.forEach((task,index)=>{
-    const label=document.createElement("label");
-    label.className="task"+(task.done?" done":"");
+const day=document.createElement("div");
+day.className="day";
+day.textContent="روز "+task.day;
 
-    const check=document.createElement("input");
-    check.type="checkbox";
-    check.checked=task.done;
+const txt=document.createElement("div");
+txt.textContent=task.text;
 
-    check.onchange=()=>{
-      plan.tasks[index].done=check.checked;
-      save();
-      showPlan();
-    };
+content.append(day,txt);
 
-    const content=document.createElement("span");
-    content.textContent=task.text;
-
-    if(task.day || task.duration){
-      const small=document.createElement("small");
-      small.textContent=
-        (task.day?"روز "+task.day:"")+
-        (task.duration?" · زمان پیشنهادی: "+task.duration:"");
-      content.appendChild(small);
-    }
-
-    label.append(check,content);
-    box.append(label);
-  });
-
-  const done=plan.tasks.filter(t=>t.done).length;
-  const total=plan.tasks.length;
-
-  el("bar").style.width=(total?done/total*100:0)+"%";
-  el("count").textContent=done+" از "+total+" کار انجام شده";
-
-  const old=el("planNote");
-  if(old)old.remove();
-
-  if(plan.note){
-    const p=document.createElement("p");
-    p.id="planNote";
-    p.className="small";
-    p.textContent=plan.note;
-    box.after(p);
-  }
+if(task.duration){
+const duration=document.createElement("div");
+duration.className="meta";
+duration.textContent="⏱ "+task.duration;
+content.appendChild(duration);
 }
 
-function addTask(){
-  if(!plan)return;
+row.append(check,content);
+$("tasks").appendChild(row);
+});
 
-  const input=el("newTask");
-  const value=input.value.trim();
-
-  if(!value){
-    alert("متن قدم جدید را بنویس.");
-    return;
-  }
-
-  plan.tasks.push({
-    day:plan.tasks.length+1,
-    text:value,
-    duration:"",
-    done:false
-  });
-
-  input.value="";
-  save();
-  showPlan();
+const done=currentTasks.filter(t=>t.done).length;
+const percent=Math.round(done/currentTasks.length*100);
+$("progressBar").style.width=percent+"%";
+$("progressText").textContent="پیشرفت: "+percent+"٪ · "+done+" از "+currentTasks.length+" فعالیت انجام شده";
 }
 
-function clearChecks(){
-  if(!plan)return;
-  if(!confirm("همه تیک‌ها برداشته شوند؟"))return;
+function savePlan(){
+try{
+localStorage.setItem("ravand_v5_plan",JSON.stringify({
+goal:currentGoal,
+days:currentDays,
+tasks:currentTasks,
+title:$("planTitle").textContent,
+summary:$("summary").textContent,
+advice:$("advice").textContent
+}));
+}catch(e){}
+}
 
-  plan.tasks.forEach(t=>t.done=false);
-  save();
-  showPlan();
+function loadPlan(){
+try{
+const saved=JSON.parse(localStorage.getItem("ravand_v5_plan")||"null");
+if(!saved||!Array.isArray(saved.tasks)||!saved.tasks.length)return;
+currentGoal=saved.goal||"";
+currentDays=saved.days||30;
+currentTasks=saved.tasks;
+$("planTitle").textContent=saved.title||"برنامه اختصاصی تو";
+$("summary").textContent=saved.summary||"";
+$("advice").textContent=saved.advice||"";
+$("goal").value=currentGoal;
+$("days").value=String(currentDays);
+renderTasks();
+$("planBox").classList.remove("hidden");
+}catch(e){}
+}
+
+function resetChecks(){
+currentTasks.forEach(t=>t.done=false);
+renderTasks();
+savePlan();
 }
 
 function newPlan(){
-  if(!confirm("برنامه فعلی با برنامه جدید جایگزین شود؟"))return;
-
-  plan=null;
-  localStorage.removeItem(KEY);
-
-  el("result").classList.add("hidden");
-  el("interviewPanel").classList.add("hidden");
-  el("goalPanel").classList.remove("hidden");
-  el("goal").value="";
-  setStatus("");
-
-  window.scrollTo({top:0,behavior:"smooth"});
+$("planBox").classList.add("hidden");
+$("interviewBox").classList.add("hidden");
+$("startBox").classList.remove("hidden");
+$("goal").value="";
+$("error").textContent="";
+$("status").textContent="";
+currentTasks=[];
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-load();
+loadPlan();
 </script>
 </body>
 </html>
