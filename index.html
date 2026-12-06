@@ -1,236 +1,362 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#081426">
-<title>رَوَند | دستیار هوشمند زندگی</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+<meta name="theme-color" content="#071321">
+<meta name="description" content="رَوَند؛ دستیار هوشمند برای تبدیل هدف‌ها به برنامه و اقدام">
+<title>رَوَند AI | دستیار هوشمند زندگی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<style>
 :root{
-  --bg:#071426;--panel:#10233d;--panel2:#142b49;
-  --line:#24415f;--blue:#48a9ff;--cyan:#45dfd0;
-  --text:#edf5ff;--muted:#9db1c9;--green:#4bd69a;
-  --red:#ff7777;
+ --bg:#071321;
+ --bg2:#0a1c30;
+ --panel:rgba(16,35,57,.82);
+ --panel2:#122b45;
+ --line:rgba(132,177,215,.15);
+ --cyan:#53e2d0;
+ --blue:#55aaff;
+ --purple:#9b8cff;
+ --text:#edf6ff;
+ --muted:#91a9c2;
+ --green:#51dba2;
+ --red:#ff858e;
+ --shadow:0 18px 55px rgba(0,0,0,.2);
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;background:linear-gradient(145deg,#071426,#0b1c32 60%,#102744);
-  color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;
-  min-height:100vh;
+ margin:0;min-height:100vh;color:var(--text);
+ background:
+ radial-gradient(ellipse at 10% 5%,rgba(49,151,207,.15),transparent 35%),
+ radial-gradient(ellipse at 90% 30%,rgba(79,222,205,.09),transparent 35%),
+ linear-gradient(145deg,#06111e,#091b2e 55%,#0b2035);
+ font-family:'Vazirmatn',Tahoma,sans-serif;
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.container{max-width:850px;margin:auto;padding:18px 14px 50px}
-header{text-align:center;padding:24px 10px 18px}
+button:disabled{opacity:.55;cursor:wait}
+.container{max-width:980px;margin:auto;padding:18px 16px 55px}
+header{
+ position:relative;text-align:center;padding:30px 12px 25px;
+ overflow:hidden;
+}
+.header-glow{
+ position:absolute;width:220px;height:120px;top:0;left:50%;
+ transform:translateX(-50%);
+ background:rgba(65,205,220,.13);filter:blur(55px);
+ pointer-events:none;
+}
+.brand{position:relative;display:flex;align-items:center;justify-content:center;gap:13px}
 .logo{
-  width:70px;height:70px;margin:auto auto 10px;border-radius:23px;
-  display:grid;place-items:center;font-size:34px;font-weight:800;
-  color:#061629;background:linear-gradient(135deg,var(--cyan),var(--blue));
-  box-shadow:0 10px 35px #35b8ff33;
+ width:68px;height:68px;display:grid;place-items:center;
+ border:1px solid rgba(115,236,230,.45);
+ border-radius:23px;
+ background:linear-gradient(145deg,#173e57,#10283f);
+ box-shadow:0 10px 38px rgba(54,211,213,.19),inset 0 1px 15px #ffffff0b;
 }
-h1{font-size:30px;margin:4px 0;font-weight:800;letter-spacing:1px}
-.subtitle{color:var(--muted);font-size:13px}
+.logo svg{width:48px;height:48px}
+.brand-name{text-align:right}
+h1{font-size:29px;font-weight:900;margin:0;letter-spacing:.5px}
+.brand-en{font-size:10px;letter-spacing:3px;color:var(--cyan);direction:ltr;text-align:right}
+.subtitle{color:var(--muted);font-size:13px;margin-top:12px}
 .status{
-  display:inline-flex;align-items:center;gap:7px;margin-top:12px;
-  color:#8ce8c1;background:#143d39;padding:6px 12px;border-radius:30px;font-size:12px
+ display:inline-flex;align-items:center;gap:8px;margin-top:15px;
+ padding:7px 13px;border:1px solid rgba(81,219,162,.2);
+ border-radius:30px;background:rgba(36,105,82,.17);
+ color:#9af0c9;font-size:11px;
 }
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
-.nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0 15px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.nav{
+ display:grid;grid-template-columns:repeat(5,1fr);gap:9px;
+ margin:8px 0 19px;padding:8px;
+ border:1px solid var(--line);border-radius:19px;
+ background:rgba(10,27,45,.75);backdrop-filter:blur(16px);
+ position:sticky;top:8px;z-index:10;
+}
 .nav button{
-  flex:1;min-width:85px;border:1px solid var(--line);border-radius:13px;
-  background:#10233d;color:var(--muted);padding:10px 8px;font-size:12px
+ border:1px solid transparent;border-radius:13px;
+ background:transparent;color:var(--muted);
+ padding:12px 5px;font-size:12px;transition:.2s;
 }
-.nav button.active{background:#16416a;color:white;border-color:#398bd0}
+.nav button.active{
+ color:#eaffff;border-color:#4bcfc44a;
+ background:linear-gradient(135deg,#17455a,#173653);
+ box-shadow:inset 0 0 20px #4bded012;
+}
+.nav button:hover{color:white;background:#ffffff0b}
+.page{animation:appear .3s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 .card{
-  background:linear-gradient(145deg,#10243e,#0d2038);
-  border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;
-  box-shadow:0 12px 30px #00000018
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,rgba(18,42,67,.94),rgba(11,29,49,.96));
+ border:1px solid var(--line);border-radius:23px;
+ padding:22px;margin-bottom:15px;box-shadow:var(--shadow);
 }
-h2{font-size:18px;margin:0 0 12px}
-h3{font-size:15px;margin:0 0 8px}
-p{line-height:1.9}
-.muted{color:var(--muted);font-size:13px;line-height:1.9}
-label{display:block;color:#c7d9ed;font-size:13px;margin:12px 0 7px}
+.card:before{
+ content:"";position:absolute;top:0;right:25px;width:75px;height:1px;
+ background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+ opacity:.7;
+}
+.card h2{font-size:18px;margin:0 0 10px;font-weight:800}
+.card h3{font-size:15px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:13px;line-height:2}
+label{display:block;color:#c5d8e9;font-size:13px;margin:15px 0 8px}
 textarea,input,select{
-  width:100%;border:1px solid var(--line);border-radius:13px;
-  background:#091a2e;color:white;padding:13px;outline:none
+ width:100%;border:1px solid var(--line);border-radius:14px;
+ background:#081a2c;color:white;padding:13px 14px;outline:none;
+ transition:border .2s,box-shadow .2s;
 }
-textarea{min-height:105px;resize:vertical;line-height:1.9}
-textarea:focus,input:focus,select:focus{border-color:var(--blue)}
+textarea{min-height:110px;resize:vertical;line-height:2}
+textarea:focus,input:focus,select:focus{
+ border-color:#4fcfc7;box-shadow:0 0 0 3px #4fcfc718;
+}
+select option{background:#10243a;color:white}
 .primary{
-  width:100%;border:0;border-radius:13px;padding:13px 15px;
-  color:#061629;font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--blue));
-  margin-top:14px
+ width:100%;border:0;border-radius:14px;padding:14px 16px;
+ color:#061723;font-weight:800;
+ background:linear-gradient(100deg,#58e2ce,#54aaff);
+ box-shadow:0 8px 25px #4cbfce20;
+ margin-top:15px;transition:.2s;
 }
+.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .secondary{
-  border:1px solid var(--line);border-radius:12px;padding:10px 13px;
-  color:var(--text);background:#17304e
+ border:1px solid var(--line);border-radius:12px;padding:11px 14px;
+ color:var(--text);background:#17334e;margin:7px 4px 0 0;
 }
+.secondary:hover{border-color:#4eabc4;background:#1a3b59}
 .danger{border-color:#713b49;color:#ffaaaa}
-button:disabled{opacity:.5;cursor:wait}
 .hidden{display:none!important}
 .question{
-  background:#0b1c31;border:1px solid #203c5a;border-radius:13px;
-  padding:12px;margin:12px 0
+ background:#091b2e;border:1px solid var(--line);
+ border-radius:15px;padding:14px;margin:12px 0;
 }
-.question p{margin:0 0 8px;font-size:14px}
+.question p{margin:0 0 9px;font-size:14px;line-height:1.9}
 .task{
-  display:flex;align-items:flex-start;gap:11px;padding:13px 2px;
-  border-bottom:1px solid #203752
+ display:flex;align-items:flex-start;gap:12px;
+ padding:14px 3px;border-bottom:1px solid var(--line);
 }
 .task:last-child{border:0}
-.task input{width:20px;height:20px;accent-color:#43d6a0;margin-top:4px;flex-shrink:0}
-.task.done .task-text{text-decoration:line-through;color:#7e9aaf}
+.task input{width:20px;height:20px;accent-color:#4ed9a2;margin-top:5px;flex-shrink:0}
+.task.done .task-text{text-decoration:line-through;color:#7895aa}
 .task-text{font-size:14px;line-height:1.9;flex:1}
-.task small{display:block;color:var(--muted);font-size:11px}
-.progress{height:10px;background:#203752;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));width:0%;transition:.3s}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{background:#0b1c31;border:1px solid #203752;border-radius:14px;padding:13px 7px;text-align:center}
-.stat strong{display:block;font-size:23px;color:var(--cyan)}
+.task small{display:block;color:var(--cyan);font-size:11px;margin-bottom:3px}
+.progress{height:9px;background:#1c3851;border-radius:30px;overflow:hidden;margin:13px 0}
+.progress>div{
+ height:100%;width:0%;
+ background:linear-gradient(90deg,var(--cyan),var(--blue));
+ border-radius:30px;transition:width .4s;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.stat{
+ background:linear-gradient(145deg,#102b45,#0b2036);
+ border:1px solid var(--line);border-radius:17px;padding:17px 7px;text-align:center;
+}
+.stat strong{display:block;font-size:25px;color:var(--cyan);font-weight:800}
 .stat span{font-size:11px;color:var(--muted)}
 .item{
-  border:1px solid #203752;background:#0b1c31;border-radius:13px;
-  padding:13px;margin:9px 0
+ border:1px solid var(--line);background:rgba(7,25,43,.75);
+ border-radius:15px;padding:14px;margin:10px 0;line-height:1.9;
 }
-.item button{margin-top:8px}
 .chatlog{
-  height:300px;overflow-y:auto;background:#091a2e;border:1px solid var(--line);
-  border-radius:14px;padding:12px
+ height:340px;overflow-y:auto;background:#081a2c;
+ border:1px solid var(--line);border-radius:16px;padding:13px;
 }
-.msg{padding:10px 12px;border-radius:13px;margin:8px 0;max-width:92%;font-size:13px;line-height:1.9;white-space:pre-wrap}
-.msg.me{background:#16416a;margin-right:auto}
-.msg.ai{background:#17352f;margin-left:auto}
-.row{display:flex;gap:8px;align-items:center}
-.row input{flex:1}
+.msg{
+ padding:11px 13px;border-radius:15px;margin:9px 0;
+ max-width:90%;font-size:13px;line-height:2;white-space:pre-wrap;
+}
+.msg.me{background:#17466a;margin-right:auto;border-bottom-left-radius:5px}
+.msg.ai{background:#153a37;margin-left:auto;border-bottom-right-radius:5px}
+.row{display:flex;gap:9px;align-items:center}
+.row input{flex:1;min-width:0}
 .notice{color:var(--muted);font-size:12px;text-align:center;margin:15px 0}
-.error{color:#ff9999;background:#3b1c2a;padding:10px;border-radius:12px;font-size:13px}
+.error{color:#ffb1b5;background:#481f2b;border:1px solid #8e4653;padding:12px;border-radius:13px;font-size:13px;line-height:1.9;margin-top:12px}
 .success{color:#91efc0}
-footer{text-align:center;color:#7189a4;font-size:11px;padding:20px}
-@media(max-width:480px){
- .container{padding:10px 10px 35px}
- h1{font-size:26px}.card{padding:15px}
- .nav button{min-width:75px}
+.section-label{
+ color:var(--cyan);font-size:11px;font-weight:700;
+ letter-spacing:1px;margin-bottom:8px;
+}
+.feature-line{
+ display:flex;align-items:center;gap:10px;
+ color:#c6d9e9;font-size:12px;margin-top:15px;
+}
+.feature-icon{
+ width:27px;height:27px;display:grid;place-items:center;
+ border-radius:9px;background:#1b4052;color:var(--cyan);
+}
+footer{text-align:center;color:#7189a4;font-size:11px;padding:24px 10px}
+@media(max-width:600px){
+ .container{padding:9px 10px 35px}
+ header{padding:22px 8px}
+ h1{font-size:25px}
+ .logo{width:59px;height:59px;border-radius:20px}
+ .logo svg{width:42px;height:42px}
+ .nav{gap:4px;padding:5px;border-radius:15px}
+ .nav button{font-size:10px;padding:11px 2px}
+ .card{padding:17px;border-radius:19px}
+ .stats{gap:7px}
+ .stat{padding:14px 4px}
+ .stat strong{font-size:21px}
+ .row{gap:6px}
+}
+@media(max-width:370px){
+ .nav button{font-size:9px}
+ .brand{gap:9px}
+ h1{font-size:22px}
 }
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <header>
-  <div class="logo">ر</div>
-  <h1>رَوَند AI</h1>
-  <div class="subtitle">از فکر تا انجام؛ مسیرت را روشن کن.</div>
-  <div class="status"><span class="dot"></span><span id="connection">در حال اتصال...</span></div>
+ <div class="header-glow"></div>
+ <div class="brand">
+  <div class="logo" aria-label="نشان رَوَند">
+   <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <linearGradient id="ravandGradient" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#65F2D8"/>
+      <stop offset="1" stop-color="#58A9FF"/>
+     </linearGradient>
+    </defs>
+    <path d="M22 72V29C22 23 27 18 33 18H53C68 18 77 27 77 40C77 51 70 58 59 60L79 81"
+      stroke="url(#ravandGradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 49H48" stroke="url(#ravandGradient)" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="79" cy="81" r="6" fill="#65F2D8"/>
+    <circle cx="22" cy="72" r="4" fill="#58A9FF"/>
+   </svg>
+  </div>
+  <div class="brand-name">
+   <h1>رَوَند AI</h1>
+   <div class="brand-en">R A V A N D</div>
+  </div>
+ </div>
+ <div class="subtitle">از فکر تا انجام؛ مسیرت را روشن کن.</div>
+ <div class="status"><span class="dot"></span><span id="connection">در حال اتصال به هوش مصنوعی...</span></div>
 </header>
 
 <nav class="nav">
-  <button class="active" data-page="home">🎯 برنامه‌ریزی</button>
-  <button data-page="progress">📊 پیشرفت</button>
-  <button data-page="history">🗂 تاریخچه</button>
-  <button data-page="coach">🧠 مربی من</button>
-  <button data-page="chat">💬 گفت‌وگو</button>
+ <button class="active" data-page="home">🎯 برنامه‌ریزی</button>
+ <button data-page="progress">📊 پیشرفت</button>
+ <button data-page="history">🗂 تاریخچه</button>
+ <button data-page="coach">🧠 مربی من</button>
+ <button data-page="chat">💬 گفت‌وگو</button>
 </nav>
 
 <section id="home" class="page">
-  <div class="card" id="goalCard">
-    <h2>🎯 هدفت را به رَوَند بگو</h2>
-    <p class="muted">هدفت را واضح بنویس. رَوَند قبل از طراحی برنامه، چند سؤال می‌پرسد تا شرایطت را بهتر بشناسد.</p>
-    <label for="goal">هدف من</label>
-    <textarea id="goal" maxlength="1500" placeholder="مثلاً می‌خواهم زبان انگلیسی را یاد بگیرم، ورزش را شروع کنم یا کسب‌وکارم را توسعه بدهم..."></textarea>
-    <label for="days">مدت برنامه</label>
-    <select id="days">
-      <option value="7">۷ روز</option>
-      <option value="14">۱۴ روز</option>
-      <option value="30" selected>۳۰ روز</option>
-      <option value="60">۶۰ روز</option>
-      <option value="90">۹۰ روز</option>
-    </select>
-    <button class="primary" id="startBtn" onclick="startInterview()">شروع شناخت هدف و شرایط من</button>
-  </div>
+ <div class="card" id="goalCard">
+  <div class="section-label">YOUR NEXT STEP</div>
+  <h2>🎯 چه هدفی در ذهن داری؟</h2>
+  <p class="muted">هدفت را برای رَوَند بنویس. قبل از طراحی برنامه، چند سؤال می‌پرسیم تا مسیرت با شرایط واقعی زندگی‌ات هماهنگ باشد.</p>
+  <label for="goal">هدف من</label>
+  <textarea id="goal" maxlength="1500" placeholder="مثلاً می‌خواهم زبان انگلیسی یاد بگیرم، ورزش را شروع کنم یا کسب‌وکارم را توسعه بدهم..."></textarea>
+  <label for="days">مدت برنامه‌ریزی</label>
+  <select id="days">
+   <option value="7">۷ روز</option>
+   <option value="14">۱۴ روز</option>
+   <option value="30" selected>۳۰ روز</option>
+   <option value="60">۶۰ روز</option>
+   <option value="90">۹۰ روز</option>
+  </select>
+  <button class="primary" id="startBtn" onclick="startInterview()">شروع شناخت هدف و شرایط من ←</button>
+  <div class="feature-line"><span class="feature-icon">✦</span> برنامه‌ریزی هوشمند متناسب با شرایط تو</div>
+  <div class="feature-line"><span class="feature-icon">✓</span> پیگیری پیشرفت و همراهی قدم‌به‌قدم</div>
+ </div>
 
-  <div class="card hidden" id="interviewCard">
-    <h2 id="interviewTitle">چند سؤال برای شناخت بهتر تو</h2>
-    <p class="muted" id="interviewIntro"></p>
-    <div id="questions"></div>
-    <button class="primary" id="makePlanBtn" onclick="createPlan()">ساخت برنامه اختصاصی من</button>
-    <button class="secondary" onclick="backToGoal()">بازگشت</button>
-  </div>
+ <div class="card hidden" id="interviewCard">
+  <div class="section-label">GET TO KNOW YOU</div>
+  <h2 id="interviewTitle">چند سؤال برای شناخت بهتر تو</h2>
+  <p class="muted" id="interviewIntro"></p>
+  <div id="questions"></div>
+  <button class="primary" id="makePlanBtn" onclick="createPlan()">ساخت برنامه اختصاصی من</button>
+  <button class="secondary" onclick="backToGoal()">بازگشت</button>
+ </div>
 
-  <div class="card hidden" id="loadingCard">
-    <h2>✨ رَوَند در حال فکر کردن است...</h2>
-    <p class="muted" id="loadingText">در حال بررسی شرایط و طراحی مسیر مناسب تو هستیم.</p>
-    <div class="progress"><div id="loadingBar"></div></div>
-    <p class="notice">لطفاً صفحه را نبند.</p>
-  </div>
+ <div class="card hidden" id="loadingCard">
+  <h2>✨ رَوَند در حال فکر کردن است...</h2>
+  <p class="muted" id="loadingText">در حال بررسی شرایط و طراحی مسیر مناسب تو هستیم.</p>
+  <div class="progress"><div id="loadingBar"></div></div>
+  <p class="notice">لطفاً صفحه را نبند.</p>
+ </div>
 
-  <div class="card hidden" id="planCard">
-    <h2 id="planTitle">برنامه من</h2>
-    <p class="muted" id="planSummary"></p>
-    <div class="row" style="justify-content:space-between">
-      <span class="muted">میزان پیشرفت</span>
-      <strong id="percent">۰٪</strong>
-    </div>
-    <div class="progress"><div id="progressBar"></div></div>
-    <div id="taskList"></div>
-    <div class="item" id="adviceBox"></div>
-    <button class="secondary" onclick="showPage('progress')">مشاهده آمار پیشرفت</button>
-    <button class="secondary danger" onclick="newPlan()">ساخت برنامه جدید</button>
+ <div class="card hidden" id="planCard">
+  <div class="section-label">YOUR PERSONAL PLAN</div>
+  <h2 id="planTitle">برنامه من</h2>
+  <p class="muted" id="planSummary"></p>
+  <div class="row" style="justify-content:space-between">
+   <span class="muted">میزان پیشرفت</span>
+   <strong id="percent">۰٪</strong>
   </div>
-  <div id="homeError"></div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div id="taskList"></div>
+  <div class="item" id="adviceBox"></div>
+  <button class="secondary" onclick="showPage('progress')">مشاهده آمار پیشرفت</button>
+  <button class="secondary danger" onclick="newPlan()">ساخت برنامه جدید</button>
+ </div>
+ <div id="homeError"></div>
 </section>
 
 <section id="progress" class="page hidden">
-  <div class="card">
-    <h2>📊 آمار عملکرد من</h2>
-    <p class="muted">گزارش پیشرفت برنامه‌هایت از اطلاعات ذخیره‌شده در سرور.</p>
-    <div class="stats">
-      <div class="stat"><strong id="totalPlans">۰</strong><span>برنامه‌ها</span></div>
-      <div class="stat"><strong id="totalTasks">۰</strong><span>کل فعالیت‌ها</span></div>
-      <div class="stat"><strong id="doneTasks">۰</strong><span>انجام‌شده</span></div>
-    </div>
-    <div class="item">
-      <div class="row" style="justify-content:space-between">
-        <span>درصد پیشرفت کلی</span><strong id="overallPercent">۰٪</strong>
-      </div>
-      <div class="progress"><div id="overallBar"></div></div>
-    </div>
-    <button class="primary" onclick="loadStats()">به‌روزرسانی آمار</button>
+ <div class="card">
+  <div class="section-label">YOUR PERFORMANCE</div>
+  <h2>📊 مسیر پیشرفت تو</h2>
+  <p class="muted">گزارش عملکرد و فعالیت‌های ثبت‌شده در برنامه‌هایت.</p>
+  <div class="stats">
+   <div class="stat"><strong id="totalPlans">۰</strong><span>برنامه‌ها</span></div>
+   <div class="stat"><strong id="totalTasks">۰</strong><span>کل فعالیت‌ها</span></div>
+   <div class="stat"><strong id="doneTasks">۰</strong><span>انجام‌شده</span></div>
   </div>
+  <div class="item">
+   <div class="row" style="justify-content:space-between">
+    <span>درصد پیشرفت کلی</span><strong id="overallPercent">۰٪</strong>
+   </div>
+   <div class="progress"><div id="overallBar"></div></div>
+  </div>
+  <button class="primary" onclick="loadStats()">به‌روزرسانی آمار</button>
+ </div>
 </section>
 
 <section id="history" class="page hidden">
-  <div class="card">
-    <h2>🗂 تاریخچه برنامه‌ها</h2>
-    <p class="muted">برنامه‌هایی که با شناسه کاربری تو در سرور ذخیره شده‌اند.</p>
-    <div id="historyList"></div>
-    <button class="primary" onclick="loadHistory()">بارگذاری تاریخچه</button>
-  </div>
+ <div class="card">
+  <div class="section-label">YOUR JOURNEY</div>
+  <h2>🗂 تاریخچه برنامه‌ها</h2>
+  <p class="muted">برنامه‌هایی که با شناسه کاربری تو در سرور ذخیره شده‌اند.</p>
+  <div id="historyList"></div>
+  <button class="primary" onclick="loadHistory()">بارگذاری تاریخچه</button>
+ </div>
 </section>
 
 <section id="coach" class="page hidden">
-  <div class="card">
-    <h2>🧠 مربی هوشمند من</h2>
-    <p class="muted">اگر در مسیر هدفت گیر کرده‌ای، خسته شده‌ای یا نیاز به راهنمایی داری، از مربی رَوَند کمک بگیر.</p>
-    <textarea id="coachQuestion" placeholder="مثلاً چند روز است برنامه‌ام را انجام نداده‌ام. چطور دوباره شروع کنم؟"></textarea>
-    <button class="primary" id="coachBtn" onclick="askCoach()">دریافت راهنمایی</button>
-    <div id="coachAnswer" class="item hidden"></div>
-  </div>
+ <div class="card">
+  <div class="section-label">SMART COACH</div>
+  <h2>🧠 مربی هوشمند تو</h2>
+  <p class="muted">وقتی در مسیر هدفت خسته شدی، انگیزه‌ات کم شد یا نیاز به راهنمایی داشتی، با مربی رَوَند صحبت کن.</p>
+  <textarea id="coachQuestion" placeholder="مثلاً چند روز است برنامه‌ام را انجام نداده‌ام. چطور دوباره شروع کنم؟"></textarea>
+  <button class="primary" id="coachBtn" onclick="askCoach()">دریافت راهنمایی</button>
+  <div id="coachAnswer" class="item hidden"></div>
+ </div>
 </section>
 
 <section id="chat" class="page hidden">
-  <div class="card">
-    <h2>💬 گفت‌وگو با رَوَند</h2>
-    <p class="muted">هر سؤالی درباره هدف، برنامه‌ریزی یا مسیر پیشرفتت داری بپرس.</p>
-    <div class="chatlog" id="chatLog">
-      <div class="msg ai">سلام! من رَوَند هستم. چطور می‌توانم کمکت کنم؟</div>
-    </div>
-    <div class="row" style="margin-top:10px">
-      <input id="chatInput" placeholder="پیامت را بنویس..." onkeydown="if(event.key==='Enter')sendChat()">
-      <button class="secondary" onclick="sendChat()">ارسال</button>
-    </div>
+ <div class="card">
+  <div class="section-label">AI CONVERSATION</div>
+  <h2>💬 گفت‌وگو با رَوَند</h2>
+  <p class="muted">هر سؤالی درباره هدف، برنامه‌ریزی یا مسیر پیشرفتت داری بپرس.</p>
+  <div class="chatlog" id="chatLog">
+   <div class="msg ai">سلام! من رَوَند هستم. خوشحالم که اینجایی. چطور می‌توانم کمکت کنم؟</div>
   </div>
+  <div class="row" style="margin-top:12px">
+   <input id="chatInput" placeholder="پیامت را بنویس..." onkeydown="if(event.key==='Enter')sendChat()">
+   <button class="secondary" onclick="sendChat()">ارسال ↑</button>
+  </div>
+ </div>
 </section>
 
 <footer>رَوَند AI · همراه هوشمند تو برای تبدیل هدف به عمل</footer>
@@ -242,315 +368,314 @@ const USER_KEY = "ravand_user_id_v12";
 const PLAN_KEY = "ravand_current_plan_v12";
 
 function makeId(){
-  return "ravand_" + Date.now().toString(36) + "_" +
-    Math.random().toString(36).slice(2,10);
+ return "ravand_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);
 }
-let userId = localStorage.getItem(USER_KEY);
+let userId=localStorage.getItem(USER_KEY);
 if(!userId){userId=makeId();localStorage.setItem(USER_KEY,userId)}
 
-let currentPlan = null;
-let currentGoal = "";
-let currentDays = 30;
-let interviewQuestions = [];
-let chatBusy = false;
+let currentPlan=null;
+let currentGoal="";
+let currentDays=30;
+let interviewQuestions=[];
+let chatBusy=false;
 
 function el(id){return document.getElementById(id)}
 function showError(message,target="homeError"){
-  el(target).innerHTML = '<div class="error">'+escapeHTML(message)+'</div>';
+ el(target).innerHTML='<div class="error">'+escapeHTML(message)+'</div>';
 }
 function clearError(target="homeError"){el(target).innerHTML=""}
 function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  }[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
 }
 function faNumber(n){return Number(n||0).toLocaleString("fa-IR")}
 function getTasks(plan){
-  return Array.isArray(plan?.tasks)?plan.tasks:[];
+ return Array.isArray(plan?.tasks)?plan.tasks:[];
 }
 function normalizePlan(data){
-  return {
-    ...data,
-    tasks:getTasks(data).map((t,i)=>({
-      ...t,
-      day:t.day ?? i+1,
-      text:t.text ?? t.title ?? "فعالیت روزانه",
-      done:!!t.done
-    }))
-  };
+ return {
+  ...data,
+  tasks:getTasks(data).map((t,i)=>({
+   ...t,
+   day:t.day??i+1,
+   text:t.text??t.title??"فعالیت روزانه",
+   done:!!t.done
+  }))
+ };
 }
 async function api(payload){
-  const response = await fetch(API,{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({...payload,userId})
-  });
-  const raw=await response.text();
-  let data;
-  try{data=JSON.parse(raw)}catch(e){throw new Error("پاسخ سرور قابل خواندن نیست.")}
-  if(!response.ok || data.status==="error"){
-    throw new Error(data.error || data.detail || "در ارتباط با سرور مشکلی رخ داد.");
-  }
-  return data;
+ const response=await fetch(API,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({...payload,userId})
+ });
+ const raw=await response.text();
+ let data;
+ try{data=JSON.parse(raw)}catch(e){throw new Error("پاسخ سرور قابل خواندن نیست.")}
+ if(!response.ok||data.status==="error"){
+  throw new Error(data.error||data.detail||"در ارتباط با سرور مشکلی رخ داد.");
+ }
+ return data;
 }
 
 async function checkConnection(){
-  try{
-    const r=await fetch(API,{method:"GET"});
-    const d=await r.json();
-    if(d.status==="online"){
-      el("connection").textContent="هوش مصنوعی آنلاین · نسخه "+(d.version||"");
-    }else{
-      el("connection").textContent="سرور پاسخ داد";
-    }
-  }catch(e){el("connection").textContent="بررسی اتصال ناموفق بود"}
+ try{
+  const r=await fetch(API+"?check="+Date.now(),{
+   method:"GET",cache:"no-store"
+  });
+  const d=await r.json();
+  if(d.status==="online"){
+   el("connection").textContent="هوش مصنوعی آنلاین · نسخه "+(d.version||"");
+  }else{
+   el("connection").textContent="سرور پاسخ داد";
+  }
+ }catch(e){
+  el("connection").textContent="بررسی اتصال ناموفق بود";
+ }
 }
 checkConnection();
 
 document.querySelectorAll(".nav button").forEach(btn=>{
-  btn.addEventListener("click",()=>showPage(btn.dataset.page));
+ btn.addEventListener("click",()=>showPage(btn.dataset.page));
 });
 function showPage(page){
-  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-  el(page).classList.remove("hidden");
-  document.querySelectorAll(".nav button").forEach(b=>{
-    b.classList.toggle("active",b.dataset.page===page);
-  });
-  if(page==="progress")loadStats();
-  if(page==="history")loadHistory();
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ el(page).classList.remove("hidden");
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+ if(page==="progress")loadStats();
+ if(page==="history")loadHistory();
 }
 
 function setLoading(show,message){
-  ["goalCard","interviewCard","planCard"].forEach(id=>el(id).classList.add("hidden"));
-  el("loadingCard").classList.toggle("hidden",!show);
-  if(message)el("loadingText").textContent=message;
+ ["goalCard","interviewCard","planCard"].forEach(id=>el(id).classList.add("hidden"));
+ el("loadingCard").classList.toggle("hidden",!show);
+ if(message)el("loadingText").textContent=message;
 }
 
 async function startInterview(){
-  clearError();
-  currentGoal=el("goal").value.trim();
-  currentDays=Number(el("days").value);
-  if(currentGoal.length<3){showError("لطفاً هدفت را واضح‌تر بنویس.");return}
-  el("startBtn").disabled=true;
-  setLoading(true,"در حال آماده‌سازی سؤال‌های شناخت هدف...");
-  try{
-    const data=await api({mode:"interview",goal:currentGoal,days:currentDays});
-    interviewQuestions=Array.isArray(data.questions)?data.questions:[];
-    el("interviewTitle").textContent=data.title||"چند سؤال برای شناخت بهتر تو";
-    el("interviewIntro").textContent=data.intro||"به این سؤال‌ها پاسخ بده تا برنامه مناسب‌تری طراحی شود.";
-    const box=el("questions");
-    box.innerHTML="";
-    interviewQuestions.forEach((q,i)=>{
-      const question=typeof q==="string"?q:(q.question||q.text||"سؤال "+(i+1));
-      const div=document.createElement("div");
-      div.className="question";
-      div.innerHTML=`<p>${faNumber(i+1)}. ${escapeHTML(question)}</p>
-      <textarea data-answer="${i}" placeholder="پاسخ تو..."></textarea>`;
-      box.appendChild(div);
-    });
-    if(!interviewQuestions.length){
-      box.innerHTML='<p class="muted">سؤالی دریافت نشد؛ می‌توانی مستقیم برنامه را بسازی.</p>';
-    }
-    el("loadingCard").classList.add("hidden");
-    el("interviewCard").classList.remove("hidden");
-  }catch(e){
-    setLoading(false);el("goalCard").classList.remove("hidden");
-    showError(e.message);
-  }finally{el("startBtn").disabled=false}
+ clearError();
+ currentGoal=el("goal").value.trim();
+ currentDays=Number(el("days").value);
+ if(currentGoal.length<3){showError("لطفاً هدفت را واضح‌تر بنویس.");return}
+ el("startBtn").disabled=true;
+ setLoading(true,"در حال آماده‌سازی سؤال‌های شناخت هدف...");
+ try{
+  const data=await api({mode:"interview",goal:currentGoal,days:currentDays});
+  interviewQuestions=Array.isArray(data.questions)?data.questions:[];
+  el("interviewTitle").textContent=data.title||"چند سؤال برای شناخت بهتر تو";
+  el("interviewIntro").textContent=data.intro||"به این سؤال‌ها پاسخ بده تا برنامه مناسب‌تری طراحی شود.";
+  const box=el("questions");
+  box.innerHTML="";
+  interviewQuestions.forEach((q,i)=>{
+   const question=typeof q==="string"?q:(q.question||q.text||"سؤال "+(i+1));
+   const div=document.createElement("div");
+   div.className="question";
+   div.innerHTML=`<p>${faNumber(i+1)}. ${escapeHTML(question)}</p>
+   <textarea data-answer="${i}" placeholder="پاسخ تو..."></textarea>`;
+   box.appendChild(div);
+  });
+  if(!interviewQuestions.length){
+   box.innerHTML='<p class="muted">سؤالی دریافت نشد؛ می‌توانی مستقیم برنامه را بسازی.</p>';
+  }
+  el("loadingCard").classList.add("hidden");
+  el("interviewCard").classList.remove("hidden");
+ }catch(e){
+  setLoading(false);el("goalCard").classList.remove("hidden");
+  showError(e.message);
+ }finally{el("startBtn").disabled=false}
 }
 
 function backToGoal(){
-  el("interviewCard").classList.add("hidden");
-  el("goalCard").classList.remove("hidden");
+ el("interviewCard").classList.add("hidden");
+ el("goalCard").classList.remove("hidden");
 }
 
 async function createPlan(){
-  clearError();
-  const answers=[...document.querySelectorAll("[data-answer]")].map((input,i)=>({
-    question:typeof interviewQuestions[i]==="string"
-      ?interviewQuestions[i]
-      :(interviewQuestions[i]?.question||interviewQuestions[i]?.text||""),
-    answer:input.value.trim()
-  }));
-  el("makePlanBtn").disabled=true;
-  setLoading(true,"در حال طراحی برنامه اختصاصی؛ ممکن است کمی زمان ببرد...");
-  try{
-    const data=await api({
-      mode:"plan",goal:currentGoal,days:currentDays,answers
-    });
-    if(!Array.isArray(data.tasks)||!data.tasks.length){
-      throw new Error("برنامه‌ای از سرور دریافت نشد. دوباره تلاش کن.");
-    }
-    currentPlan=normalizePlan(data);
-    currentPlan.planId=data.planId||data.id||null;
-    currentPlan.goal=currentGoal;
-    localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
-    renderPlan();
-    el("loadingCard").classList.add("hidden");
-    el("planCard").classList.remove("hidden");
-  }catch(e){
-    setLoading(false);el("interviewCard").classList.remove("hidden");
-    showError(e.message);
-  }finally{el("makePlanBtn").disabled=false}
+ clearError();
+ const answers=[...document.querySelectorAll("[data-answer]")].map((input,i)=>({
+  question:typeof interviewQuestions[i]==="string"
+   ?interviewQuestions[i]
+   :(interviewQuestions[i]?.question||interviewQuestions[i]?.text||""),
+  answer:input.value.trim()
+ }));
+ el("makePlanBtn").disabled=true;
+ setLoading(true,"در حال طراحی برنامه اختصاصی؛ ممکن است کمی زمان ببرد...");
+ try{
+  const data=await api({mode:"plan",goal:currentGoal,days:currentDays,answers});
+  if(!Array.isArray(data.tasks)||!data.tasks.length){
+   throw new Error("برنامه‌ای از سرور دریافت نشد. دوباره تلاش کن.");
+  }
+  currentPlan=normalizePlan(data);
+  currentPlan.planId=data.planId||data.id||null;
+  currentPlan.goal=currentGoal;
+  localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
+  renderPlan();
+  el("loadingCard").classList.add("hidden");
+  el("planCard").classList.remove("hidden");
+ }catch(e){
+  setLoading(false);el("interviewCard").classList.remove("hidden");
+  showError(e.message);
+ }finally{el("makePlanBtn").disabled=false}
 }
 
 function renderPlan(){
-  if(!currentPlan)return;
-  el("planTitle").textContent=currentPlan.title||"برنامه اختصاصی من";
-  el("planSummary").textContent=currentPlan.summary||currentPlan.goal||"برنامه تو آماده است.";
-  const tasks=getTasks(currentPlan);
-  const done=tasks.filter(t=>t.done).length;
-  const percent=tasks.length?Math.round(done/tasks.length*100):0;
-  el("percent").textContent=faNumber(percent)+"٪";
-  el("progressBar").style.width=percent+"%";
-  const list=el("taskList");list.innerHTML="";
-  tasks.forEach((task,i)=>{
-    const div=document.createElement("div");
-    div.className="task"+(task.done?" done":"");
-    const cb=document.createElement("input");
-    cb.type="checkbox";cb.checked=!!task.done;
-    cb.addEventListener("change",()=>updateTask(i,cb.checked));
-    const text=document.createElement("div");text.className="task-text";
-    text.innerHTML=`<small>روز ${faNumber(task.day)}${task.duration?" · "+escapeHTML(task.duration):""}</small>${escapeHTML(task.text)}`;
-    div.append(cb,text);list.appendChild(div);
-  });
-  el("adviceBox").innerHTML="<strong>💡 توصیه رَوَند</strong><p class='muted'>"+
-    escapeHTML(currentPlan.advice||"هر روز فقط روی قدم بعدی تمرکز کن.")+"</p>";
+ if(!currentPlan)return;
+ el("planTitle").textContent=currentPlan.title||"برنامه اختصاصی من";
+ el("planSummary").textContent=currentPlan.summary||currentPlan.goal||"برنامه تو آماده است.";
+ const tasks=getTasks(currentPlan);
+ const done=tasks.filter(t=>t.done).length;
+ const percent=tasks.length?Math.round(done/tasks.length*100):0;
+ el("percent").textContent=faNumber(percent)+"٪";
+ el("progressBar").style.width=percent+"%";
+ const list=el("taskList");list.innerHTML="";
+ tasks.forEach((task,i)=>{
+  const div=document.createElement("div");
+  div.className="task"+(task.done?" done":"");
+  const cb=document.createElement("input");
+  cb.type="checkbox";cb.checked=!!task.done;
+  cb.addEventListener("change",()=>updateTask(i,cb.checked));
+  const text=document.createElement("div");text.className="task-text";
+  text.innerHTML=`<small>روز ${faNumber(task.day)}${task.duration?" · "+escapeHTML(task.duration):""}</small>${escapeHTML(task.text)}`;
+  div.append(cb,text);list.appendChild(div);
+ });
+ el("adviceBox").innerHTML="<strong>💡 توصیه رَوَند</strong><p class='muted'>"+
+  escapeHTML(currentPlan.advice||"هر روز فقط روی قدم بعدی تمرکز کن.")+"</p>";
 }
 
 async function updateTask(index,done){
-  if(!currentPlan)return;
-  const task=currentPlan.tasks[index];
-  const old=task.done;
-  task.done=done;renderPlan();
-  try{
-    if(currentPlan.planId){
-      await api({
-        mode:"task_update",planId:currentPlan.planId,
-        day:task.day,done
-      });
-    }
-    localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
-  }catch(e){
-    task.done=old;renderPlan();
-    alert("ثبت تغییر در سرور انجام نشد: "+e.message);
+ if(!currentPlan)return;
+ const task=currentPlan.tasks[index];
+ const old=task.done;
+ task.done=done;renderPlan();
+ try{
+  if(currentPlan.planId){
+   await api({mode:"task_update",planId:currentPlan.planId,day:task.day,done});
   }
+  localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
+ }catch(e){
+  task.done=old;renderPlan();
+  alert("ثبت تغییر در سرور انجام نشد: "+e.message);
+ }
 }
 
 function newPlan(){
-  currentPlan=null;currentGoal="";
-  el("goal").value="";
-  el("planCard").classList.add("hidden");
-  el("interviewCard").classList.add("hidden");
-  el("goalCard").classList.remove("hidden");
-  clearError();
+ currentPlan=null;currentGoal="";
+ el("goal").value="";
+ el("planCard").classList.add("hidden");
+ el("interviewCard").classList.add("hidden");
+ el("goalCard").classList.remove("hidden");
+ clearError();
 }
 
 async function loadStats(){
-  try{
-    const data=await api({mode:"stats"});
-    const plans=data.plansCount??data.totalPlans??data.planCount??0;
-    const tasks=data.totalTasks??data.tasksCount??0;
-    const done=data.completedTasks??data.doneTasks??0;
-    const percent=data.progress??data.progressPercent??(tasks?Math.round(done/tasks*100):0);
-    el("totalPlans").textContent=faNumber(plans);
-    el("totalTasks").textContent=faNumber(tasks);
-    el("doneTasks").textContent=faNumber(done);
-    el("overallPercent").textContent=faNumber(percent)+"٪";
-    el("overallBar").style.width=Math.min(100,Number(percent)||0)+"%";
-  }catch(e){showError(e.message,"progress")}
+ try{
+  const data=await api({mode:"stats"});
+  const plans=data.plansCount??data.totalPlans??data.planCount??0;
+  const tasks=data.totalTasks??data.tasksCount??0;
+  const done=data.completedTasks??data.doneTasks??0;
+  const percent=data.progress??data.progressPercent??(tasks?Math.round(done/tasks*100):0);
+  el("totalPlans").textContent=faNumber(plans);
+  el("totalTasks").textContent=faNumber(tasks);
+  el("doneTasks").textContent=faNumber(done);
+  el("overallPercent").textContent=faNumber(percent)+"٪";
+  el("overallBar").style.width=Math.min(100,Number(percent)||0)+"%";
+ }catch(e){showError(e.message,"progress")}
 }
 
 async function loadHistory(){
-  el("historyList").innerHTML='<p class="muted">در حال دریافت تاریخچه...</p>';
-  try{
-    const data=await api({mode:"history"});
-    const plans=data.plans||data.history||data.items||[];
-    if(!plans.length){
-      el("historyList").innerHTML='<p class="muted">هنوز برنامه ذخیره‌شده‌ای پیدا نشد. ابتدا یک برنامه بساز.</p>';
-      return;
-    }
-    el("historyList").innerHTML="";
-    plans.forEach(p=>{
-      const div=document.createElement("div");div.className="item";
-      const title=p.title||p.goal||"برنامه بدون عنوان";
-      div.innerHTML=`<strong>${escapeHTML(title)}</strong>
-      <p class="muted">${escapeHTML(p.summary||p.createdAt||"برنامه ذخیره‌شده")}</p>`;
-      const btn=document.createElement("button");btn.className="secondary";btn.textContent="باز کردن برنامه";
-      btn.onclick=()=>loadPlan(p.planId||p.id);
-      div.appendChild(btn);el("historyList").appendChild(div);
-    });
-  }catch(e){showError(e.message,"historyList")}
+ el("historyList").innerHTML='<p class="muted">در حال دریافت تاریخچه...</p>';
+ try{
+  const data=await api({mode:"history"});
+  const plans=data.plans||data.history||data.items||[];
+  if(!plans.length){
+   el("historyList").innerHTML='<p class="muted">هنوز برنامه ذخیره‌شده‌ای پیدا نشد. ابتدا یک برنامه بساز.</p>';
+   return;
+  }
+  el("historyList").innerHTML="";
+  plans.forEach(p=>{
+   const div=document.createElement("div");div.className="item";
+   const title=p.title||p.goal||"برنامه بدون عنوان";
+   div.innerHTML=`<strong>${escapeHTML(title)}</strong>
+   <p class="muted">${escapeHTML(p.summary||p.createdAt||"برنامه ذخیره‌شده")}</p>`;
+   const btn=document.createElement("button");btn.className="secondary";btn.textContent="باز کردن برنامه";
+   btn.onclick=()=>loadPlan(p.planId||p.id);
+   div.appendChild(btn);el("historyList").appendChild(div);
+  });
+ }catch(e){showError(e.message,"historyList")}
 }
 
 async function loadPlan(planId){
-  if(!planId){alert("شناسه این برنامه موجود نیست.");return}
-  try{
-    const data=await api({mode:"load_plan",planId});
-    const p=data.plan||data;
-    currentPlan=normalizePlan(p);
-    currentPlan.planId=p.planId||p.id||planId;
-    currentGoal=p.goal||"";
-    localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
-    showPage("home");
-    el("goalCard").classList.add("hidden");
-    el("interviewCard").classList.add("hidden");
-    el("planCard").classList.remove("hidden");
-    renderPlan();
-  }catch(e){alert("بارگذاری برنامه ناموفق بود: "+e.message)}
+ if(!planId){alert("شناسه این برنامه موجود نیست.");return}
+ try{
+  const data=await api({mode:"load_plan",planId});
+  const p=data.plan||data;
+  currentPlan=normalizePlan(p);
+  currentPlan.planId=p.planId||p.id||planId;
+  currentGoal=p.goal||"";
+  localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
+  showPage("home");
+  el("goalCard").classList.add("hidden");
+  el("interviewCard").classList.add("hidden");
+  el("planCard").classList.remove("hidden");
+  renderPlan();
+ }catch(e){alert("بارگذاری برنامه ناموفق بود: "+e.message)}
 }
 
 async function askCoach(){
-  const question=el("coachQuestion").value.trim();
-  if(!question){showError("سؤالت را بنویس.","coachAnswer");return}
-  el("coachBtn").disabled=true;
-  el("coachAnswer").classList.remove("hidden");
-  el("coachAnswer").textContent="مربی رَوَند در حال بررسی است...";
-  try{
-    const data=await api({
-      mode:"coach",message:question,
-      goal:currentPlan?.goal||currentGoal||"",
-      planId:currentPlan?.planId||null
-    });
-    el("coachAnswer").textContent=data.reply||data.answer||data.message||"پاسخی دریافت نشد.";
-  }catch(e){el("coachAnswer").textContent="خطا: "+e.message}
-  finally{el("coachBtn").disabled=false}
+ const question=el("coachQuestion").value.trim();
+ if(!question){showError("سؤالت را بنویس.","coachAnswer");return}
+ el("coachBtn").disabled=true;
+ el("coachAnswer").classList.remove("hidden");
+ el("coachAnswer").textContent="مربی رَوَند در حال بررسی است...";
+ try{
+  const data=await api({
+   mode:"coach",message:question,
+   goal:currentPlan?.goal||currentGoal||"",
+   planId:currentPlan?.planId||null
+  });
+  el("coachAnswer").textContent=data.reply||data.answer||data.message||"پاسخی دریافت نشد.";
+ }catch(e){el("coachAnswer").textContent="خطا: "+e.message}
+ finally{el("coachBtn").disabled=false}
 }
 
 function addMessage(text,type){
-  const div=document.createElement("div");
-  div.className="msg "+type;div.textContent=text;
-  el("chatLog").appendChild(div);el("chatLog").scrollTop=el("chatLog").scrollHeight;
+ const div=document.createElement("div");
+ div.className="msg "+type;div.textContent=text;
+ el("chatLog").appendChild(div);
+ el("chatLog").scrollTop=el("chatLog").scrollHeight;
 }
 async function sendChat(){
-  if(chatBusy)return;
-  const input=el("chatInput"),message=input.value.trim();
-  if(!message)return;
-  input.value="";addMessage(message,"me");chatBusy=true;
-  try{
-    const data=await api({
-      mode:"chat",message,
-      goal:currentPlan?.goal||currentGoal||"",
-      planId:currentPlan?.planId||null
-    });
-    addMessage(data.reply||data.answer||data.message||"پاسخی دریافت نشد.","ai");
-  }catch(e){addMessage("خطا در ارتباط: "+e.message,"ai")}
-  finally{chatBusy=false}
+ if(chatBusy)return;
+ const input=el("chatInput"),message=input.value.trim();
+ if(!message)return;
+ input.value="";addMessage(message,"me");chatBusy=true;
+ try{
+  const data=await api({
+   mode:"chat",message,
+   goal:currentPlan?.goal||currentGoal||"",
+   planId:currentPlan?.planId||null
+  });
+  addMessage(data.reply||data.answer||data.message||"پاسخی دریافت نشد.","ai");
+ }catch(e){addMessage("خطا در ارتباط: "+e.message,"ai")}
+ finally{chatBusy=false}
 }
 
 function restoreLocalPlan(){
-  try{
-    const saved=localStorage.getItem(PLAN_KEY);
-    if(saved){
-      currentPlan=normalizePlan(JSON.parse(saved));
-      if(currentPlan.tasks?.length){
-        currentGoal=currentPlan.goal||"";
-        el("goalCard").classList.add("hidden");
-        el("planCard").classList.remove("hidden");
-        renderPlan();
-      }
-    }
-  }catch(e){localStorage.removeItem(PLAN_KEY)}
+ try{
+  const saved=localStorage.getItem(PLAN_KEY);
+  if(saved){
+   currentPlan=normalizePlan(JSON.parse(saved));
+   if(currentPlan.tasks?.length){
+    currentGoal=currentPlan.goal||"";
+    el("goalCard").classList.add("hidden");
+    el("planCard").classList.remove("hidden");
+    renderPlan();
+   }
+  }
+ }catch(e){localStorage.removeItem(PLAN_KEY)}
 }
 restoreLocalPlan();
 </script>
