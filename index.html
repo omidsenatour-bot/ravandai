@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -161,7 +160,7 @@ footer{text-align:center;color:#71869b;font-size:11px;padding:25px 5px}
    <option value="90">۹۰ روز</option>
   </select>
   <button class="primary full" id="startBtn" onclick="startInterview()">شناخت هدف و شروع برنامه‌ریزی</button>
-  <div id="homeError"></div>
+  <div id="goalError"></div>
  </div>
 
  <div class="card hidden" id="loadingCard">
@@ -176,7 +175,7 @@ footer{text-align:center;color:#71869b;font-size:11px;padding:25px 5px}
   <div id="questions"></div>
   <button class="primary full" id="makePlanBtn" onclick="createPlan()">ساخت برنامه اختصاصی من</button>
   <button class="secondary full" onclick="backToGoal()">بازگشت به هدف</button>
-  <div id="homeError"></div>
+  <div id="interviewError"></div>
  </div>
 
  <div class="card hidden" id="planCard">
@@ -250,6 +249,8 @@ footer{text-align:center;color:#71869b;font-size:11px;padding:25px 5px}
 </div>
 
 <script>
+"use strict";
+
 const API="https://ravandai-brain.omid-senatour.workers.dev/plan";
 const USER_KEY="ravand_user_id_v12";
 const PLAN_KEY="ravand_current_plan_v12";
@@ -257,8 +258,12 @@ const PLAN_KEY="ravand_current_plan_v12";
 function makeId(){
  return "ravand_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);
 }
+
 let userId=localStorage.getItem(USER_KEY);
-if(!userId){userId=makeId();localStorage.setItem(USER_KEY,userId)}
+if(!userId){
+ userId=makeId();
+ localStorage.setItem(USER_KEY,userId);
+}
 
 let currentPlan=null,currentGoal="",currentDays=30;
 let interviewQuestions=[],clarificationMode=false;
@@ -266,18 +271,34 @@ let chatBusy=false,chatHistory=[];
 
 function el(id){return document.getElementById(id)}
 function faNumber(n){return Number(n||0).toLocaleString("fa-IR")}
+
 function escapeHTML(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
 }
-function getTasks(p){return Array.isArray(p?.tasks)?p.tasks:[]}
+
+function getTasks(p){
+ return Array.isArray(p?.tasks)?p.tasks:[];
+}
+
 function normalizePlan(p){
- return {...p,tasks:getTasks(p).map((t,i)=>({...t,day:t.day??i+1,text:t.text??t.title??"فعالیت روزانه",done:!!t.done}))};
+ return {
+  ...p,
+  tasks:getTasks(p).map((t,i)=>({
+   ...t,
+   day:t.day??i+1,
+   text:t.text??t.title??"فعالیت روزانه",
+   done:!!t.done
+  }))
+ };
 }
 
 async function api(payload,timeout=45000,signal=null){
  const controller=signal?null:new AbortController();
  const requestSignal=signal||controller.signal;
  const timer=setTimeout(()=>controller?.abort(),timeout);
+
  try{
   const response=await fetch(API,{
    method:"POST",
@@ -285,29 +306,51 @@ async function api(payload,timeout=45000,signal=null){
    body:JSON.stringify({...payload,userId}),
    signal:requestSignal
   });
+
   const raw=await response.text();
   let data;
-  try{data=JSON.parse(raw)}catch(e){throw new Error("پاسخ سرور قابل خواندن نیست.")}
-  if(!response.ok||data.status==="error")throw new Error(data.detail||data.error||"خطا در ارتباط با سرور");
+
+  try{
+   data=JSON.parse(raw);
+  }catch(e){
+   throw new Error("پاسخ سرور قابل خواندن نیست.");
+  }
+
+  if(!response.ok||data.status==="error"){
+   throw new Error(data.detail||data.error||"خطا در ارتباط با سرور");
+  }
+
   return data;
- }finally{clearTimeout(timer)}
+ }finally{
+  clearTimeout(timer);
+ }
 }
 
-function showError(message,target="homeError"){
+function showError(message,target="goalError"){
  const node=el(target);
- if(node)node.innerHTML='<div class="error">'+escapeHTML(message)+'</div>';
+ if(node){
+  node.innerHTML='<div class="error">'+escapeHTML(message)+'</div>';
+ }
 }
-function clearError(target="homeError"){if(el(target))el(target).innerHTML=""}
+
+function clearError(target="goalError"){
+ if(el(target))el(target).innerHTML="";
+}
 
 async function checkConnection(){
  try{
   const r=await fetch(API+"?check="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error("ارتباط ناموفق");
   const d=await r.json();
+
   el("connection").textContent=d.status==="online"
    ?"هوش مصنوعی آنلاین · نسخه "+(d.version||"۱۴")
    :"سرور پاسخ داد";
- }catch(e){el("connection").textContent="بررسی اتصال ناموفق بود"}
+ }catch(e){
+  el("connection").textContent="بررسی اتصال ناموفق بود";
+ }
 }
+
 checkConnection();
 
 document.querySelectorAll(".nav button").forEach(btn=>{
@@ -317,56 +360,112 @@ document.querySelectorAll(".nav button").forEach(btn=>{
 function showPage(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
  el(page).classList.remove("hidden");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+
  if(page==="progress")loadStats();
  if(page==="history")loadHistory();
 }
 
 function setLoading(show,message){
- ["goalCard","interviewCard","planCard"].forEach(id=>el(id).classList.add("hidden"));
+ ["goalCard","interviewCard","planCard"].forEach(id=>{
+  el(id).classList.add("hidden");
+ });
+
  el("loadingCard").classList.toggle("hidden",!show);
+
  if(message)el("loadingText").textContent=message;
 }
 
 function getQuestionText(q,i){
- return typeof q==="string"?q:(q?.question||q?.text||"سؤال "+(i+1));
+ return typeof q==="string"
+  ?q
+  :(q?.question||q?.text||"سؤال "+(i+1));
 }
 
 function renderQuestions(data){
  interviewQuestions=Array.isArray(data.questions)?data.questions:[];
- el("interviewTitle").textContent=data.title||(clarificationMode?"برای شناخت دقیق‌تر هدفت":"چند سؤال برای شناخت بهتر تو");
- el("interviewIntro").textContent=data.intro||(clarificationMode?"برای اینکه مسیر اشتباهی طراحی نکنم، لطفاً پاسخ بده.":"به سؤال‌ها پاسخ بده تا برنامه مناسب شرایطت طراحی شود.");
+
+ el("interviewTitle").textContent=data.title||
+  (clarificationMode?"برای شناخت دقیق‌تر هدفت":"چند سؤال برای شناخت بهتر تو");
+
+ el("interviewIntro").textContent=data.intro||
+  (clarificationMode
+   ?"برای اینکه مسیر اشتباهی طراحی نکنم، لطفاً پاسخ بده."
+   :"به سؤال‌ها پاسخ بده تا برنامه مناسب شرایطت طراحی شود.");
+
  const box=el("questions");
  box.innerHTML="";
+
  interviewQuestions.forEach((q,i)=>{
   const div=document.createElement("div");
   div.className="question";
-  div.innerHTML=`<p>${faNumber(i+1)}. ${escapeHTML(getQuestionText(q,i))}</p><textarea data-answer="${i}" placeholder="پاسخ تو..." maxlength="2000"></textarea>`;
+
+  div.innerHTML=
+   `<p>${faNumber(i+1)}. ${escapeHTML(getQuestionText(q,i))}</p>
+   <textarea data-answer="${i}" placeholder="پاسخ تو..." maxlength="2000"></textarea>`;
+
   box.appendChild(div);
  });
- if(!interviewQuestions.length)box.innerHTML='<p class="muted">سؤالی دریافت نشد.</p>';
- el("makePlanBtn").textContent=clarificationMode?"ارسال پاسخ و ادامه شناخت هدف":"ساخت برنامه اختصاصی من";
+
+ if(!interviewQuestions.length){
+  box.innerHTML='<p class="muted">سؤالی دریافت نشد.</p>';
+ }
+
+ el("makePlanBtn").textContent=clarificationMode
+  ?"ارسال پاسخ و ادامه شناخت هدف"
+  :"ساخت برنامه اختصاصی من";
 }
 
 async function startInterview(){
- clearError();
+ clearError("goalError");
+ clearError("interviewError");
+
  currentGoal=el("goal").value.trim();
  currentDays=Number(el("days").value);
- if(currentGoal.length<3){showError("لطفاً هدفت را واضح‌تر بنویس.");return}
+
+ if(currentGoal.length<3){
+  showError("لطفاً هدفت را واضح‌تر بنویس.","goalError");
+  return;
+ }
+
  el("startBtn").disabled=true;
  clarificationMode=false;
+
  setLoading(true,"هوش مصنوعی در حال شناخت هدف توست...");
+
  try{
-  const data=await api({mode:"interview",goal:currentGoal,days:currentDays},30000);
-  if(!Array.isArray(data.questions)||!data.questions.length)throw new Error("هوش مصنوعی سؤال مناسبی تولید نکرد.");
+  const data=await api({
+   mode:"interview",
+   goal:currentGoal,
+   days:currentDays
+  },30000);
+
+  if(!Array.isArray(data.questions)||!data.questions.length){
+   throw new Error("هوش مصنوعی سؤال مناسبی تولید نکرد.");
+  }
+
   clarificationMode=data.valid===false;
   renderQuestions(data);
+
   el("loadingCard").classList.add("hidden");
   el("interviewCard").classList.remove("hidden");
+
  }catch(e){
-  setLoading(false);el("goalCard").classList.remove("hidden");
-  showError(e.name==="AbortError"?"پاسخ هوش مصنوعی بیش از حد طول کشید.":e.message);
- }finally{el("startBtn").disabled=false}
+  setLoading(false);
+  el("goalCard").classList.remove("hidden");
+
+  showError(
+   e.name==="AbortError"
+    ?"پاسخ هوش مصنوعی بیش از حد طول کشید."
+    :e.message,
+   "goalError"
+  );
+ }finally{
+  el("startBtn").disabled=false;
+ }
 }
 
 function backToGoal(){
@@ -376,191 +475,396 @@ function backToGoal(){
 }
 
 async function createPlan(){
- clearError();
+ clearError("interviewError");
+
  const inputs=[...document.querySelectorAll("[data-answer]")];
- const answers=inputs.map((input,i)=>({question:getQuestionText(interviewQuestions[i],i),answer:input.value.trim()}));
- if(!answers.length||answers.some(a=>!a.answer)){showError("لطفاً به همه سؤال‌ها پاسخ بده.");return}
+
+ const answers=inputs.map((input,i)=>({
+  question:getQuestionText(interviewQuestions[i],i),
+  answer:input.value.trim()
+ }));
+
+ if(!answers.length||answers.some(a=>!a.answer)){
+  showError("لطفاً به همه سؤال‌ها پاسخ بده.","interviewError");
+  return;
+ }
+
  el("makePlanBtn").disabled=true;
+
  try{
   if(clarificationMode){
    setLoading(true,"هوش مصنوعی در حال بررسی توضیحات توست...");
-   const clarification=answers.map(a=>"سؤال: "+a.question+"\nپاسخ: "+a.answer).join("\n\n");
-   const refinedGoal=currentGoal+"\n\nتوضیحات تکمیلی کاربر برای روشن شدن هدف:\n"+clarification;
-   const data=await api({mode:"interview",goal:refinedGoal,days:currentDays},30000);
-   if(!Array.isArray(data.questions)||!data.questions.length)throw new Error("پاسخ مناسبی از هوش مصنوعی دریافت نشد.");
+
+   const clarification=answers.map(a=>
+    "سؤال: "+a.question+"\nپاسخ: "+a.answer
+   ).join("\n\n");
+
+   const refinedGoal=currentGoal+
+    "\n\nتوضیحات تکمیلی کاربر برای روشن شدن هدف:\n"+
+    clarification;
+
+   const data=await api({
+    mode:"interview",
+    goal:refinedGoal,
+    days:currentDays
+   },30000);
+
+   if(!Array.isArray(data.questions)||!data.questions.length){
+    throw new Error("پاسخ مناسبی از هوش مصنوعی دریافت نشد.");
+   }
+
    currentGoal=refinedGoal;
    clarificationMode=data.valid===false;
+
    renderQuestions(data);
+
    el("loadingCard").classList.add("hidden");
    el("interviewCard").classList.remove("hidden");
+
    return;
   }
+
   setLoading(true,"در حال طراحی برنامه اختصاصی تو...");
-  const data=await api({mode:"plan",goal:currentGoal,days:currentDays,answers},90000);
-  if(!Array.isArray(data.tasks)||!data.tasks.length)throw new Error("برنامه‌ای از سرور دریافت نشد.");
+
+  const data=await api({
+   mode:"plan",
+   goal:currentGoal,
+   days:currentDays,
+   answers
+  },90000);
+
+  if(!Array.isArray(data.tasks)||!data.tasks.length){
+   throw new Error("برنامه‌ای از سرور دریافت نشد.");
+  }
+
   currentPlan=normalizePlan(data);
   currentPlan.planId=data.planId||data.id||null;
   currentPlan.goal=currentGoal;
+
   localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
+
   renderPlan();
+
   el("loadingCard").classList.add("hidden");
   el("planCard").classList.remove("hidden");
+
  }catch(e){
   setLoading(false);
   el("interviewCard").classList.remove("hidden");
-  showError(e.name==="AbortError"?"زمان پاسخ‌گویی تمام شد. دوباره تلاش کن.":e.message);
- }finally{el("makePlanBtn").disabled=false}
+
+  showError(
+   e.name==="AbortError"
+    ?"زمان پاسخ‌گویی تمام شد. دوباره تلاش کن."
+    :e.message,
+   "interviewError"
+  );
+ }finally{
+  el("makePlanBtn").disabled=false;
+ }
 }
 
 function renderPlan(){
  if(!currentPlan)return;
+
  el("planTitle").textContent=currentPlan.title||"برنامه اختصاصی من";
  el("planSummary").textContent=currentPlan.summary||currentPlan.goal||"برنامه تو آماده است.";
+
  const tasks=getTasks(currentPlan);
  const done=tasks.filter(t=>t.done).length;
  const percent=tasks.length?Math.round(done/tasks.length*100):0;
+
  el("percent").textContent=faNumber(percent)+"٪";
  el("progressBar").style.width=percent+"%";
- const list=el("taskList");list.innerHTML="";
+
+ const list=el("taskList");
+ list.innerHTML="";
+
  tasks.forEach((task,i)=>{
   const div=document.createElement("div");
   div.className="task"+(task.done?" done":"");
+
   const cb=document.createElement("input");
-  cb.type="checkbox";cb.checked=!!task.done;
+  cb.type="checkbox";
+  cb.checked=!!task.done;
   cb.addEventListener("change",()=>updateTask(i,cb.checked));
-  const text=document.createElement("div");text.className="task-text";
-  text.innerHTML=`<small>روز ${faNumber(task.day)}${task.duration?" · "+escapeHTML(task.duration):""}</small>${escapeHTML(task.text)}`;
-  div.append(cb,text);list.appendChild(div);
+
+  const text=document.createElement("div");
+  text.className="task-text";
+
+  text.innerHTML=
+   `<small>روز ${faNumber(task.day)}${task.duration?" · "+escapeHTML(task.duration):""}</small>${escapeHTML(task.text)}`;
+
+  div.append(cb,text);
+  list.appendChild(div);
  });
- el("adviceBox").innerHTML="<strong>💡 توصیه رَوَند</strong><p class='muted'>"+escapeHTML(currentPlan.advice||"هر روز فقط روی قدم بعدی تمرکز کن.")+"</p>";
+
+ el("adviceBox").innerHTML=
+  "<strong>💡 توصیه رَوَند</strong><p class='muted'>"+
+  escapeHTML(currentPlan.advice||"هر روز فقط روی قدم بعدی تمرکز کن.")+
+  "</p>";
 }
 
 async function updateTask(index,done){
  if(!currentPlan)return;
- const task=currentPlan.tasks[index],old=task.done;
- task.done=done;renderPlan();
+
+ const task=currentPlan.tasks[index];
+ const old=task.done;
+
+ task.done=done;
+ renderPlan();
+
  try{
-  if(currentPlan.planId)await api({mode:"task_update",planId:currentPlan.planId,day:task.day,done});
+  if(currentPlan.planId){
+   await api({
+    mode:"task_update",
+    planId:currentPlan.planId,
+    day:task.day,
+    done
+   });
+  }
+
   localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
- }catch(e){task.done=old;renderPlan();alert("ثبت تغییر انجام نشد: "+e.message)}
+
+ }catch(e){
+  task.done=old;
+  renderPlan();
+  alert("ثبت تغییر انجام نشد: "+e.message);
+ }
 }
 
 function newPlan(){
- currentPlan=null;currentGoal="";clarificationMode=false;
+ currentPlan=null;
+ currentGoal="";
+ clarificationMode=false;
+
  el("goal").value="";
  el("planCard").classList.add("hidden");
  el("interviewCard").classList.add("hidden");
  el("goalCard").classList.remove("hidden");
- clearError();
+
+ clearError("goalError");
+ clearError("interviewError");
 }
 
 async function loadStats(){
  try{
   const d=await api({mode:"stats"});
+
   const plans=d.plansCount??d.totalPlans??d.planCount??0;
   const tasks=d.totalTasks??d.tasksCount??0;
   const done=d.completedTasks??d.doneTasks??0;
-  const percent=d.progress??d.progressPercent??(tasks?Math.round(done/tasks*100):0);
+  const percent=d.progress??d.progressPercent??
+   (tasks?Math.round(done/tasks*100):0);
+
   el("totalPlans").textContent=faNumber(plans);
   el("totalTasks").textContent=faNumber(tasks);
   el("doneTasks").textContent=faNumber(done);
   el("overallPercent").textContent=faNumber(percent)+"٪";
   el("overallBar").style.width=Math.min(100,Number(percent)||0)+"%";
+
   clearError("progressError");
- }catch(e){showError(e.message,"progressError")}
+
+ }catch(e){
+  showError(e.message,"progressError");
+ }
 }
 
 async function loadHistory(){
- el("historyList").innerHTML='<p class="muted">در حال دریافت تاریخچه...</p>';
+ el("historyList").innerHTML=
+  '<p class="muted">در حال دریافت تاریخچه...</p>';
+
  try{
   const d=await api({mode:"history"});
   const plans=d.plans||d.history||d.items||[];
-  if(!plans.length){el("historyList").innerHTML='<p class="muted">هنوز برنامه ذخیره‌شده‌ای پیدا نشد.</p>';return}
+
+  if(!plans.length){
+   el("historyList").innerHTML=
+    '<p class="muted">هنوز برنامه ذخیره‌شده‌ای پیدا نشد.</p>';
+   return;
+  }
+
   el("historyList").innerHTML="";
+
   plans.forEach(p=>{
-   const div=document.createElement("div");div.className="item";
-   div.innerHTML=`<strong>${escapeHTML(p.title||p.goal||"برنامه بدون عنوان")}</strong><p class="muted">${escapeHTML(p.summary||p.createdAt||"برنامه ذخیره‌شده")}</p>`;
-   const btn=document.createElement("button");btn.className="secondary";btn.textContent="باز کردن برنامه";
+   const div=document.createElement("div");
+   div.className="item";
+
+   div.innerHTML=
+    `<strong>${escapeHTML(p.title||p.goal||"برنامه بدون عنوان")}</strong>
+    <p class="muted">${escapeHTML(p.summary||p.createdAt||"برنامه ذخیره‌شده")}</p>`;
+
+   const btn=document.createElement("button");
+   btn.className="secondary";
+   btn.textContent="باز کردن برنامه";
    btn.onclick=()=>loadPlan(p.planId||p.id);
-   div.appendChild(btn);el("historyList").appendChild(div);
+
+   div.appendChild(btn);
+   el("historyList").appendChild(div);
   });
- }catch(e){showError(e.message,"historyList")}
+
+ }catch(e){
+  showError(e.message,"historyList");
+ }
 }
 
 async function loadPlan(planId){
- if(!planId){alert("شناسه برنامه موجود نیست.");return}
+ if(!planId){
+  alert("شناسه برنامه موجود نیست.");
+  return;
+ }
+
  try{
   const d=await api({mode:"load_plan",planId});
   const p=d.plan||d;
+
   currentPlan=normalizePlan(p);
   currentPlan.planId=p.planId||p.id||planId;
   currentGoal=p.goal||"";
+
   localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
+
   showPage("home");
+
   el("goalCard").classList.add("hidden");
   el("interviewCard").classList.add("hidden");
   el("planCard").classList.remove("hidden");
+
   renderPlan();
- }catch(e){alert("بارگذاری برنامه ناموفق بود: "+e.message)}
+
+ }catch(e){
+  alert("بارگذاری برنامه ناموفق بود: "+e.message);
+ }
 }
 
 async function askCoach(){
  const question=el("coachQuestion").value.trim();
- if(!question){showError("سؤالت را بنویس.","coachAnswer");return}
+
+ if(!question){
+  showError("سؤالت را بنویس.","coachAnswer");
+  return;
+ }
+
  el("coachBtn").disabled=true;
  el("coachAnswer").classList.remove("hidden");
  el("coachAnswer").textContent="مربی رَوَند در حال بررسی است...";
+
  try{
-  const d=await api({mode:"coach",message:question,goal:currentPlan?.goal||currentGoal||"",planId:currentPlan?.planId||null},45000);
-  el("coachAnswer").textContent=d.reply||d.answer||d.message||"پاسخی دریافت نشد.";
- }catch(e){el("coachAnswer").textContent="خطا: "+e.message}
- finally{el("coachBtn").disabled=false}
+  const d=await api({
+   mode:"coach",
+   message:question,
+   goal:currentPlan?.goal||currentGoal||"",
+   planId:currentPlan?.planId||null
+  },45000);
+
+  el("coachAnswer").textContent=
+   d.reply||d.answer||d.message||"پاسخی دریافت نشد.";
+
+ }catch(e){
+  el("coachAnswer").textContent="خطا: "+e.message;
+ }finally{
+  el("coachBtn").disabled=false;
+ }
 }
 
 function addMessage(text,type){
  const div=document.createElement("div");
- div.className="msg "+type;div.textContent=text;
- el("chatLog").appendChild(div);el("chatLog").scrollTop=el("chatLog").scrollHeight;
+ div.className="msg "+type;
+ div.textContent=text;
+
+ el("chatLog").appendChild(div);
+ el("chatLog").scrollTop=el("chatLog").scrollHeight;
 }
+
 async function sendChat(){
  if(chatBusy)return;
- const input=el("chatInput"),btn=el("chatSendBtn"),message=input.value.trim();
+
+ const input=el("chatInput");
+ const btn=el("chatSendBtn");
+ const message=input.value.trim();
+
  if(!message)return;
- chatBusy=true;btn.disabled=true;input.disabled=true;btn.textContent="ارسال...";
- input.value="";addMessage(message,"me");
+
+ chatBusy=true;
+ btn.disabled=true;
+ input.disabled=true;
+ btn.textContent="ارسال...";
+
+ input.value="";
+ addMessage(message,"me");
+
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),45000);
+
  try{
-  const context=chatHistory.slice(-12).map(x=>(x.role==="user"?"کاربر: ":"رَوَند: ")+x.content).join("\n").slice(-2800);
-  const d=await api({mode:"chat",message,context,goal:currentPlan?.goal||currentGoal||"",planId:currentPlan?.planId||null},50000,controller.signal);
-  const reply=String(d.reply||d.answer||d.message||"پاسخی دریافت نشد.");
+  const context=chatHistory.slice(-12).map(x=>
+   (x.role==="user"?"کاربر: ":"رَوَند: ")+x.content
+  ).join("\n").slice(-2800);
+
+  const d=await api({
+   mode:"chat",
+   message,
+   context,
+   goal:currentPlan?.goal||currentGoal||"",
+   planId:currentPlan?.planId||null
+  },50000,controller.signal);
+
+  const reply=String(
+   d.reply||d.answer||d.message||"پاسخی دریافت نشد."
+  );
+
   addMessage(reply,"ai");
-  chatHistory.push({role:"user",content:message},{role:"assistant",content:reply});
-  if(chatHistory.length>20)chatHistory=chatHistory.slice(-20);
+
+  chatHistory.push(
+   {role:"user",content:message},
+   {role:"assistant",content:reply}
+  );
+
+  if(chatHistory.length>20){
+   chatHistory=chatHistory.slice(-20);
+  }
+
   el("chatHint").textContent="می‌توانی پیام بعدی را ارسال کنی.";
+
  }catch(e){
-  const msg=e.name==="AbortError"?"پاسخ بیش از ۴۵ ثانیه طول کشید. دوباره تلاش کن.":"خطا در ارتباط: "+e.message;
-  addMessage(msg,"ai");el("chatHint").textContent="ارسال ناموفق بود؛ دوباره تلاش کن.";
+  const msg=e.name==="AbortError"
+   ?"پاسخ بیش از ۴۵ ثانیه طول کشید. دوباره تلاش کن."
+   :"خطا در ارتباط: "+e.message;
+
+  addMessage(msg,"ai");
+  el("chatHint").textContent="ارسال ناموفق بود؛ دوباره تلاش کن.";
   input.value=message;
+
  }finally{
-  clearTimeout(timer);chatBusy=false;input.disabled=false;btn.disabled=false;btn.textContent="ارسال ↑";input.focus();
+  clearTimeout(timer);
+  chatBusy=false;
+  input.disabled=false;
+  btn.disabled=false;
+  btn.textContent="ارسال ↑";
+  input.focus();
  }
 }
 
 function restoreLocalPlan(){
  try{
   const saved=localStorage.getItem(PLAN_KEY);
+
   if(saved){
    currentPlan=normalizePlan(JSON.parse(saved));
+
    if(currentPlan.tasks?.length){
     currentGoal=currentPlan.goal||"";
+
     el("goalCard").classList.add("hidden");
     el("planCard").classList.remove("hidden");
+
     renderPlan();
    }
   }
- }catch(e){localStorage.removeItem(PLAN_KEY)}
+ }catch(e){
+  localStorage.removeItem(PLAN_KEY);
+ }
 }
+
 restoreLocalPlan();
 </script>
 
