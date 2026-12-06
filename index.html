@@ -1,114 +1,312 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071321">
+<meta name="description" content="رَوَند؛ دستیار هوشمند برای تبدیل هدف‌ها به برنامه و اقدام">
+<title>رَوَند AI | از فکر تا انجام</title>
+
+<style>
+:root{
+ --bg:#071321;--panel:#101f31;--panel2:#14283d;
+ --text:#edf5ff;--muted:#9db0c5;--accent:#29d6c3;
+ --accent2:#17a995;--border:#263b50;--danger:#ff7777;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:linear-gradient(145deg,#071321,#0b1c2e 55%,#10273a);
+ color:var(--text);font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;line-height:1.8
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:950px;margin:auto;padding:18px 15px 40px}
+header{text-align:center;padding:25px 10px 20px}
+.logo{
+ width:68px;height:68px;border-radius:22px;margin:0 auto 12px;
+ display:grid;place-items:center;font-size:34px;font-weight:bold;
+ color:#06231f;background:linear-gradient(140deg,#52f0d7,#16a995);
+ box-shadow:0 10px 35px #19cdb533
+}
+header h1{font-size:27px;margin:0;color:white}
+header p{color:var(--muted);margin:3px 0}
+#connection{font-size:12px;color:var(--accent);margin-top:8px}
+.nav{
+ display:flex;gap:7px;overflow-x:auto;padding:9px;margin:10px 0 20px;
+ background:#0b1a2a;border:1px solid var(--border);
+ border-radius:17px;position:sticky;top:5px;z-index:5
+}
+.nav button{
+ flex:1;min-width:76px;border:0;border-radius:12px;
+ padding:10px 7px;background:transparent;color:var(--muted);
+ font-size:12px;white-space:nowrap
+}
+.nav button.active{background:#173d49;color:var(--accent)}
+.page{animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.card{
+ background:linear-gradient(145deg,#112238,#0e1d2e);
+ border:1px solid var(--border);border-radius:20px;
+ padding:20px;margin-bottom:15px;
+ box-shadow:0 12px 30px #0002
+}
+h2{font-size:19px;margin:0 0 8px}
+h3{font-size:16px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;margin:14px 0 6px;color:#c5d5e5}
+input,textarea,select{
+ width:100%;border:1px solid #30475e;border-radius:12px;
+ padding:13px;background:#091827;color:white;outline:none
+}
+textarea{min-height:100px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.primary,.secondary,.danger{
+ border:0;border-radius:12px;padding:12px 17px;
+ font-weight:bold;transition:.2s
+}
+.primary{background:linear-gradient(120deg,#38e2ca,#16a995);color:#06251f}
+.secondary{background:#1b344a;color:#dcecff;border:1px solid #35516b}
+.danger{background:#542a35;color:#ffd9df}
+button:disabled{opacity:.5;cursor:wait}
+.full{width:100%;margin-top:15px}
+.hidden{display:none!important}
+.error{
+ background:#48232c;border:1px solid #85404b;
+ color:#ffc4c9;border-radius:12px;padding:11px;
+ margin-top:12px;font-size:13px
+}
+.question{
+ background:#0b1a2a;border:1px solid var(--border);
+ padding:14px;border-radius:14px;margin:13px 0
+}
+.question p{margin:0 0 9px;font-weight:bold;font-size:14px}
+.question textarea{min-height:75px}
+.task{
+ display:flex;align-items:flex-start;gap:12px;
+ background:#0c1c2c;border:1px solid var(--border);
+ padding:13px;border-radius:13px;margin:9px 0
+}
+.task input{width:20px;height:20px;accent-color:var(--accent);margin-top:5px}
+.task-text{flex:1;font-size:14px}
+.task-text small{display:block;color:var(--accent);font-size:11px}
+.task.done .task-text{text-decoration:line-through;color:#8195a9}
+.progress-track{height:10px;background:#26394d;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#18a995,#50e6cf);transition:.3s}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#0b1a2a;border:1px solid var(--border);border-radius:14px;padding:15px;text-align:center}
+.stat strong{font-size:23px;color:var(--accent);display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.item{background:#0b1a2a;border:1px solid var(--border);padding:14px;border-radius:13px;margin:10px 0}
+.item button{margin-top:8px}
+#chatLog{
+ height:390px;overflow-y:auto;background:#091827;
+ border:1px solid var(--border);border-radius:14px;padding:12px
+}
+.msg{padding:11px 13px;border-radius:14px;margin:8px 0;max-width:90%;font-size:14px;white-space:pre-wrap}
+.msg.me{background:#174b4b;margin-right:auto}
+.msg.ai{background:#192d43;margin-left:auto}
+.chat-row{display:flex;gap:8px;margin-top:10px}
+.chat-row input{flex:1;min-width:0}
+.chat-row button{white-space:nowrap}
+#loadingCard{text-align:center;padding:35px}
+.spinner{
+ width:34px;height:34px;border:3px solid #28465a;
+ border-top-color:var(--accent);border-radius:50%;
+ animation:spin .8s linear infinite;margin:0 auto 14px
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{text-align:center;color:#71869b;font-size:11px;padding:25px 5px}
+@media(min-width:650px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .app{padding-top:25px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+ <div class="logo">ر</div>
+ <h1>رَوَند AI</h1>
+ <p>از فکر تا انجام؛ مسیرت را روشن کن</p>
+ <div id="connection">در حال بررسی اتصال...</div>
+</header>
+
+<nav class="nav">
+ <button class="active" data-page="home">برنامه‌ریزی</button>
+ <button data-page="progress">پیشرفت</button>
+ <button data-page="history">تاریخچه</button>
+ <button data-page="coach">مربی من</button>
+ <button data-page="chat">گفت‌وگو</button>
+</nav>
+
+<main>
+
+<section class="page" id="home">
+
+ <div class="card" id="goalCard">
+  <h2>چه هدفی در ذهن داری؟</h2>
+  <p class="muted">هدفت را برای رَوَند بنویس. هوش مصنوعی تلاش می‌کند آن را بفهمد و متناسب با شرایطت مسیر بسازد.</p>
+  <label for="goal">هدف تو</label>
+  <textarea id="goal" placeholder="مثلاً می‌خواهم زبان انگلیسی را یاد بگیرم، اما نمی‌دانم از کجا شروع کنم..."></textarea>
+  <label for="days">مدت برنامه</label>
+  <select id="days">
+   <option value="7">۷ روز</option>
+   <option value="14">۱۴ روز</option>
+   <option value="30" selected>۳۰ روز</option>
+   <option value="60">۶۰ روز</option>
+   <option value="90">۹۰ روز</option>
+  </select>
+  <button class="primary full" id="startBtn" onclick="startInterview()">شناخت هدف و شروع برنامه‌ریزی</button>
+  <div id="homeError"></div>
+ </div>
+
+ <div class="card hidden" id="loadingCard">
+  <div class="spinner"></div>
+  <h3 id="loadingText">هوش مصنوعی در حال پردازش است...</h3>
+  <p class="muted">لطفاً چند لحظه صبر کن.</p>
+ </div>
+
+ <div class="card hidden" id="interviewCard">
+  <h2 id="interviewTitle">شناخت هدف</h2>
+  <p class="muted" id="interviewIntro"></p>
+  <div id="questions"></div>
+  <button class="primary full" id="makePlanBtn" onclick="createPlan()">ساخت برنامه اختصاصی من</button>
+  <button class="secondary full" onclick="backToGoal()">بازگشت به هدف</button>
+  <div id="homeError"></div>
+ </div>
+
+ <div class="card hidden" id="planCard">
+  <h2 id="planTitle">برنامه اختصاصی تو</h2>
+  <p class="muted" id="planSummary"></p>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <strong>پیشرفت برنامه</strong>
+   <strong id="percent" style="color:var(--accent)">۰٪</strong>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+  <h3 style="margin-top:22px">قدم‌های روزانه تو</h3>
+  <div id="taskList"></div>
+  <div class="card" id="adviceBox" style="margin-top:15px;background:#102c35"></div>
+  <button class="secondary full" onclick="newPlan()">ساخت برنامه جدید</button>
+ </div>
+
+</section>
+
+<section class="page hidden" id="progress">
+ <div class="card">
+  <h2>داشبورد پیشرفت</h2>
+  <p class="muted">نگاهی به مسیر و فعالیت‌های ثبت‌شده تو</p>
+  <div class="stats">
+   <div class="stat"><strong id="totalPlans">۰</strong><span>تعداد برنامه‌ها</span></div>
+   <div class="stat"><strong id="totalTasks">۰</strong><span>کل فعالیت‌ها</span></div>
+   <div class="stat"><strong id="doneTasks">۰</strong><span>فعالیت‌های انجام‌شده</span></div>
+   <div class="stat"><strong id="overallPercent">۰٪</strong><span>درصد پیشرفت</span></div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="overallBar"></div></div>
+  <div id="progressError"></div>
+ </div>
+</section>
+
+<section class="page hidden" id="history">
+ <div class="card">
+  <h2>تاریخچه برنامه‌ها</h2>
+  <p class="muted">برنامه‌هایی که قبلاً ساخته‌ای</p>
+  <div id="historyList"><p class="muted">برای مشاهده تاریخچه وارد این بخش شو.</p></div>
+ </div>
+</section>
+
+<section class="page hidden" id="coach">
+ <div class="card">
+  <h2>مربی هوشمند رَوَند</h2>
+  <p class="muted">درباره هدف، برنامه، انگیزه یا موانعی که داری سؤال کن.</p>
+  <label for="coachQuestion">سؤال تو</label>
+  <textarea id="coachQuestion" placeholder="الان برای ادامه مسیر چه پیشنهادی داری؟"></textarea>
+  <button class="primary full" id="coachBtn" onclick="askCoach()">دریافت راهنمایی</button>
+  <div id="coachAnswer" class="card hidden" style="margin-top:15px"></div>
+ </div>
+</section>
+
+<section class="page hidden" id="chat">
+ <div class="card">
+  <h2>گفت‌وگو با رَوَند</h2>
+  <p class="muted">یک گفت‌وگوی آزاد با دستیار هوشمند</p>
+  <div id="chatLog">
+   <div class="msg ai">سلام! من رَوَند هستم. درباره هدف‌ها و برنامه‌هایت با من صحبت کن.</div>
+  </div>
+  <div class="chat-row">
+   <input id="chatInput" placeholder="پیامت را بنویس..." onkeydown="if(event.key==='Enter')sendChat()">
+   <button class="primary" id="chatSendBtn" onclick="sendChat()">ارسال ↑</button>
+  </div>
+  <p class="muted" id="chatHint">آماده گفت‌وگو هستم.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>رَوَند AI · دستیار هوشمند تبدیل هدف به اقدام</footer>
+</div>
+
 <script>
-const API = "https://ravandai-brain.omid-senatour.workers.dev/plan";
-const USER_KEY = "ravand_user_id_v14";
-const PLAN_KEY = "ravand_current_plan_v14";
+const API="https://ravandai-brain.omid-senatour.workers.dev/plan";
+const USER_KEY="ravand_user_id_v12";
+const PLAN_KEY="ravand_current_plan_v12";
 
 function makeId(){
  return "ravand_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,10);
 }
-
 let userId=localStorage.getItem(USER_KEY);
-if(!userId){
- userId=makeId();
- localStorage.setItem(USER_KEY,userId);
-}
+if(!userId){userId=makeId();localStorage.setItem(USER_KEY,userId)}
 
-let currentPlan=null;
-let currentGoal="";
-let currentDays=30;
-let interviewQuestions=[];
-let clarificationMode=false;
-let chatBusy=false;
-let chatHistory=[];
-let requestController=null;
+let currentPlan=null,currentGoal="",currentDays=30;
+let interviewQuestions=[],clarificationMode=false;
+let chatBusy=false,chatHistory=[];
 
 function el(id){return document.getElementById(id)}
-
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- }[c]));
+function faNumber(n){return Number(n||0).toLocaleString("fa-IR")}
+function escapeHTML(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+}
+function getTasks(p){return Array.isArray(p?.tasks)?p.tasks:[]}
+function normalizePlan(p){
+ return {...p,tasks:getTasks(p).map((t,i)=>({...t,day:t.day??i+1,text:t.text??t.title??"فعالیت روزانه",done:!!t.done}))};
 }
 
-function faNumber(n){
- return Number(n||0).toLocaleString("fa-IR");
-}
-
-function getTasks(plan){
- return Array.isArray(plan?.tasks)?plan.tasks:[];
-}
-
-function normalizePlan(data){
- return {
-  ...data,
-  tasks:getTasks(data).map((t,i)=>({
-   ...t,
-   day:t.day??i+1,
-   text:t.text??t.title??"فعالیت روزانه",
-   done:!!t.done
-  }))
- };
-}
-
-async function api(payload,options={}){
- const controller=options.signal?null:new AbortController();
- const signal=options.signal||controller.signal;
- const timeout=setTimeout(()=>{
-  if(controller)controller.abort();
- },options.timeout||45000);
-
+async function api(payload,timeout=45000,signal=null){
+ const controller=signal?null:new AbortController();
+ const requestSignal=signal||controller.signal;
+ const timer=setTimeout(()=>controller?.abort(),timeout);
  try{
   const response=await fetch(API,{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({...payload,userId}),
-   signal
+   signal:requestSignal
   });
-
   const raw=await response.text();
   let data;
-
-  try{
-   data=JSON.parse(raw);
-  }catch(e){
-   throw new Error("پاسخ سرور قابل خواندن نیست.");
-  }
-
-  if(!response.ok||data.status==="error"){
-   throw new Error(data.detail||data.error||"در ارتباط با سرور مشکلی رخ داد.");
-  }
-
+  try{data=JSON.parse(raw)}catch(e){throw new Error("پاسخ سرور قابل خواندن نیست.")}
+  if(!response.ok||data.status==="error")throw new Error(data.detail||data.error||"خطا در ارتباط با سرور");
   return data;
- }finally{
-  clearTimeout(timeout);
- }
+ }finally{clearTimeout(timer)}
 }
 
 function showError(message,target="homeError"){
- el(target).innerHTML='<div class="error">'+escapeHTML(message)+'</div>';
+ const node=el(target);
+ if(node)node.innerHTML='<div class="error">'+escapeHTML(message)+'</div>';
 }
-
-function clearError(target="homeError"){
- el(target).innerHTML="";
-}
+function clearError(target="homeError"){if(el(target))el(target).innerHTML=""}
 
 async function checkConnection(){
  try{
-  const r=await fetch(API+"?check="+Date.now(),{
-   method:"GET",
-   cache:"no-store"
-  });
+  const r=await fetch(API+"?check="+Date.now(),{cache:"no-store"});
   const d=await r.json();
-
-  if(d.status==="online"){
-   el("connection").textContent="هوش مصنوعی آنلاین · نسخه "+(d.version||"۱۴");
-  }else{
-   el("connection").textContent="سرور پاسخ داد";
-  }
- }catch(e){
-  el("connection").textContent="بررسی اتصال ناموفق بود";
- }
+  el("connection").textContent=d.status==="online"
+   ?"هوش مصنوعی آنلاین · نسخه "+(d.version||"۱۴")
+   :"سرور پاسخ داد";
+ }catch(e){el("connection").textContent="بررسی اتصال ناموفق بود"}
 }
 checkConnection();
 
@@ -119,102 +317,56 @@ document.querySelectorAll(".nav button").forEach(btn=>{
 function showPage(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
  el(page).classList.remove("hidden");
-
- document.querySelectorAll(".nav button").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===page);
- });
-
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  if(page==="progress")loadStats();
  if(page==="history")loadHistory();
 }
 
 function setLoading(show,message){
- ["goalCard","interviewCard","planCard"].forEach(id=>{
-  el(id).classList.add("hidden");
- });
-
+ ["goalCard","interviewCard","planCard"].forEach(id=>el(id).classList.add("hidden"));
  el("loadingCard").classList.toggle("hidden",!show);
  if(message)el("loadingText").textContent=message;
 }
 
 function getQuestionText(q,i){
- return typeof q==="string"
-  ?q
-  :(q?.question||q?.text||"سؤال "+(i+1));
+ return typeof q==="string"?q:(q?.question||q?.text||"سؤال "+(i+1));
 }
 
 function renderQuestions(data){
  interviewQuestions=Array.isArray(data.questions)?data.questions:[];
-
- el("interviewTitle").textContent=data.title||
-  (clarificationMode?"برای شناخت دقیق‌تر هدفت":"چند سؤال برای شناخت بهتر تو");
-
- el("interviewIntro").textContent=data.intro||
-  (clarificationMode
-   ?"برای اینکه مسیر اشتباهی طراحی نکنم، لطفاً به این سؤال پاسخ بده."
-   :"به این سؤال‌ها پاسخ بده تا برنامه مناسب شرایطت طراحی شود.");
-
+ el("interviewTitle").textContent=data.title||(clarificationMode?"برای شناخت دقیق‌تر هدفت":"چند سؤال برای شناخت بهتر تو");
+ el("interviewIntro").textContent=data.intro||(clarificationMode?"برای اینکه مسیر اشتباهی طراحی نکنم، لطفاً پاسخ بده.":"به سؤال‌ها پاسخ بده تا برنامه مناسب شرایطت طراحی شود.");
  const box=el("questions");
  box.innerHTML="";
-
  interviewQuestions.forEach((q,i)=>{
   const div=document.createElement("div");
   div.className="question";
-  div.innerHTML=`
-   <p>${faNumber(i+1)}. ${escapeHTML(getQuestionText(q,i))}</p>
-   <textarea data-answer="${i}" placeholder="پاسخ تو..." maxlength="2000"></textarea>`;
+  div.innerHTML=`<p>${faNumber(i+1)}. ${escapeHTML(getQuestionText(q,i))}</p><textarea data-answer="${i}" placeholder="پاسخ تو..." maxlength="2000"></textarea>`;
   box.appendChild(div);
  });
-
- if(!interviewQuestions.length){
-  box.innerHTML='<p class="muted">سؤالی دریافت نشد. دوباره تلاش کن.</p>';
- }
-
- el("makePlanBtn").textContent=clarificationMode
-  ?"ارسال پاسخ و ادامه شناخت هدف"
-  :"ساخت برنامه اختصاصی من";
+ if(!interviewQuestions.length)box.innerHTML='<p class="muted">سؤالی دریافت نشد.</p>';
+ el("makePlanBtn").textContent=clarificationMode?"ارسال پاسخ و ادامه شناخت هدف":"ساخت برنامه اختصاصی من";
 }
 
 async function startInterview(){
  clearError();
  currentGoal=el("goal").value.trim();
  currentDays=Number(el("days").value);
-
- if(currentGoal.length<3){
-  showError("لطفاً هدفت را واضح‌تر بنویس.");
-  return;
- }
-
+ if(currentGoal.length<3){showError("لطفاً هدفت را واضح‌تر بنویس.");return}
  el("startBtn").disabled=true;
  clarificationMode=false;
  setLoading(true,"هوش مصنوعی در حال شناخت هدف توست...");
-
  try{
-  const data=await api({
-   mode:"interview",
-   goal:currentGoal,
-   days:currentDays
-  },{timeout:30000});
-
-  if(!Array.isArray(data.questions)||!data.questions.length){
-   throw new Error("هوش مصنوعی سؤال مناسبی تولید نکرد. دوباره تلاش کن.");
-  }
-
+  const data=await api({mode:"interview",goal:currentGoal,days:currentDays},30000);
+  if(!Array.isArray(data.questions)||!data.questions.length)throw new Error("هوش مصنوعی سؤال مناسبی تولید نکرد.");
   clarificationMode=data.valid===false;
   renderQuestions(data);
-
   el("loadingCard").classList.add("hidden");
   el("interviewCard").classList.remove("hidden");
-
  }catch(e){
-  setLoading(false);
-  el("goalCard").classList.remove("hidden");
-  showError(e.name==="AbortError"
-   ?"پاسخ هوش مصنوعی بیش از حد طول کشید. دوباره تلاش کن."
-   :e.message);
- }finally{
-  el("startBtn").disabled=false;
- }
+  setLoading(false);el("goalCard").classList.remove("hidden");
+  showError(e.name==="AbortError"?"پاسخ هوش مصنوعی بیش از حد طول کشید.":e.message);
+ }finally{el("startBtn").disabled=false}
 }
 
 function backToGoal(){
@@ -225,153 +377,76 @@ function backToGoal(){
 
 async function createPlan(){
  clearError();
-
  const inputs=[...document.querySelectorAll("[data-answer]")];
- const answers=inputs.map((input,i)=>({
-  question:getQuestionText(interviewQuestions[i],i),
-  answer:input.value.trim()
- }));
-
- if(answers.some(a=>!a.answer)){
-  showError("لطفاً به همه سؤال‌ها پاسخ بده.");
-  return;
- }
-
+ const answers=inputs.map((input,i)=>({question:getQuestionText(interviewQuestions[i],i),answer:input.value.trim()}));
+ if(!answers.length||answers.some(a=>!a.answer)){showError("لطفاً به همه سؤال‌ها پاسخ بده.");return}
  el("makePlanBtn").disabled=true;
-
  try{
-  // اگر هدف مبهم باشد، ابتدا پاسخ روشن‌کننده به AI برمی‌گردد
   if(clarificationMode){
    setLoading(true,"هوش مصنوعی در حال بررسی توضیحات توست...");
-
-   const clarification=answers.map(a=>
-    "سؤال: "+a.question+"\nپاسخ: "+a.answer
-   ).join("\n\n");
-
-   const refinedGoal=currentGoal+
-    "\n\nتوضیحات تکمیلی کاربر برای روشن شدن هدف:\n"+clarification;
-
-   const data=await api({
-    mode:"interview",
-    goal:refinedGoal,
-    days:currentDays
-   },{timeout:30000});
-
-   if(!Array.isArray(data.questions)||!data.questions.length){
-    throw new Error("پاسخ مناسبی از هوش مصنوعی دریافت نشد.");
-   }
-
+   const clarification=answers.map(a=>"سؤال: "+a.question+"\nپاسخ: "+a.answer).join("\n\n");
+   const refinedGoal=currentGoal+"\n\nتوضیحات تکمیلی کاربر برای روشن شدن هدف:\n"+clarification;
+   const data=await api({mode:"interview",goal:refinedGoal,days:currentDays},30000);
+   if(!Array.isArray(data.questions)||!data.questions.length)throw new Error("پاسخ مناسبی از هوش مصنوعی دریافت نشد.");
    currentGoal=refinedGoal;
    clarificationMode=data.valid===false;
    renderQuestions(data);
-
    el("loadingCard").classList.add("hidden");
    el("interviewCard").classList.remove("hidden");
    return;
   }
-
   setLoading(true,"در حال طراحی برنامه اختصاصی تو...");
-
-  const data=await api({
-   mode:"plan",
-   goal:currentGoal,
-   days:currentDays,
-   answers
-  },{timeout:90000});
-
-  if(!Array.isArray(data.tasks)||!data.tasks.length){
-   throw new Error("برنامه‌ای از سرور دریافت نشد. دوباره تلاش کن.");
-  }
-
+  const data=await api({mode:"plan",goal:currentGoal,days:currentDays,answers},90000);
+  if(!Array.isArray(data.tasks)||!data.tasks.length)throw new Error("برنامه‌ای از سرور دریافت نشد.");
   currentPlan=normalizePlan(data);
   currentPlan.planId=data.planId||data.id||null;
   currentPlan.goal=currentGoal;
-
   localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
   renderPlan();
-
   el("loadingCard").classList.add("hidden");
   el("planCard").classList.remove("hidden");
-
  }catch(e){
   setLoading(false);
   el("interviewCard").classList.remove("hidden");
-  showError(e.name==="AbortError"
-   ?"زمان پاسخ‌گویی تمام شد. لطفاً دوباره تلاش کن."
-   :e.message);
- }finally{
-  el("makePlanBtn").disabled=false;
- }
+  showError(e.name==="AbortError"?"زمان پاسخ‌گویی تمام شد. دوباره تلاش کن.":e.message);
+ }finally{el("makePlanBtn").disabled=false}
 }
 
 function renderPlan(){
  if(!currentPlan)return;
-
  el("planTitle").textContent=currentPlan.title||"برنامه اختصاصی من";
  el("planSummary").textContent=currentPlan.summary||currentPlan.goal||"برنامه تو آماده است.";
-
  const tasks=getTasks(currentPlan);
  const done=tasks.filter(t=>t.done).length;
  const percent=tasks.length?Math.round(done/tasks.length*100):0;
-
  el("percent").textContent=faNumber(percent)+"٪";
  el("progressBar").style.width=percent+"%";
-
- const list=el("taskList");
- list.innerHTML="";
-
+ const list=el("taskList");list.innerHTML="";
  tasks.forEach((task,i)=>{
   const div=document.createElement("div");
   div.className="task"+(task.done?" done":"");
-
   const cb=document.createElement("input");
-  cb.type="checkbox";
-  cb.checked=!!task.done;
+  cb.type="checkbox";cb.checked=!!task.done;
   cb.addEventListener("change",()=>updateTask(i,cb.checked));
-
-  const text=document.createElement("div");
-  text.className="task-text";
+  const text=document.createElement("div");text.className="task-text";
   text.innerHTML=`<small>روز ${faNumber(task.day)}${task.duration?" · "+escapeHTML(task.duration):""}</small>${escapeHTML(task.text)}`;
-
-  div.append(cb,text);
-  list.appendChild(div);
+  div.append(cb,text);list.appendChild(div);
  });
-
- el("adviceBox").innerHTML="<strong>💡 توصیه رَوَند</strong><p class='muted'>"+
-  escapeHTML(currentPlan.advice||"هر روز فقط روی قدم بعدی تمرکز کن.")+"</p>";
+ el("adviceBox").innerHTML="<strong>💡 توصیه رَوَند</strong><p class='muted'>"+escapeHTML(currentPlan.advice||"هر روز فقط روی قدم بعدی تمرکز کن.")+"</p>";
 }
 
 async function updateTask(index,done){
  if(!currentPlan)return;
-
- const task=currentPlan.tasks[index];
- const old=task.done;
-
- task.done=done;
- renderPlan();
-
+ const task=currentPlan.tasks[index],old=task.done;
+ task.done=done;renderPlan();
  try{
-  if(currentPlan.planId){
-   await api({
-    mode:"task_update",
-    planId:currentPlan.planId,
-    day:task.day,
-    done
-   });
-  }
-
+  if(currentPlan.planId)await api({mode:"task_update",planId:currentPlan.planId,day:task.day,done});
   localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
- }catch(e){
-  task.done=old;
-  renderPlan();
-  alert("ثبت تغییر در سرور انجام نشد: "+e.message);
- }
+ }catch(e){task.done=old;renderPlan();alert("ثبت تغییر انجام نشد: "+e.message)}
 }
 
 function newPlan(){
- currentPlan=null;
- currentGoal="";
- clarificationMode=false;
+ currentPlan=null;currentGoal="";clarificationMode=false;
  el("goal").value="";
  el("planCard").classList.add("hidden");
  el("interviewCard").classList.add("hidden");
@@ -381,199 +456,102 @@ function newPlan(){
 
 async function loadStats(){
  try{
-  const data=await api({mode:"stats"});
-
-  const plans=data.plansCount??data.totalPlans??data.planCount??0;
-  const tasks=data.totalTasks??data.tasksCount??0;
-  const done=data.completedTasks??data.doneTasks??0;
-  const percent=data.progress??data.progressPercent??(tasks?Math.round(done/tasks*100):0);
-
+  const d=await api({mode:"stats"});
+  const plans=d.plansCount??d.totalPlans??d.planCount??0;
+  const tasks=d.totalTasks??d.tasksCount??0;
+  const done=d.completedTasks??d.doneTasks??0;
+  const percent=d.progress??d.progressPercent??(tasks?Math.round(done/tasks*100):0);
   el("totalPlans").textContent=faNumber(plans);
   el("totalTasks").textContent=faNumber(tasks);
   el("doneTasks").textContent=faNumber(done);
   el("overallPercent").textContent=faNumber(percent)+"٪";
   el("overallBar").style.width=Math.min(100,Number(percent)||0)+"%";
- }catch(e){
-  showError(e.message,"progress");
- }
+  clearError("progressError");
+ }catch(e){showError(e.message,"progressError")}
 }
 
 async function loadHistory(){
  el("historyList").innerHTML='<p class="muted">در حال دریافت تاریخچه...</p>';
-
  try{
-  const data=await api({mode:"history"});
-  const plans=data.plans||data.history||data.items||[];
-
-  if(!plans.length){
-   el("historyList").innerHTML='<p class="muted">هنوز برنامه ذخیره‌شده‌ای پیدا نشد. ابتدا یک برنامه بساز.</p>';
-   return;
-  }
-
+  const d=await api({mode:"history"});
+  const plans=d.plans||d.history||d.items||[];
+  if(!plans.length){el("historyList").innerHTML='<p class="muted">هنوز برنامه ذخیره‌شده‌ای پیدا نشد.</p>';return}
   el("historyList").innerHTML="";
-
   plans.forEach(p=>{
-   const div=document.createElement("div");
-   div.className="item";
-
-   const title=p.title||p.goal||"برنامه بدون عنوان";
-   div.innerHTML=`<strong>${escapeHTML(title)}</strong>
-   <p class="muted">${escapeHTML(p.summary||p.createdAt||"برنامه ذخیره‌شده")}</p>`;
-
-   const btn=document.createElement("button");
-   btn.className="secondary";
-   btn.textContent="باز کردن برنامه";
+   const div=document.createElement("div");div.className="item";
+   div.innerHTML=`<strong>${escapeHTML(p.title||p.goal||"برنامه بدون عنوان")}</strong><p class="muted">${escapeHTML(p.summary||p.createdAt||"برنامه ذخیره‌شده")}</p>`;
+   const btn=document.createElement("button");btn.className="secondary";btn.textContent="باز کردن برنامه";
    btn.onclick=()=>loadPlan(p.planId||p.id);
-
-   div.appendChild(btn);
-   el("historyList").appendChild(div);
+   div.appendChild(btn);el("historyList").appendChild(div);
   });
- }catch(e){
-  showError(e.message,"historyList");
- }
+ }catch(e){showError(e.message,"historyList")}
 }
 
 async function loadPlan(planId){
- if(!planId){
-  alert("شناسه این برنامه موجود نیست.");
-  return;
- }
-
+ if(!planId){alert("شناسه برنامه موجود نیست.");return}
  try{
-  const data=await api({mode:"load_plan",planId});
-  const p=data.plan||data;
-
+  const d=await api({mode:"load_plan",planId});
+  const p=d.plan||d;
   currentPlan=normalizePlan(p);
   currentPlan.planId=p.planId||p.id||planId;
   currentGoal=p.goal||"";
-
   localStorage.setItem(PLAN_KEY,JSON.stringify(currentPlan));
-
   showPage("home");
   el("goalCard").classList.add("hidden");
   el("interviewCard").classList.add("hidden");
   el("planCard").classList.remove("hidden");
-
   renderPlan();
- }catch(e){
-  alert("بارگذاری برنامه ناموفق بود: "+e.message);
- }
+ }catch(e){alert("بارگذاری برنامه ناموفق بود: "+e.message)}
 }
 
 async function askCoach(){
  const question=el("coachQuestion").value.trim();
-
- if(!question){
-  showError("سؤالت را بنویس.","coachAnswer");
-  return;
- }
-
+ if(!question){showError("سؤالت را بنویس.","coachAnswer");return}
  el("coachBtn").disabled=true;
  el("coachAnswer").classList.remove("hidden");
  el("coachAnswer").textContent="مربی رَوَند در حال بررسی است...";
-
  try{
-  const data=await api({
-   mode:"coach",
-   message:question,
-   goal:currentPlan?.goal||currentGoal||"",
-   planId:currentPlan?.planId||null
-  },{timeout:45000});
-
-  el("coachAnswer").textContent=data.reply||data.answer||data.message||"پاسخی دریافت نشد.";
- }catch(e){
-  el("coachAnswer").textContent="خطا: "+e.message;
- }finally{
-  el("coachBtn").disabled=false;
- }
+  const d=await api({mode:"coach",message:question,goal:currentPlan?.goal||currentGoal||"",planId:currentPlan?.planId||null},45000);
+  el("coachAnswer").textContent=d.reply||d.answer||d.message||"پاسخی دریافت نشد.";
+ }catch(e){el("coachAnswer").textContent="خطا: "+e.message}
+ finally{el("coachBtn").disabled=false}
 }
 
-function addMessage(text,type,extraClass=""){
+function addMessage(text,type){
  const div=document.createElement("div");
- div.className="msg "+type+(extraClass?" "+extraClass:"");
- div.textContent=text;
- el("chatLog").appendChild(div);
- el("chatLog").scrollTop=el("chatLog").scrollHeight;
- return div;
+ div.className="msg "+type;div.textContent=text;
+ el("chatLog").appendChild(div);el("chatLog").scrollTop=el("chatLog").scrollHeight;
 }
-
-function updateChatHint(message){
- el("chatHint").textContent=message;
-}
-
 async function sendChat(){
  if(chatBusy)return;
-
- const input=el("chatInput");
- const sendButton=el("chatSendBtn");
- const message=input.value.trim();
-
+ const input=el("chatInput"),btn=el("chatSendBtn"),message=input.value.trim();
  if(!message)return;
-
- chatBusy=true;
- sendButton.disabled=true;
- input.disabled=true;
- sendButton.textContent="ارسال...";
- updateChatHint("رَوَند در حال پاسخ دادن است...");
-
- input.value="";
- addMessage(message,"me");
-
+ chatBusy=true;btn.disabled=true;input.disabled=true;btn.textContent="ارسال...";
+ input.value="";addMessage(message,"me");
  const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),45000);
-
+ const timer=setTimeout(()=>controller.abort(),45000);
  try{
-  const context=chatHistory
-   .slice(-12)
-   .map(item=>(item.role==="user"?"کاربر: ":"رَوَند: ")+item.content)
-   .join("\n")
-   .slice(-2800);
-
-  const data=await api({
-   mode:"chat",
-   message,
-   context,
-   goal:currentPlan?.goal||currentGoal||"",
-   planId:currentPlan?.planId||null
-  },{signal:controller.signal});
-
-  const reply=String(data.reply||data.answer||data.message||"پاسخی دریافت نشد.");
+  const context=chatHistory.slice(-12).map(x=>(x.role==="user"?"کاربر: ":"رَوَند: ")+x.content).join("\n").slice(-2800);
+  const d=await api({mode:"chat",message,context,goal:currentPlan?.goal||currentGoal||"",planId:currentPlan?.planId||null},50000,controller.signal);
+  const reply=String(d.reply||d.answer||d.message||"پاسخی دریافت نشد.");
   addMessage(reply,"ai");
-
-  chatHistory.push(
-   {role:"user",content:message},
-   {role:"assistant",content:reply}
-  );
-
+  chatHistory.push({role:"user",content:message},{role:"assistant",content:reply});
   if(chatHistory.length>20)chatHistory=chatHistory.slice(-20);
-
-  updateChatHint("می‌توانی پیام بعدی را ارسال کنی.");
+  el("chatHint").textContent="می‌توانی پیام بعدی را ارسال کنی.";
  }catch(e){
-  if(e.name==="AbortError"){
-   addMessage("پاسخ بیش از ۴۵ ثانیه طول کشید. دوباره تلاش کن.","ai");
-   updateChatHint("درخواست قبلی متوقف شد.");
-  }else{
-   addMessage("خطا در ارتباط: "+e.message,"ai");
-   updateChatHint("ارسال ناموفق بود؛ دوباره تلاش کن.");
-  }
+  const msg=e.name==="AbortError"?"پاسخ بیش از ۴۵ ثانیه طول کشید. دوباره تلاش کن.":"خطا در ارتباط: "+e.message;
+  addMessage(msg,"ai");el("chatHint").textContent="ارسال ناموفق بود؛ دوباره تلاش کن.";
   input.value=message;
  }finally{
-  clearTimeout(timeout);
-  chatBusy=false;
-  input.disabled=false;
-  sendButton.disabled=false;
-  sendButton.textContent="ارسال ↑";
-  input.focus();
+  clearTimeout(timer);chatBusy=false;input.disabled=false;btn.disabled=false;btn.textContent="ارسال ↑";input.focus();
  }
 }
 
 function restoreLocalPlan(){
  try{
   const saved=localStorage.getItem(PLAN_KEY);
-
   if(saved){
    currentPlan=normalizePlan(JSON.parse(saved));
-
    if(currentPlan.tasks?.length){
     currentGoal=currentPlan.goal||"";
     el("goalCard").classList.add("hidden");
@@ -581,10 +559,10 @@ function restoreLocalPlan(){
     renderPlan();
    }
   }
- }catch(e){
-  localStorage.removeItem(PLAN_KEY);
- }
+ }catch(e){localStorage.removeItem(PLAN_KEY)}
 }
-
 restoreLocalPlan();
 </script>
+
+</body>
+</html>
