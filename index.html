@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -20,7 +19,8 @@ label{display:block;font-size:13px;color:#c5d6e9;margin:15px 0 8px}
 input,textarea,select{width:100%;background:#08182b;color:white;border:1px solid #294662;border-radius:12px;padding:14px;font:14px Tahoma;outline:none}
 textarea{resize:vertical;min-height:85px;line-height:1.8}
 input:focus,textarea:focus,select:focus{border-color:#43c9f5}
-button{border:0;border-radius:12px;padding:14px 18px;font: bold 14px Tahoma;cursor:pointer}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2365d5ff' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;padding-left:38px}
+button{border:0;border-radius:12px;padding:14px 18px;font:bold 14px Tahoma;cursor:pointer}
 .primary{width:100%;background:linear-gradient(120deg,#27b8e8,#5275f5);color:white;margin-top:18px}
 .secondary{background:#203b59;color:#d9ecff}
 button:disabled{opacity:.5;cursor:wait}
@@ -41,6 +41,16 @@ button:disabled{opacity:.5;cursor:wait}
 .actions button{flex:1}
 .error{color:#ff9292;text-align:center;font-size:13px;line-height:1.8}
 .footer{text-align:center;color:#607b98;font-size:11px;margin-top:30px}
+#loadingBox{border-color:#28618a;text-align:center}
+.loadingIcon{font-size:30px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.13);opacity:.6}}
+.loadingTitle{font-size:16px;font-weight:bold;color:#72d7ff;margin:12px 0}
+.loadingMessage{font-size:12px;color:#b8c9dc;line-height:1.9}
+.loadingTrack{height:8px;background:#20364f;border-radius:20px;overflow:hidden;margin:18px 0 10px}
+.loadingTrack span{display:block;width:35%;height:100%;background:linear-gradient(90deg,#27b8e8,#8b9cff,#27b8e8);background-size:200% 100%;border-radius:20px;animation:move 1.5s linear infinite}
+@keyframes move{from{transform:translateX(300%)}to{transform:translateX(-300%)}}
+.timer{font-size:25px;font-weight:bold;color:#fff;direction:ltr;display:inline-block;margin-top:8px;font-variant-numeric:tabular-nums}
+.loadingHint{font-size:11px;color:#91a9c5;margin-top:12px;line-height:1.9}
 </style>
 </head>
 <body>
@@ -73,6 +83,16 @@ button:disabled{opacity:.5;cursor:wait}
 <button class="primary" id="planBtn" onclick="generatePlan()">ساخت برنامه اختصاصی من 🚀</button>
 </section>
 
+<section class="card hidden" id="loadingBox">
+<div class="loadingIcon">✦</div>
+<div class="loadingTitle">رَوَند در حال فکر کردن است</div>
+<div class="loadingMessage" id="loadingMessage">در حال بررسی اطلاعات...</div>
+<div class="loadingTrack"><span></span></div>
+<div class="meta">زمان سپری‌شده</div>
+<div class="timer" id="timer">00:00</div>
+<div class="loadingHint">لطفاً صبر کن و صفحه را نبند.<br>ساخت برنامه اختصاصی ممکن است کمی زمان ببرد.</div>
+</section>
+
 <section class="card hidden" id="planBox">
 <h2 id="planTitle">برنامه اختصاصی تو</h2>
 <p id="summary"></p>
@@ -97,6 +117,9 @@ let currentGoal="";
 let currentDays=30;
 let currentQuestions=[];
 let currentTasks=[];
+let timerInterval=null;
+let loadingStart=0;
+let messageInterval=null;
 
 const $=id=>document.getElementById(id);
 
@@ -123,21 +146,57 @@ throw new Error(result.error||result.message||"ارتباط با هوش مصنو
 return result;
 }
 
+function startWaiting(messages){
+stopWaiting();
+$("loadingBox").classList.remove("hidden");
+$("status").textContent="";
+$("error").textContent="";
+loadingStart=Date.now();
+let index=0;
+$("loadingMessage").textContent=messages[0];
+function updateTimer(){
+const seconds=Math.floor((Date.now()-loadingStart)/1000);
+const min=String(Math.floor(seconds/60)).padStart(2,"0");
+const sec=String(seconds%60).padStart(2,"0");
+$("timer").textContent=min+":"+sec;
+}
+updateTimer();
+timerInterval=setInterval(updateTimer,1000);
+messageInterval=setInterval(()=>{
+index=(index+1)%messages.length;
+$("loadingMessage").textContent=messages[index];
+},4500);
+}
+
+function stopWaiting(){
+if(timerInterval)clearInterval(timerInterval);
+if(messageInterval)clearInterval(messageInterval);
+timerInterval=null;
+messageInterval=null;
+$("loadingBox").classList.add("hidden");
+}
+
 async function startInterview(){
 currentGoal=$("goal").value.trim();
 currentDays=Number($("days").value);
 
 if(currentGoal.length<4){
-showError("لطفاً هدفت را واضح‌تر بنویس.");
+showError("لطفاً هدفت را واضح‌تر بنوی.");
 return;
 }
 
 const btn=$("startBtn");
 setLoading(btn,true,"شناخت من و هدفم ✨");
 $("error").textContent="";
-$("status").textContent="رَوَند در حال شناخت هدف توست...";
 $("interviewBox").classList.add("hidden");
 $("planBox").classList.add("hidden");
+
+startWaiting([
+"در حال بررسی هدف تو...",
+"در حال شناخت نیازها و شرایطت...",
+"در حال آماده‌سازی سؤال‌های اختصاصی...",
+"تقریباً آماده‌ایم؛ کمی صبر کن..."
+]);
 
 try{
 const data=await requestAI({
@@ -163,15 +222,15 @@ title.textContent=(index+1)+". "+question;
 const answer=document.createElement("textarea");
 answer.placeholder="پاسخ تو...";
 answer.dataset.index=index;
-div.appendChild(title);
-div.appendChild(answer);
+div.append(title,answer);
 $("questions").appendChild(div);
 });
 
 $("interviewBox").classList.remove("hidden");
-$("status").textContent="";
+stopWaiting();
 $("interviewBox").scrollIntoView({behavior:"smooth"});
 }catch(error){
+stopWaiting();
 showError(error.message||"خطا در دریافت سؤال‌ها.");
 }finally{
 setLoading(btn,false,"شناخت من و هدفم ✨");
@@ -189,7 +248,13 @@ return;
 const btn=$("planBtn");
 setLoading(btn,true,"ساخت برنامه اختصاصی من 🚀");
 $("error").textContent="";
-$("status").textContent="در حال طراحی مسیر اختصاصی تو...";
+startWaiting([
+"در حال تحلیل پاسخ‌های تو...",
+"در حال بررسی شرایط و اولویت‌ها...",
+"در حال طراحی مسیر رسیدن به هدف...",
+"در حال تنظیم فعالیت‌های روزانه...",
+"در حال آماده‌سازی برنامه نهایی..."
+]);
 
 try{
 const data=await requestAI({
@@ -215,12 +280,12 @@ $("summary").textContent=data.summary||"مسیر تو آماده است. قدم�
 $("advice").textContent=data.advice?"💡 نکته رَوَند: "+data.advice:"";
 renderTasks();
 
-$("interviewBox").classList.add("hidden");
 $("planBox").classList.remove("hidden");
-$("status").textContent="";
+stopWaiting();
 $("planBox").scrollIntoView({behavior:"smooth"});
 savePlan();
 }catch(error){
+stopWaiting();
 showError(error.message||"ساخت برنامه با خطا مواجه شد.");
 }finally{
 setLoading(btn,false,"ساخت برنامه اختصاصی من 🚀");
@@ -229,7 +294,7 @@ setLoading(btn,false,"ساخت برنامه اختصاصی من 🚀");
 
 function renderTasks(){
 $("tasks").innerHTML="";
-currentTasks.forEach((task,index)=>{
+currentTasks.forEach(task=>{
 const row=document.createElement("div");
 row.className="task"+(task.done?" done":"");
 
@@ -251,7 +316,6 @@ day.textContent="روز "+task.day;
 
 const txt=document.createElement("div");
 txt.textContent=task.text;
-
 content.append(day,txt);
 
 if(task.duration){
@@ -308,6 +372,7 @@ savePlan();
 }
 
 function newPlan(){
+stopWaiting();
 $("planBox").classList.add("hidden");
 $("interviewBox").classList.add("hidden");
 $("startBox").classList.remove("hidden");
@@ -317,6 +382,12 @@ $("status").textContent="";
 currentTasks=[];
 window.scrollTo({top:0,behavior:"smooth"});
 }
+
+document.querySelectorAll("select").forEach(select=>{
+select.addEventListener("change",()=>{
+select.blur();
+});
+});
 
 loadPlan();
 </script>
